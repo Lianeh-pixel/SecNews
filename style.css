@@ -86,3 +86,8 @@ h1 { font-weight: 650; font-size: 27px; letter-spacing: -.02em; line-height: 1.1
 .schritte li:not(:last-child)::after { content: ""; position: absolute; left: 14.5px; top: 32px; bottom: 2px; width: 2px; background: linear-gradient(var(--n), transparent); opacity: .6; }
 .schritte b { display: block; font-weight: 650; color: var(--n); filter: brightness(1.35); }
 .schritte span:not(.nr) { color: var(--text); }
+
+.belege { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.beleg { font-size: 11.5px; font-weight: 550; color: var(--muted); background: rgba(255,255,255,.06); border-radius: 999px; padding: 3px 9px; }
+.beleg.ein { color: var(--ocker); background: none; border: 1px dashed color-mix(in srgb, var(--ocker) 70%, transparent); }
+.haken li span .belege, .schritte .belege { margin-top: 6px; }
