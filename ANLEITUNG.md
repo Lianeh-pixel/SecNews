@@ -32,6 +32,18 @@ Ziel: Jeden Morgen genau **ein** Thema, das in den Fachmedien gerade am wichtigs
 - Schritte im Ablauf beginnen mit einem Stichwort und Doppelpunkt („Aufklärung: …“).
 - Quellen: 3–6, mit echter Veröffentlichungszeit aus der Seite.
 
+### Belege und Einordnung (Pflicht)
+- Jeder Absatz (`text`), jeder Schritt und jede Maßnahme bekommt Belege: `q` = Liste der Nummern in `quellen` (ab 0), die die Aussage stützen.
+- Schritte und Maßnahmen dafür als Objekt schreiben: `{ "t": "Stichwort: Text", "q": [0, 2] }`. Bei Abschnitten mit `text` steht `q` direkt im Abschnitt.
+- Was du selbst schlussfolgerst, verknüpfst oder einordnest und so nicht in den Quellen steht, bekommt zusätzlich `"e": true` (die App zeigt „Einordnung“). Die CEH-Einordnung hat immer `"e": true`. Reine Begriffserklärungen in „Grundlagen“ brauchen keine Belege.
+- Lieber eine Aussage weglassen als sie ohne Beleg als Fakt darzustellen.
+
+## Prüfschritt vor dem Veröffentlichen (Pflicht)
+1. Jede Quelle noch einmal aufrufen (WebFetch).
+2. Jede Zahl, CVE-Nummer, jeden CVSS-Wert, jedes Datum, jeden Produkt- und Gruppennamen im Text mit den in `q` genannten Quellen abgleichen.
+3. Steht etwas nicht in den genannten Quellen: richtige Quelle ergänzen, als Einordnung (`"e": true`) markieren, wenn es eine Schlussfolgerung ist, oder streichen.
+4. Veröffentlichungszeiten der Quellen gegen die Seiten prüfen.
+
 ## Rückfall ohne KI
 Fehlt das Thema morgens, speichert die GitHub Action `schlagzeile.yml` (7:30 UTC) die meistberichtete RSS-Meldung (`"auto": true`, Art „Schlagzeile“).
 

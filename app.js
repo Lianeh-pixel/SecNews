@@ -88,6 +88,7 @@ function render() {
       </div>
       ${L.erstellt ? `<div class="stand">Zusammengefasst am ${esc(zeit(L.erstellt))}</div>` : ""}`;
     app.querySelectorAll(".q").forEach(b => b.onclick = () => oeffnen(L.quellen[+b.dataset.i].url));
+    app.querySelectorAll(".beleg").forEach(b => b.onclick = () => b.dataset.ein ? toast("Schlussfolgerung, steht so nicht in den Quellen") : oeffnen(L.quellen[+b.dataset.q].url));
   }
   $("#alt").onclick = () => { if (pos < tage.length - 1) { pos++; scrollTo(0, 0); zeigeTag(); } };
   $("#neu").onclick = () => { if (pos > 0) { pos--; scrollTo(0, 0); zeigeTag(); } };
@@ -110,6 +111,15 @@ const misch = t => { const n = FEDER.length - 1, x = t * n, i = Math.min(n - 1, 
   return "rgb(" + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",") + ")"; };
 const saetze = t => String(t).split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])/).filter(Boolean);
 
+// Belege: jede Aussage kann auf Quellen zeigen (q = Nummern in quellen) oder als eigene Einordnung markiert sein (e)
+const T = x => typeof x === "string" ? x : (x && x.t) || "";
+function belege(x) {
+  if (!x || typeof x !== "object") return "";
+  const qs = (x.q || []).map(i => lage && lage.quellen && lage.quellen[i] ? `<button class="beleg" data-q="${i}">${esc(lage.quellen[i].name)}</button>` : "").join("");
+  const e = x.e ? `<button class="beleg ein" data-ein="1">Einordnung</button>` : "";
+  return qs || e ? `<span class="belege">${qs}${e}</span>` : "";
+}
+
 function abschnitt(a) {
   const st = ART[a.titel] || { c: "#56b6b3", i: '<circle cx="12" cy="12" r="8"/>' };
   const kopf = `<h2 style="--c:${st.c}"><span class="si"><svg viewBox="0 0 24 24">${st.i}</svg></span>${esc(a.titel)}</h2>`;
@@ -118,15 +128,15 @@ function abschnitt(a) {
     x = `<div class="karten">${a.begriffe.map(b => `<div class="karte"><div class="w">${esc(b.wort)}</div><div class="e">${esc(b.text)}</div></div>`).join("")}</div>`;
   } else if (a.schritte) {
     const n = a.schritte.length;
-    x = `<ol class="schritte">${a.schritte.map((t, i) => { const m = String(t).match(/^([^:]{2,30}):\s*(.*)$/), c = misch(n > 1 ? i / (n - 1) : 0);
-      return `<li style="--n:${c}"><span class="nr">${i + 1}</span>${m ? `<b>${esc(m[1])}</b><span>${esc(m[2])}</span>` : `<span>${esc(t)}</span>`}</li>`; }).join("")}</ol>`;
+    x = `<ol class="schritte">${a.schritte.map((s, i) => { const t = T(s), m = String(t).match(/^([^:]{2,30}):\s*(.*)$/), c = misch(n > 1 ? i / (n - 1) : 0);
+      return `<li style="--n:${c}"><span class="nr">${i + 1}</span>${m ? `<b>${esc(m[1])}</b><span>${esc(m[2])}</span>` : `<span>${esc(t)}</span>`}${belege(s)}</li>`; }).join("")}</ol>`;
   } else if (a.titel === "Maßnahmen" || a.punkte) {
-    x = `<ul class="haken">${(a.punkte || saetze(a.text)).map(t => `<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(t)}</span></li>`).join("")}</ul>`;
+    x = `<ul class="haken">${(a.punkte || saetze(a.text)).map(t => `<li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(T(t))}${belege(t)}</span></li>`).join("")}</ul>`;
   } else if (/CEH/.test(a.titel)) {
-    cls += " ceh"; x = `<p>${esc(a.text)}</p>`;
+    cls += " ceh"; x = `<p>${esc(a.text)}</p>${belege(a)}`;
   } else if (a.titel === "Betroffene Systeme") {
-    cls += " box"; x = `<p>${esc(a.text)}</p>`;
-  } else x = `<p>${esc(a.text)}</p>`;
+    cls += " box"; x = `<p>${esc(a.text)}</p>${belege(a)}`;
+  } else x = `<p>${esc(a.text)}</p>${belege(a)}`;
   return `<section class="${cls}" style="--c:${st.c}">${kopf}${x}</section>`;
 }
 

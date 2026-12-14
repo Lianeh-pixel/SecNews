@@ -25,7 +25,12 @@
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Microsoft hat am 8. Dezember eine Code-Injection-Lücke in ASP.NET (.NET Framework) geschlossen, Spitzname „NemesIIS“. Ein einziger präparierter HTTP-Request reicht, um auf einem IIS-Server mit ASP.NET Code auszuführen, ganz ohne Anmeldung. Schon wenige Stunden nach dem Patch begannen die Angriffe. Laut Huntress sind über 3.300 Server in rund 3.000 Organisationen betroffen. Eine vermutlich chinesischsprachige Gruppe hat mit einem KI-gestützten Pentest-Werkzeug Webshells auf 81 US-Behördenservern abgelegt. Seit dem 12.12. setzen Ransomware-Gruppen die Lücke ebenfalls ein."
+      "text": "Microsoft hat am 8. Dezember eine Code-Injection-Lücke in ASP.NET (.NET Framework) geschlossen, Spitzname „NemesIIS“. Ein einziger präparierter HTTP-Request reicht, um auf einem IIS-Server mit ASP.NET Code auszuführen, ganz ohne Anmeldung. Schon wenige Stunden nach dem Patch begannen die Angriffe. Laut Huntress sind über 3.300 Server in rund 3.000 Organisationen betroffen. Eine vermutlich chinesischsprachige Gruppe hat mit einem KI-gestützten Pentest-Werkzeug Webshells auf 81 US-Behördenservern abgelegt. Seit dem 12.12. setzen Ransomware-Gruppen die Lücke ebenfalls ein.",
+      "q": [
+        0,
+        2,
+        3
+      ]
     },
     {
       "titel": "Grundlagen",
@@ -59,32 +64,106 @@
     {
       "titel": "Angriffsablauf",
       "schritte": [
-        "Aufklärung: Angreifer suchen das Internet massenhaft nach IIS-Servern mit ASP.NET ab. Censys zählte am 11.12. noch über 550.000 ungepatchte Dienste.",
-        "Präparierte Adresse: Der Pfad der URL enthält Sonderzeichen und ein Stück VB.NET-Code, dazu viele ../-Sprünge. Über die alte Pfadbehandlung (Legacy Path Handling) zeigen sie auf eine Systemseite, die auf jedem Server liegt (default.aspx im WinSxS-Ordner).",
-        "Ausbruch: ASP.NET übersetzt diese Seite beim Aufruf und schreibt dabei den URL-Pfad in den erzeugten Quelltext. Die Sonderzeichen beenden dort die Zeichenkette, und der Rest wird als echter Code mitkompiliert. Auf dem Server sieht man das daran, dass w3wp.exe den VB-Compiler vbc.exe startet.",
-        "Ausführung: Der eingeschleuste Code läuft mit den Rechten des IIS-Prozesses und führt erste Befehle aus (whoami, ipconfig, net user). Die Ausgabe landet in einer Datei o_xxxxxx.txt und wird mit einer zweiten Anfrage abgeholt.",
-        "Festsetzen: Die Angreifer legen Webshells ab (z. B. _vti_*.aspx in aspnet_client), heben ihre Rechte mit GodPotato auf SYSTEM an und suchen Machine Keys und Zugangsdaten.",
-        "Ziel: Je nach Gruppe folgen Krypto-Miner, Datendiebstahl oder Ransomware, die Dateien mit der Endung .sorry verschlüsselt."
+        {
+          "t": "Aufklärung: Angreifer suchen das Internet massenhaft nach IIS-Servern mit ASP.NET ab. Censys zählte am 11.12. noch über 550.000 ungepatchte Dienste.",
+          "q": [
+            0
+          ],
+          "e": false
+        },
+        {
+          "t": "Präparierte Adresse: Der Pfad der URL enthält Sonderzeichen und ein Stück VB.NET-Code, dazu viele ../-Sprünge. Über die alte Pfadbehandlung (Legacy Path Handling) zeigen sie auf eine Systemseite, die auf jedem Server liegt (default.aspx im WinSxS-Ordner).",
+          "q": [
+            2,
+            4
+          ],
+          "e": true
+        },
+        {
+          "t": "Ausbruch: ASP.NET übersetzt diese Seite beim Aufruf und schreibt dabei den URL-Pfad in den erzeugten Quelltext. Die Sonderzeichen beenden dort die Zeichenkette, und der Rest wird als echter Code mitkompiliert. Auf dem Server sieht man das daran, dass w3wp.exe den VB-Compiler vbc.exe startet.",
+          "q": [
+            2,
+            3
+          ],
+          "e": true
+        },
+        {
+          "t": "Ausführung: Der eingeschleuste Code läuft mit den Rechten des IIS-Prozesses und führt erste Befehle aus (whoami, ipconfig, net user). Die Ausgabe landet in einer Datei o_xxxxxx.txt und wird mit einer zweiten Anfrage abgeholt.",
+          "q": [
+            2
+          ],
+          "e": false
+        },
+        {
+          "t": "Festsetzen: Die Angreifer legen Webshells ab (z. B. _vti_*.aspx in aspnet_client), heben ihre Rechte mit GodPotato auf SYSTEM an und suchen Machine Keys und Zugangsdaten.",
+          "q": [
+            2
+          ],
+          "e": false
+        },
+        {
+          "t": "Ziel: Je nach Gruppe folgen Krypto-Miner, Datendiebstahl oder Ransomware, die Dateien mit der Endung .sorry verschlüsselt.",
+          "q": [
+            1,
+            2
+          ],
+          "e": false
+        }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Windows-Server mit IIS und ASP.NET auf dem .NET Framework (Windows 10/11, Server 2016 bis 2025). Windows Server 2012/2012 R2 ist ebenfalls angreifbar, bekommt aber keinen Patch mehr. .NET Core und .NET 5+ sind nicht betroffen. Gefährdet sind vor allem Server, die aus dem Internet erreichbar sind."
+      "text": "Windows-Server mit IIS und ASP.NET auf dem .NET Framework (Windows 10/11, Server 2016 bis 2025). Windows Server 2012/2012 R2 ist ebenfalls angreifbar, bekommt aber keinen Patch mehr. .NET Core und .NET 5+ sind nicht betroffen. Gefährdet sind vor allem Server, die aus dem Internet erreichbar sind.",
+      "q": [
+        3
+      ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
-        "Das .NET-Framework-Update vom 8.12. und das IIS-Update vom 10.12. einspielen, danach den Server komplett neu starten. Ein IIS-Neustart reicht nicht.",
-        "War ein Server ungepatcht im Netz, gilt er als kompromittiert: isolieren und die IIS-Logs sichern.",
-        "Nach Webshells suchen, z. B. _vti_*.aspx in aspnet_client.",
-        "ASP.NET-Machine-Keys und Zugangsdaten austauschen, auch in Backups.",
-        "Windows Server 2012 vom Netz nehmen oder hinter ein VPN stellen.",
-        "Eine WAF nur als Übergangslösung nutzen, sie ersetzt keinen Patch."
+        {
+          "t": "Das .NET-Framework-Update vom 8.12. und das IIS-Update vom 10.12. einspielen, danach den Server komplett neu starten. Ein IIS-Neustart reicht nicht.",
+          "q": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": "War ein Server ungepatcht im Netz, gilt er als kompromittiert: isolieren und die IIS-Logs sichern.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Nach Webshells suchen, z. B. _vti_*.aspx in aspnet_client.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "ASP.NET-Machine-Keys und Zugangsdaten austauschen, auch in Backups.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Windows Server 2012 vom Netz nehmen oder hinter ein VPN stellen.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Eine WAF nur als Übergangslösung nutzen, sie ersetzt keinen Patch.",
+          "q": [
+            2
+          ]
+        }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "Passt zu Modul 13 (Hacking Web Servers) und Modul 14 (Hacking Web Applications): unauthenticated RCE, Webshells als Persistenz, danach Privilege Escalation mit Potato-Tools (GodPotato) und Diebstahl von Machine Keys. Typische Prüfungsfrage: Warum ist Patchen allein nach einer Kompromittierung keine Bereinigung?"
+      "text": "Passt zu Modul 13 (Hacking Web Servers) und Modul 14 (Hacking Web Applications): unauthenticated RCE, Webshells als Persistenz, danach Privilege Escalation mit Potato-Tools (GodPotato) und Diebstahl von Machine Keys. Typische Prüfungsfrage: Warum ist Patchen allein nach einer Kompromittierung keine Bereinigung?",
+      "e": true
     }
   ],
   "quellen": [
