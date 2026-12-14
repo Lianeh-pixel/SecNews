@@ -1,0 +1,122 @@
+{
+  "datum": "2026-12-14",
+  "erstellt": "2026-12-14T20:30:00+01:00",
+  "art": "Schwachstelle",
+  "thema": "NemesIIS (CVE-2026-142748): Remote Code Execution in ASP.NET wird aktiv ausgenutzt",
+  "kurz": "Eine kritische Lücke in ASP.NET auf IIS-Servern (CVE-2026-142748, CVSS 9.8) erlaubt Angreifern ohne Anmeldung, mit einer einzigen Anfrage Code auszuführen. Seit dem Patch vom 8.12. wird sie weltweit ausgenutzt: über 3.300 Server sind kompromittiert, darunter US-Behörden, inzwischen auch mit Ransomware. Patchen und neu starten reicht nicht, schon offene Server gelten als kompromittiert.",
+  "fakten": [
+    {
+      "k": "CVE",
+      "v": "CVE-2026-142748"
+    },
+    {
+      "k": "CVSS",
+      "v": "9.8 kritisch"
+    },
+    {
+      "k": "Betrifft",
+      "v": ".NET Framework auf IIS"
+    },
+    {
+      "k": "Patch",
+      "v": "seit 8.12., Neustart nötig"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Microsoft hat am 8. Dezember eine Code-Injection-Lücke in ASP.NET (.NET Framework) geschlossen, Spitzname „NemesIIS“. Ein einziger präparierter HTTP-Request reicht, um auf einem IIS-Server mit ASP.NET Code auszuführen, ganz ohne Anmeldung. Schon wenige Stunden nach dem Patch begannen die Angriffe. Laut Huntress sind über 3.300 Server in rund 3.000 Organisationen betroffen. Eine vermutlich chinesischsprachige Gruppe hat mit einem KI-gestützten Pentest-Werkzeug Webshells auf 81 US-Behördenservern abgelegt. Seit dem 12.12. setzen Ransomware-Gruppen die Lücke ebenfalls ein."
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "IIS",
+          "text": "Der Webserver von Microsoft. Er liefert auf Windows-Servern Webseiten und Web-Anwendungen aus."
+        },
+        {
+          "wort": "ASP.NET",
+          "text": "Microsofts Baukasten für Web-Anwendungen. .aspx-Seiten werden beim ersten Aufruf auf dem Server in Programmcode übersetzt und kompiliert (Runtime Compilation)."
+        },
+        {
+          "wort": "Code-Injection",
+          "text": "Der Angreifer schmuggelt eigenen Programmcode in Code, den die Anwendung selbst erzeugt und dann ausführt."
+        },
+        {
+          "wort": "Webshell",
+          "text": "Eine kleine Skriptdatei auf dem Webserver, über die der Angreifer per Browser Befehle ausführt. Sie ist eine Hintertür, die auch nach dem Patchen bleibt."
+        },
+        {
+          "wort": "Machine Key",
+          "text": "Der Geheimschlüssel, mit dem ASP.NET Sitzungen und ViewState absichert. Wer ihn kennt, kann gefälschte Daten einschleusen und erneut Code ausführen."
+        },
+        {
+          "wort": "CVSS 9.8",
+          "text": "Schweregrad auf einer Skala von 0 bis 10. Ein Wert von 9.8 heißt: angreifbar übers Netz, ohne Anmeldung und ohne Zutun eines Nutzers."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        "Aufklärung: Angreifer suchen das Internet massenhaft nach IIS-Servern mit ASP.NET ab. Censys zählte am 11.12. noch über 550.000 ungepatchte Dienste.",
+        "Präparierte Adresse: Der Pfad der URL enthält Sonderzeichen und ein Stück VB.NET-Code, dazu viele ../-Sprünge. Über die alte Pfadbehandlung (Legacy Path Handling) zeigen sie auf eine Systemseite, die auf jedem Server liegt (default.aspx im WinSxS-Ordner).",
+        "Ausbruch: ASP.NET übersetzt diese Seite beim Aufruf und schreibt dabei den URL-Pfad in den erzeugten Quelltext. Die Sonderzeichen beenden dort die Zeichenkette, und der Rest wird als echter Code mitkompiliert. Auf dem Server sieht man das daran, dass w3wp.exe den VB-Compiler vbc.exe startet.",
+        "Ausführung: Der eingeschleuste Code läuft mit den Rechten des IIS-Prozesses und führt erste Befehle aus (whoami, ipconfig, net user). Die Ausgabe landet in einer Datei o_xxxxxx.txt und wird mit einer zweiten Anfrage abgeholt.",
+        "Festsetzen: Die Angreifer legen Webshells ab (z. B. _vti_*.aspx in aspnet_client), heben ihre Rechte mit GodPotato auf SYSTEM an und suchen Machine Keys und Zugangsdaten.",
+        "Ziel: Je nach Gruppe folgen Krypto-Miner, Datendiebstahl oder Ransomware, die Dateien mit der Endung .sorry verschlüsselt."
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Windows-Server mit IIS und ASP.NET auf dem .NET Framework (Windows 10/11, Server 2016 bis 2025). Windows Server 2012/2012 R2 ist ebenfalls angreifbar, bekommt aber keinen Patch mehr. .NET Core und .NET 5+ sind nicht betroffen. Gefährdet sind vor allem Server, die aus dem Internet erreichbar sind."
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        "Das .NET-Framework-Update vom 8.12. und das IIS-Update vom 10.12. einspielen, danach den Server komplett neu starten. Ein IIS-Neustart reicht nicht.",
+        "War ein Server ungepatcht im Netz, gilt er als kompromittiert: isolieren und die IIS-Logs sichern.",
+        "Nach Webshells suchen, z. B. _vti_*.aspx in aspnet_client.",
+        "ASP.NET-Machine-Keys und Zugangsdaten austauschen, auch in Backups.",
+        "Windows Server 2012 vom Netz nehmen oder hinter ein VPN stellen.",
+        "Eine WAF nur als Übergangslösung nutzen, sie ersetzt keinen Patch."
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "Passt zu Modul 13 (Hacking Web Servers) und Modul 14 (Hacking Web Applications): unauthenticated RCE, Webshells als Persistenz, danach Privilege Escalation mit Potato-Tools (GodPotato) und Diebstahl von Machine Keys. Typische Prüfungsfrage: Warum ist Patchen allein nach einer Kompromittierung keine Bereinigung?"
+    }
+  ],
+  "quellen": [
+    {
+      "name": "SecurityWeek",
+      "titel": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "zeit": "2026-12-14T12:03:00+01:00"
+    },
+    {
+      "name": "The Hacker News",
+      "titel": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "zeit": "2026-12-14"
+    },
+    {
+      "name": "Huntress",
+      "titel": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "zeit": "2026-12-12T17:40:00+01:00"
+    },
+    {
+      "name": "Tenable",
+      "titel": "NemesIIS (CVE-2026-142748) FAQ: Remote Code Execution in Microsoft IIS / ASP.NET",
+      "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "zeit": "2026-12-09T13:04:00+01:00"
+    },
+    {
+      "name": "watchTowr",
+      "titel": "NemesIIS (CVE-2026-142748) FAQ: Microsoft IIS RCE",
+      "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-cve-2026-142748-faq/",
+      "zeit": "2026-12-08T21:00:00+01:00"
+    }
+  ]
+}

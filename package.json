@@ -1,0 +1,12 @@
+{
+  "name": "secnews",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SecNews – jeden Tag ein wichtiges Cybersecurity-Thema (Android-App, Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "6.2.3",
+    "@capacitor/app": "6.0.3",
+    "@capacitor/cli": "6.2.3",
+    "@capacitor/core": "6.2.3"
+  }
+}
