@@ -1,0 +1,27 @@
+name: Schlagzeile (Rückfall ohne KI)
+# Läuft jeden Morgen nach der geplanten Zusammenfassung. Fehlt das Thema des Tages,
+# speichert es die meistberichtete Meldung aus den RSS-Feeds.
+on:
+  schedule:
+    - cron: "30 7 * * *"     # 8:30 Uhr im Winter, 9:30 Uhr im Sommer
+  workflow_dispatch:
+    inputs:
+      probe: { description: "Nur anzeigen, nichts speichern", type: boolean, default: true }
+permissions:
+  contents: write
+concurrency: { group: news, cancel-in-progress: false }
+jobs:
+  schlagzeile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/schlagzeile.js ${{ inputs.probe && '--probe' || '' }}
+      - name: Speichern
+        if: ${{ !inputs.probe }}
+        run: |
+          git add news
+          git diff --cached --quiet && exit 0
+          git -c user.name="SecNews" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Schlagzeile $(TZ=Europe/Berlin date +%F) (automatisch, ohne KI)"
+          git pull --rebase origin main && git push origin HEAD:main
