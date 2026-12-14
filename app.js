@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const NAT = window.CLNative || null;               // Android-Hülle (siehe native/patch-android.js)
 const CAP = window.Capacitor && window.Capacitor.Plugins;
 const BASE = window.CL_DATA;
-const FARBE = { Schwachstelle: "var(--rot)", Angriff: "var(--rot)", Vorfall: "var(--ocker)", "Recht & Politik": "var(--ocker)", Abwehr: "var(--acc)", "Neue Technologie": "var(--gruen)" };
+const FARBE = { Schwachstelle: "var(--rot)", Angriff: "var(--rot)", Vorfall: "var(--ocker)", "Recht & Politik": "var(--ocker)", Abwehr: "var(--acc)", "Neue Technologie": "var(--gruen)", Schlagzeile: "var(--muted)" };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 let tage = [], pos = 0, lage = null, fehler = false;

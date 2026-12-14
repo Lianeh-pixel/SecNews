@@ -32,6 +32,9 @@ Ziel: Jeden Morgen genau **ein** Thema, das in den Fachmedien gerade am wichtigs
 - Schritte im Ablauf beginnen mit einem Stichwort und Doppelpunkt („Aufklärung: …“).
 - Quellen: 3–6, mit echter Veröffentlichungszeit aus der Seite.
 
+## Rückfall ohne KI
+Fehlt das Thema morgens, speichert die GitHub Action `schlagzeile.yml` (7:30 UTC) die meistberichtete RSS-Meldung (`"auto": true`, Art „Schlagzeile“).
+
 ## 3. Veröffentlichen
 - Dieselbe Datei zusätzlich als `news/latest.json` speichern.
 - In `news/index.json` das Datum vorne in `"tage"` ergänzen (höchstens 90 Einträge, ältere Dateien dürfen liegen bleiben).
