@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), { chromium } = require("playwright");
 const root = path.join(__dirname, ".."), out = path.join(__dirname, "res");
 const svg = f => fs.readFileSync(path.join(root, "icons", f), "utf8");
-const mask = svg("maskable.svg"), fg = mask.replace(/<rect width="512" height="512" fill="#ffffff"\/>/, ""), icon = svg("icon.svg"), badge = svg("badge.svg");
+const mask = svg("maskable.svg"), fg = mask.replace(/<rect width="512" height="512" fill="#ffffff"\/>/, "<g transform=\"translate(256 256) scale(0.72) translate(-256 -260)\">").replace("</svg>", "</g></svg>"), icon = svg("icon.svg"), badge = svg("badge.svg");
 const round = mask.replace('<rect width="512" height="512" fill="#ffffff"/>', '<circle cx="256" cy="256" r="256" fill="#ffffff"/>');
 const D = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 (async () => {
