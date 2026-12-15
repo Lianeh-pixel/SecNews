@@ -1,63 +1,64 @@
 {
-  "datum": "2026-12-14",
-  "erstellt": "2026-12-14T20:30:00+01:00",
-  "art": "Schwachstelle",
-  "thema": "NemesIIS (CVE-2026-142748): Remote Code Execution in ASP.NET wird aktiv ausgenutzt",
-  "kurz": "Eine kritische Lücke in ASP.NET auf IIS-Servern (CVE-2026-142748, CVSS 9.8) erlaubt Angreifern ohne Anmeldung, mit einer einzigen Anfrage Code auszuführen. Seit dem Patch vom 8.12. wird sie weltweit ausgenutzt: über 3.300 Server sind kompromittiert, darunter US-Behörden, inzwischen auch mit Ransomware. Patchen und neu starten reicht nicht, schon offene Server gelten als kompromittiert.",
+  "datum": "2026-12-15",
+  "erstellt": "2026-12-15T07:05:00+01:00",
+  "art": "Vorfall",
+  "thema": "KI-gestützte Angriffe auf US-Arbeitslosensysteme: Notstand in Maryland, Sozialversicherung kappt Verbindungen",
+  "kurz": "Seit Anfang Dezember legen mutmaßlich KI-gestützte Cyberangriffe Arbeitslosen- und Gehaltssysteme in mehr als einem Dutzend US-Bundesstaaten lahm, Maryland hat als erster Staat den Notstand ausgerufen. Die US-Sozialversicherungsbehörde SSA hat vorsorglich ihre Verbindungen zu den Arbeitslosensystemen der Staaten getrennt, Präsident Trump hat eine Sicherheitsprüfung der Bundesbehörden angeordnet. Wer hinter den Angriffen steckt, ist noch offen.",
   "fakten": [
     {
-      "k": "CVE",
-      "v": "CVE-2026-142748"
+      "k": "Betroffen",
+      "v": "17 Systeme in über 12 Staaten"
     },
     {
-      "k": "CVSS",
-      "v": "9.8 kritisch"
+      "k": "Seit",
+      "v": "4. Dezember 2026"
     },
     {
-      "k": "Betrifft",
-      "v": ".NET Framework auf IIS"
+      "k": "Täter",
+      "v": "unbekannt, Ermittlungen laufen"
     },
     {
-      "k": "Patch",
-      "v": "seit 8.12., Neustart nötig"
+      "k": "Reaktion",
+      "v": "Notstand Maryland, SSA trennt Verbindungen"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Microsoft hat am 8. Dezember eine Code-Injection-Lücke in ASP.NET (.NET Framework) geschlossen, Spitzname „NemesIIS“. Ein einziger präparierter HTTP-Request reicht, um auf einem IIS-Server mit ASP.NET Code auszuführen, ganz ohne Anmeldung. Schon wenige Stunden nach dem Patch begannen die Angriffe. Laut Huntress sind über 3.300 Server in rund 3.000 Organisationen betroffen. Eine vermutlich chinesischsprachige Gruppe hat mit einem KI-gestützten Pentest-Werkzeug Webshells auf 81 US-Behördenservern abgelegt. Seit dem 12.12. setzen Ransomware-Gruppen die Lücke ebenfalls ein.",
+      "text": "Seit dem 4. Dezember werden Computersysteme mehrerer US-Bundesstaaten angegriffen, vor allem Systeme der Arbeitslosenversicherung, aber auch Gehaltsabrechnung und Zahlungsverkehr. Ein Regierungsvertreter sprach gegenüber AP von 17 betroffenen Systemen innerhalb einer Woche, mindestens sieben wurden ganz abgeschaltet. Marylands Gouverneur Wes Moore rief am Freitag, 11. Dezember, den Notstand aus und setzte Cyber-Spezialisten der Nationalgarde ein; das Arbeitslosenportal BEACON ist weiter offline. Am selben Tag ordnete Präsident Trump per Memorandum eine Überprüfung der Cybersicherheit aller zivilen Bundesbehörden an. Die Sozialversicherungsbehörde SSA trennte vorsorglich ihre Verbindungen zu den Arbeitslosensystemen der Staaten, damit sich der Vorfall nicht ausbreitet. Die Bundesregierung hat strafrechtliche Ermittlungen eingeleitet, die Täter sind nicht bekannt.",
       "q": [
         0,
+        1,
         2,
-        3
+        4
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "IIS",
-          "text": "Der Webserver von Microsoft. Er liefert auf Windows-Servern Webseiten und Web-Anwendungen aus."
+          "wort": "KI-Agent",
+          "text": "Ein KI-System, das selbstständig mehrere Schritte nacheinander ausführt. Bei Angriffswerkzeugen genügt oft eine Zieladresse und ein Auftrag, den Rest (Scannen, Ausprobieren, Ausnutzen) erledigt der Agent."
         },
         {
-          "wort": "ASP.NET",
-          "text": "Microsofts Baukasten für Web-Anwendungen. .aspx-Seiten werden beim ersten Aufruf auf dem Server in Programmcode übersetzt und kompiliert (Runtime Compilation)."
+          "wort": "Single Sign-on (SSO)",
+          "text": "Eine zentrale Anmeldung für viele Anwendungen. Praktisch für Nutzer, aber ein lohnendes Ziel: Wer den SSO-Server kontrolliert, kommt an alle angeschlossenen Dienste."
         },
         {
-          "wort": "Code-Injection",
-          "text": "Der Angreifer schmuggelt eigenen Programmcode in Code, den die Anwendung selbst erzeugt und dann ausführt."
+          "wort": "Account Takeover",
+          "text": "Übernahme eines fremden Benutzerkontos, etwa mit gestohlenen Zugangsdaten. Danach ändert der Angreifer häufig E-Mail-Adresse oder Bankverbindung, um Geld umzuleiten."
         },
         {
-          "wort": "Webshell",
-          "text": "Eine kleine Skriptdatei auf dem Webserver, über die der Angreifer per Browser Befehle ausführt. Sie ist eine Hintertür, die auch nach dem Patchen bleibt."
+          "wort": "Drittanbieter-Risiko",
+          "text": "Viele Behörden nutzen dieselben IT-Dienstleister. Wird ein Dienstleister angegriffen, sind alle seine Kunden gleichzeitig gefährdet (Supply-Chain-Risiko)."
         },
         {
-          "wort": "Machine Key",
-          "text": "Der Geheimschlüssel, mit dem ASP.NET Sitzungen und ViewState absichert. Wer ihn kennt, kann gefälschte Daten einschleusen und erneut Code ausführen."
+          "wort": "Containment",
+          "text": "Die Eindämmungsphase im Incident Handling: Betroffene Systeme werden isoliert oder vom Netz genommen, damit sich ein Angriff nicht weiter ausbreitet."
         },
         {
-          "wort": "CVSS 9.8",
-          "text": "Schweregrad auf einer Skala von 0 bis 10. Ein Wert von 9.8 heißt: angreifbar übers Netz, ohne Anmeldung und ohne Zutun eines Nutzers."
+          "wort": "APT",
+          "text": "Advanced Persistent Threat: eine gut ausgestattete, oft staatlich unterstützte Angreifergruppe, die lange unentdeckt in Netzen bleibt."
         }
       ]
     },
@@ -65,56 +66,58 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Aufklärung: Angreifer suchen das Internet massenhaft nach IIS-Servern mit ASP.NET ab. Censys zählte am 11.12. noch über 550.000 ungepatchte Dienste.",
+          "t": "Vorbereitung: Nach vorläufigen Erkenntnissen aus Missouri könnten die Angreifer Informationen genutzt haben, die aus dem Darknet stammen.",
           "q": [
-            0
-          ],
-          "e": false
+            3
+          ]
         },
         {
-          "t": "Präparierte Adresse: Der Pfad der URL enthält Sonderzeichen und ein Stück VB.NET-Code, dazu viele ../-Sprünge. Über die alte Pfadbehandlung (Legacy Path Handling) zeigen sie auf eine Systemseite, die auf jedem Server liegt (default.aspx im WinSxS-Ordner).",
+          "t": "Automatisierung: Fachleute gehen davon aus, dass KI-Werkzeuge eingesetzt wurden, um schneller und an mehr Stellen gleichzeitig anzugreifen. Genannt werden Agenten-Werkzeuge wie Artex und Cairn, denen man nur eine IP-Adresse und ein Ziel vorgibt; ob sie hier im Einsatz waren, ist nicht bestätigt.",
           "q": [
-            2,
-            4
-          ],
-          "e": true
+            0,
+            2
+          ]
         },
         {
-          "t": "Ausbruch: ASP.NET übersetzt diese Seite beim Aufruf und schreibt dabei den URL-Pfad in den erzeugten Quelltext. Die Sonderzeichen beenden dort die Zeichenkette, und der Rest wird als echter Code mitkompiliert. Auf dem Server sieht man das daran, dass w3wp.exe den VB-Compiler vbc.exe startet.",
+          "t": "Zugriff: In New Jersey fiel ungewöhnliche Aktivität auf Single-Sign-on-Servern auf, über die mehrere Programme laufen, darunter die Arbeitslosenanträge. 112 Personen wurden informiert, dass ihre Daten betroffen sind.",
           "q": [
-            2,
+            3
+          ]
+        },
+        {
+          "t": "Missbrauch: Die Angriffe gingen mit sprunghaft steigenden Anträgen und auffällig vielen Änderungen an E-Mail-Adressen und Bankverbindungen von Leistungsbeziehenden einher.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Ziel: Das Muster aus neuen Anträgen und geänderten Bankdaten passt zu Leistungsbetrug, bei dem Zahlungen auf Konten der Angreifer umgeleitet werden.",
+          "q": [
             3
           ],
           "e": true
         },
         {
-          "t": "Ausführung: Der eingeschleuste Code läuft mit den Rechten des IIS-Prozesses und führt erste Befehle aus (whoami, ipconfig, net user). Die Ausgabe landet in einer Datei o_xxxxxx.txt und wird mit einer zweiten Anfrage abgeholt.",
+          "t": "Dienstleister: Der IT-Dienstleister CGI meldete verdächtige Aktivität; in Illinois ging daraufhin das zentrale Buchhaltungssystem für Zahlungen an Beschäftigte, Rentner und Lieferanten vom Netz, auch Iowa, Colorado und Arizona hatten Ausfälle.",
           "q": [
             2
-          ],
-          "e": false
+          ]
         },
         {
-          "t": "Festsetzen: Die Angreifer legen Webshells ab (z. B. _vti_*.aspx in aspnet_client), heben ihre Rechte mit GodPotato auf SYSTEM an und suchen Machine Keys und Zugangsdaten.",
+          "t": "Eindämmung: Mehrere Staaten nahmen ihre Portale vom Netz, die SSA kappte die Verbindungen zu den Arbeitslosensystemen und will sie nur für nicht betroffene oder als sicher bestätigte Staaten wiederherstellen.",
           "q": [
-            2
-          ],
-          "e": false
-        },
-        {
-          "t": "Ziel: Je nach Gruppe folgen Krypto-Miner, Datendiebstahl oder Ransomware, die Dateien mit der Endung .sorry verschlüsselt.",
-          "q": [
-            1,
-            2
-          ],
-          "e": false
+            0,
+            3
+          ]
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Windows-Server mit IIS und ASP.NET auf dem .NET Framework (Windows 10/11, Server 2016 bis 2025). Windows Server 2012/2012 R2 ist ebenfalls angreifbar, bekommt aber keinen Patch mehr. .NET Core und .NET 5+ sind nicht betroffen. Gefährdet sind vor allem Server, die aus dem Internet erreichbar sind.",
+      "text": "Betroffen sind vor allem Arbeitslosenversicherungs-Portale, dazu Gehalts- und Zahlungssysteme sowie teilweise Krankenversicherungsbörsen. Bestätigte oder gemeldete Störungen gab es unter anderem in Maryland, New Jersey, Missouri, Texas, South Carolina und Kansas; Pennsylvania spricht dagegen von technischen Problemen beim Dienstleister und sieht keinen Sicherheitsvorfall. Weil die SSA neue Anträge nicht mehr abgleicht, können Staaten neue Arbeitslosenanträge zum Teil nicht prüfen; laufende Zahlungen sind weniger betroffen.",
       "q": [
+        0,
+        2,
         3
       ]
     },
@@ -122,80 +125,81 @@
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Das .NET-Framework-Update vom 8.12. und das IIS-Update vom 10.12. einspielen, danach den Server komplett neu starten. Ein IIS-Neustart reicht nicht.",
+          "t": "Vorfall eindämmen: Verbindungen zu möglicherweise betroffenen Partnersystemen trennen und erst nach Prüfung wieder freigeben, wie es die SSA tut.",
           "q": [
-            2,
+            0
+          ]
+        },
+        {
+          "t": "Grundschutz nachweisen: Das Memorandum verlangt, dass Staaten für bestimmte Bundesmittel grundlegende Sicherheitsvorgaben einhalten.",
+          "q": [
+            1
+          ]
+        },
+        {
+          "t": "Modernisieren und abschotten: Bundesbehörden sollen KI-Werkzeuge zur eigenen Abwehr nutzen, Altsysteme erneuern und prüfen, ob einzelne Systeme vom Internet getrennt werden.",
+          "q": [
+            1
+          ]
+        },
+        {
+          "t": "Änderungen an Bankverbindungen und E-Mail-Adressen überwachen, zusätzlich bestätigen lassen und bei Häufungen Alarm auslösen.",
+          "q": [
             3
-          ]
+          ],
+          "e": true
         },
         {
-          "t": "War ein Server ungepatcht im Netz, gilt er als kompromittiert: isolieren und die IIS-Logs sichern.",
+          "t": "SSO-Server mit Mehr-Faktor-Anmeldung, Protokollierung und eng begrenzten Admin-Rechten absichern.",
           "q": [
-            2
-          ]
+            3
+          ],
+          "e": true
         },
         {
-          "t": "Nach Webshells suchen, z. B. _vti_*.aspx in aspnet_client.",
+          "t": "Bürgerinnen und Bürger warnen: nur offizielle Seiten nutzen, denn Betrüger nutzen Ausfälle für Phishing.",
           "q": [
-            2
-          ]
-        },
-        {
-          "t": "ASP.NET-Machine-Keys und Zugangsdaten austauschen, auch in Backups.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Windows Server 2012 vom Netz nehmen oder hinter ein VPN stellen.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Eine WAF nur als Übergangslösung nutzen, sie ersetzt keinen Patch.",
-          "q": [
-            2
+            4
           ]
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "Passt zu Modul 13 (Hacking Web Servers) und Modul 14 (Hacking Web Applications): unauthenticated RCE, Webshells als Persistenz, danach Privilege Escalation mit Potato-Tools (GodPotato) und Diebstahl von Machine Keys. Typische Prüfungsfrage: Warum ist Patchen allein nach einer Kompromittierung keine Bereinigung?",
+      "text": "Passt zu Modul 1 (Information Security Fundamentals: Incident-Handling-Phasen, Cyber Kill Chain), Modul 2 (Footprinting: Daten aus dem Darknet), Modul 5 (Vulnerability Analysis: KI beschleunigt das Finden von Schwachstellen) und Modul 14 (Web-Anwendungen: Kontoübernahme). Begriffe: Containment, Supply-Chain-Risiko, Account Takeover, APT. Typische Frage: Eine Behörde trennt nach einem Angriff sofort alle Verbindungen zu Partnersystemen. Welche Phase des Incident Handlings ist das? Antwort: Containment (Eindämmung), noch vor Eradication und Recovery.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "SecurityWeek",
-      "titel": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
-      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
-      "zeit": "2026-12-14T12:03:00+01:00"
+      "name": "PBS NewsHour / AP",
+      "titel": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
+      "url": "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
+      "zeit": "2026-12-12T16:20:19-05:00"
     },
     {
-      "name": "The Hacker News",
-      "titel": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
-      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
-      "zeit": "2026-12-14"
+      "name": "SecurityWeek / AP",
+      "titel": "Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States",
+      "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/",
+      "zeit": "2026-12-14T09:26:00+00:00"
     },
     {
-      "name": "Huntress",
-      "titel": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
-      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
-      "zeit": "2026-12-12T17:40:00+01:00"
+      "name": "The Record",
+      "titel": "Dept. of Labor coordinating with states on unemployment incident",
+      "url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+      "zeit": "2026-12-11"
     },
     {
-      "name": "Tenable",
-      "titel": "NemesIIS (CVE-2026-142748) FAQ: Remote Code Execution in Microsoft IIS / ASP.NET",
-      "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
-      "zeit": "2026-12-09T13:04:00+01:00"
+      "name": "Nextgov/FCW",
+      "titel": "Maryland declares state of emergency after unemployment systems hack",
+      "url": "https://www.nextgov.com/cybersecurity/2026/12/maryland-declares-state-emergency-after-unemployment-systems-hack/417775/",
+      "zeit": "2026-12-14T15:52:00-05:00"
     },
     {
-      "name": "watchTowr",
-      "titel": "NemesIIS (CVE-2026-142748) FAQ: Microsoft IIS RCE",
-      "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-cve-2026-142748-faq/",
-      "zeit": "2026-12-08T21:00:00+01:00"
+      "name": "StateScoop",
+      "titel": "Maryland Gov. Wes Moore declares state of emergency following cyberattack on state’s unemployment system",
+      "url": "https://statescoop.com/maryland-gov-wes-moore-declares-state-of-emergency-following-cyberattack-on-states-unemployment-system/",
+      "zeit": "2026-12-11T22:06:41+00:00"
     }
   ]
 }
