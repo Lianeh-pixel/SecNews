@@ -1,205 +1,36 @@
 {
-  "datum": "2026-12-15",
-  "erstellt": "2026-12-15T07:05:00+01:00",
-  "art": "Vorfall",
-  "thema": "KI-gestützte Angriffe auf US-Arbeitslosensysteme: Notstand in Maryland, Sozialversicherung kappt Verbindungen",
-  "kurz": "Seit Anfang Dezember legen mutmaßlich KI-gestützte Cyberangriffe Arbeitslosen- und Gehaltssysteme in mehr als einem Dutzend US-Bundesstaaten lahm, Maryland hat als erster Staat den Notstand ausgerufen. Die US-Sozialversicherungsbehörde SSA hat vorsorglich ihre Verbindungen zu den Arbeitslosensystemen der Staaten getrennt, Präsident Trump hat eine Sicherheitsprüfung der Bundesbehörden angeordnet. Wer hinter den Angriffen steckt, ist noch offen.",
-  "fakten": [
-    {
-      "k": "Betroffen",
-      "v": "17 Systeme in über 12 Staaten"
-    },
-    {
-      "k": "Seit",
-      "v": "4. Dezember 2026"
-    },
-    {
-      "k": "Täter",
-      "v": "unbekannt, Ermittlungen laufen"
-    },
-    {
-      "k": "Reaktion",
-      "v": "Notstand Maryland, SSA trennt Verbindungen"
-    }
-  ],
-  "abschnitte": [
-    {
-      "titel": "Lagebild",
-      "text": "Seit dem 4. Dezember werden Computersysteme mehrerer US-Bundesstaaten angegriffen, vor allem Systeme der Arbeitslosenversicherung, aber auch Gehaltsabrechnung und Zahlungsverkehr. Ein Regierungsvertreter sprach gegenüber AP von 17 betroffenen Systemen innerhalb einer Woche, mindestens sieben wurden ganz abgeschaltet. Marylands Gouverneur Wes Moore rief am Freitag, 11. Dezember, den Notstand aus und setzte Cyber-Spezialisten der Nationalgarde ein; das Arbeitslosenportal BEACON ist weiter offline. Am selben Tag ordnete Präsident Trump per Memorandum eine Überprüfung der Cybersicherheit aller zivilen Bundesbehörden an. Die Sozialversicherungsbehörde SSA trennte vorsorglich ihre Verbindungen zu den Arbeitslosensystemen der Staaten, damit sich der Vorfall nicht ausbreitet. Die Bundesregierung hat strafrechtliche Ermittlungen eingeleitet, die Täter sind nicht bekannt.",
-      "q": [
-        0,
-        1,
-        2,
-        4
-      ]
-    },
-    {
-      "titel": "Grundlagen",
-      "begriffe": [
-        {
-          "wort": "KI-Agent",
-          "text": "Ein KI-System, das selbstständig mehrere Schritte nacheinander ausführt. Bei Angriffswerkzeugen genügt oft eine Zieladresse und ein Auftrag, den Rest (Scannen, Ausprobieren, Ausnutzen) erledigt der Agent."
-        },
-        {
-          "wort": "Single Sign-on (SSO)",
-          "text": "Eine zentrale Anmeldung für viele Anwendungen. Praktisch für Nutzer, aber ein lohnendes Ziel: Wer den SSO-Server kontrolliert, kommt an alle angeschlossenen Dienste."
-        },
-        {
-          "wort": "Account Takeover",
-          "text": "Übernahme eines fremden Benutzerkontos, etwa mit gestohlenen Zugangsdaten. Danach ändert der Angreifer häufig E-Mail-Adresse oder Bankverbindung, um Geld umzuleiten."
-        },
-        {
-          "wort": "Drittanbieter-Risiko",
-          "text": "Viele Behörden nutzen dieselben IT-Dienstleister. Wird ein Dienstleister angegriffen, sind alle seine Kunden gleichzeitig gefährdet (Supply-Chain-Risiko)."
-        },
-        {
-          "wort": "Containment",
-          "text": "Die Eindämmungsphase im Incident Handling: Betroffene Systeme werden isoliert oder vom Netz genommen, damit sich ein Angriff nicht weiter ausbreitet."
-        },
-        {
-          "wort": "APT",
-          "text": "Advanced Persistent Threat: eine gut ausgestattete, oft staatlich unterstützte Angreifergruppe, die lange unentdeckt in Netzen bleibt."
-        }
-      ]
-    },
-    {
-      "titel": "Angriffsablauf",
-      "schritte": [
-        {
-          "t": "Vorbereitung: Nach vorläufigen Erkenntnissen aus Missouri könnten die Angreifer Informationen genutzt haben, die aus dem Darknet stammen.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Automatisierung: Fachleute gehen davon aus, dass KI-Werkzeuge eingesetzt wurden, um schneller und an mehr Stellen gleichzeitig anzugreifen. Genannt werden Agenten-Werkzeuge wie Artex und Cairn, denen man nur eine IP-Adresse und ein Ziel vorgibt; ob sie hier im Einsatz waren, ist nicht bestätigt.",
-          "q": [
-            0,
-            2
-          ]
-        },
-        {
-          "t": "Zugriff: In New Jersey fiel ungewöhnliche Aktivität auf Single-Sign-on-Servern auf, über die mehrere Programme laufen, darunter die Arbeitslosenanträge. 112 Personen wurden informiert, dass ihre Daten betroffen sind.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Missbrauch: Die Angriffe gingen mit sprunghaft steigenden Anträgen und auffällig vielen Änderungen an E-Mail-Adressen und Bankverbindungen von Leistungsbeziehenden einher.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Ziel: Das Muster aus neuen Anträgen und geänderten Bankdaten passt zu Leistungsbetrug, bei dem Zahlungen auf Konten der Angreifer umgeleitet werden.",
-          "q": [
-            3
-          ],
-          "e": true
-        },
-        {
-          "t": "Dienstleister: Der IT-Dienstleister CGI meldete verdächtige Aktivität; in Illinois ging daraufhin das zentrale Buchhaltungssystem für Zahlungen an Beschäftigte, Rentner und Lieferanten vom Netz, auch Iowa, Colorado und Arizona hatten Ausfälle.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Eindämmung: Mehrere Staaten nahmen ihre Portale vom Netz, die SSA kappte die Verbindungen zu den Arbeitslosensystemen und will sie nur für nicht betroffene oder als sicher bestätigte Staaten wiederherstellen.",
-          "q": [
-            0,
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "titel": "Betroffene Systeme",
-      "text": "Betroffen sind vor allem Arbeitslosenversicherungs-Portale, dazu Gehalts- und Zahlungssysteme sowie teilweise Krankenversicherungsbörsen. Bestätigte oder gemeldete Störungen gab es unter anderem in Maryland, New Jersey, Missouri, Texas, South Carolina und Kansas; Pennsylvania spricht dagegen von technischen Problemen beim Dienstleister und sieht keinen Sicherheitsvorfall. Weil die SSA neue Anträge nicht mehr abgleicht, können Staaten neue Arbeitslosenanträge zum Teil nicht prüfen; laufende Zahlungen sind weniger betroffen.",
-      "q": [
-        0,
-        2,
-        3
-      ]
-    },
-    {
-      "titel": "Maßnahmen",
-      "punkte": [
-        {
-          "t": "Vorfall eindämmen: Verbindungen zu möglicherweise betroffenen Partnersystemen trennen und erst nach Prüfung wieder freigeben, wie es die SSA tut.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Grundschutz nachweisen: Das Memorandum verlangt, dass Staaten für bestimmte Bundesmittel grundlegende Sicherheitsvorgaben einhalten.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Modernisieren und abschotten: Bundesbehörden sollen KI-Werkzeuge zur eigenen Abwehr nutzen, Altsysteme erneuern und prüfen, ob einzelne Systeme vom Internet getrennt werden.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Änderungen an Bankverbindungen und E-Mail-Adressen überwachen, zusätzlich bestätigen lassen und bei Häufungen Alarm auslösen.",
-          "q": [
-            3
-          ],
-          "e": true
-        },
-        {
-          "t": "SSO-Server mit Mehr-Faktor-Anmeldung, Protokollierung und eng begrenzten Admin-Rechten absichern.",
-          "q": [
-            3
-          ],
-          "e": true
-        },
-        {
-          "t": "Bürgerinnen und Bürger warnen: nur offizielle Seiten nutzen, denn Betrüger nutzen Ausfälle für Phishing.",
-          "q": [
-            4
-          ]
-        }
-      ]
-    },
-    {
-      "titel": "Prüfungsrelevanz (CEH)",
-      "text": "Passt zu Modul 1 (Information Security Fundamentals: Incident-Handling-Phasen, Cyber Kill Chain), Modul 2 (Footprinting: Daten aus dem Darknet), Modul 5 (Vulnerability Analysis: KI beschleunigt das Finden von Schwachstellen) und Modul 14 (Web-Anwendungen: Kontoübernahme). Begriffe: Containment, Supply-Chain-Risiko, Account Takeover, APT. Typische Frage: Eine Behörde trennt nach einem Angriff sofort alle Verbindungen zu Partnersystemen. Welche Phase des Incident Handlings ist das? Antwort: Containment (Eindämmung), noch vor Eradication und Recovery.",
-      "e": true
-    }
-  ],
+  "datum": "2026-12-16",
+  "erstellt": "2026-12-16T03:03:45Z",
+  "auto": true,
+  "art": "Schlagzeile",
+  "thema": "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
+  "kurz": "Investigators arrested a suspect in Romania, seized or disrupted over 300 servers and domains, and seized over $3.2 million. The post Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested appeared first on SecurityWeek .",
+  "fakten": [],
+  "abschnitte": [],
   "quellen": [
     {
-      "name": "PBS NewsHour / AP",
-      "titel": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
-      "url": "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
-      "zeit": "2026-12-12T16:20:19-05:00"
-    },
-    {
-      "name": "SecurityWeek / AP",
-      "titel": "Trump Orders Federal Cybersecurity Review as AI-Fueled Attacks Hit States",
-      "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/",
-      "zeit": "2026-12-14T09:26:00+00:00"
+      "name": "SecurityWeek",
+      "titel": "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
+      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/",
+      "zeit": "2026-12-15T11:29:22Z"
     },
     {
       "name": "The Record",
-      "titel": "Dept. of Labor coordinating with states on unemployment incident",
-      "url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
-      "zeit": "2026-12-11"
+      "titel": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
+      "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
+      "zeit": "2026-12-14T20:00:00Z"
     },
     {
-      "name": "Nextgov/FCW",
-      "titel": "Maryland declares state of emergency after unemployment systems hack",
-      "url": "https://www.nextgov.com/cybersecurity/2026/12/maryland-declares-state-emergency-after-unemployment-systems-hack/417775/",
-      "zeit": "2026-12-14T15:52:00-05:00"
+      "name": "The Hacker News",
+      "titel": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "zeit": "2026-12-14T16:52:05Z"
     },
     {
-      "name": "StateScoop",
-      "titel": "Maryland Gov. Wes Moore declares state of emergency following cyberattack on state’s unemployment system",
-      "url": "https://statescoop.com/maryland-gov-wes-moore-declares-state-of-emergency-following-cyberattack-on-states-unemployment-system/",
-      "zeit": "2026-12-11T22:06:41+00:00"
+      "name": "BleepingComputer",
+      "titel": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "zeit": "2026-12-14T16:36:17Z"
     }
   ]
 }
