@@ -1,31 +1,31 @@
 {
-  "datum": "2026-12-16",
-  "erstellt": "2026-12-16T06:44:45+01:00",
-  "art": "Recht & Politik",
-  "thema": "Operation Dystopia: Internationale Ermittler zerschlagen Infrastruktur der Ransomware-Gruppe Akira",
-  "kurz": "Ermittler aus 13 Ländern haben unter Koordination von Europol und Eurojust über 300 Server und Domains der Ransomware-Gruppe Akira beschlagnahmt oder gestört und mehr als 3 Millionen Euro sichergestellt. In Rumänien wurde ein 25-jähriger Ukrainer festgenommen, der als Bulletproof-Hoster die Infrastruktur der Gruppe aufgebaut haben soll. Akira ist eine der aktivsten Erpressergruppen weltweit, ihre Leak-Seite ist allerdings weiterhin online.",
+  "datum": "2026-12-17",
+  "erstellt": "2026-12-17T06:45:46+01:00",
+  "art": "Abwehr",
+  "thema": "Keenadu: BSI kapert Hintertür auf infizierten Android-Tablets, um Besitzer direkt zu warnen",
+  "kurz": "Das BSI zeigt seit dem 16. Dezember auf Android-Tablets, die mit der ab Werk vorinstallierten Hintertür Keenadu infiziert sind, eine Warnung direkt auf dem Bildschirm an. Möglich wird das durch Sinkholing: Der Steuerungsverkehr der Schadsoftware wird auf BSI-Server umgeleitet, und das BSI nutzt die Hintertür selbst, um den Hinweis anzuzeigen. Betroffen sind vor allem günstige Tablets wenig bekannter Hersteller; ein Zurücksetzen auf Werkseinstellungen hilft nicht.",
   "fakten": [
     {
-      "k": "Operation",
-      "v": "Dystopia, Zugriff am 9.12.2026"
+      "k": "Wer",
+      "v": "BSI, mit BfDI und Telekom Security"
     },
     {
-      "k": "Beteiligt",
-      "v": "13 Länder, Europol, Eurojust"
+      "k": "Methode",
+      "v": "Sinkholing + Warnung über die Hintertür"
     },
     {
-      "k": "Sichergestellt",
-      "v": "300+ Server/Domains, über 3 Mio. €"
+      "k": "Rechtsgrundlage",
+      "v": "§ 16 BSI-Gesetz"
     },
     {
-      "k": "Akira",
-      "v": "seit März 2023, ca. 12.000 Opfer"
+      "k": "Ziel",
+      "v": "Keenadu-Backdoor in Tablet-Firmware"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Am 9. Dezember 2026 haben Strafverfolgungsbehörden aus 13 Ländern, darunter Deutschland, Frankreich, die Niederlande, Großbritannien, die Schweiz und die USA, gemeinsam gegen die Ransomware-Gruppe Akira zugeschlagen. Europol und Eurojust koordinierten die Aktion, die auf rund drei Jahre Ermittlungen zurückgeht. Mehr als 300 Server und Domains wurden beschlagnahmt oder gestört, über 750 Server forensisch gesichert und mehr als 3 Millionen Euro in Kryptowährung und Bargeld eingezogen. Sichergestellt wurden außerdem Protokolle, Krypto-Wallets und Kommunikation der Gruppe. Mehr als 1.650 Opfer wurden benachrichtigt. In Rumänien wurde ein 25-jähriger Ukrainer festgenommen; er soll seit August 2025 als Bulletproof-Hoster die Server der Gruppe in 25 Ländern aufgebaut und dafür etwa 15.000 US-Dollar im Monat in Kryptowährung erhalten haben. Grundlage war ein Schweizer Haftbefehl, die Schweiz beantragt seine Auslieferung. Private Partner wie Bitdefender, Intel 471, Group-IB und Qintel lieferten Malware-Analysen und Infrastruktur-Kartierung. Die Leak-Seite von Akira ist trotz der Aktion weiterhin erreichbar.",
+      "text": "Das Bundesamt für Sicherheit in der Informationstechnik (BSI) warnt seit dem 16. Dezember 2026 Besitzer von Android-Tablets, die mit der Schadsoftware Keenadu infiziert sind, direkt auf ihrem Gerät. Dafür hat das BSI den Verkehr zwischen den infizierten Geräten und den Steuerungsservern der Täter auf eigene Server umgeleitet. Die Täter verlieren so den Zugriff, und das BSI schickt der Schadsoftware selbst den Befehl, einen Warnhinweis anzuzeigen. Die Aktion erfolgt im Einvernehmen mit dem Bundesdatenschutzbeauftragten (BfDI) und wird von der Deutsche Telekom Security GmbH unterstützt. Auf persönliche Daten der Geräte greift das BSI nach eigenen Angaben nicht zu. Wie viele Geräte erreicht wurden, hat das BSI nicht veröffentlicht.",
       "q": [
         0,
         1,
@@ -36,28 +36,28 @@
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Ransomware",
-          "text": "Schadsoftware, die Daten verschlüsselt und erst gegen Lösegeld wieder freigeben soll. Heute meist kombiniert mit Datendiebstahl."
+          "wort": "Backdoor (Hintertür)",
+          "text": "Versteckter Zugang, über den Angreifer ein Gerät aus der Ferne steuern können, ohne dass der Besitzer es merkt."
         },
         {
-          "wort": "Double Extortion",
-          "text": "Doppelte Erpressung: Die Angreifer verschlüsseln nicht nur, sondern stehlen vorher Daten und drohen, sie auf einer Leak-Seite zu veröffentlichen."
+          "wort": "Supply-Chain-Angriff",
+          "text": "Angriff auf die Lieferkette: Die Schadsoftware wird schon bei Herstellung oder Auslieferung eingeschleust, etwa in die Firmware, sodass das Gerät bereits infiziert beim Kunden ankommt."
         },
         {
-          "wort": "Bulletproof Hosting",
-          "text": "Hosting-Anbieter, die Beschwerden und Behördenanfragen bewusst ignorieren und Kriminellen so eine schwer abschaltbare Infrastruktur bieten, oft mit falschen Identitäten registriert."
+          "wort": "Firmware",
+          "text": "Die fest im Gerät verankerte Systemsoftware. Schadcode dort übersteht auch ein Zurücksetzen auf Werkseinstellungen."
         },
         {
-          "wort": "Ransomware-as-a-Service (RaaS)",
-          "text": "Geschäftsmodell, bei dem Entwickler ihre Ransomware an „Affiliates“ vermieten und am Lösegeld beteiligt werden. Akira arbeitet laut Europol eher wie ein Unternehmen mit festen Rollen."
+          "wort": "Command-and-Control (C2)",
+          "text": "Server, über die Angreifer infizierten Geräten Befehle schicken und Daten empfangen. Ohne C2 ist ein Botnetz praktisch führungslos."
         },
         {
-          "wort": "Initial Access",
-          "text": "Der erste Zugang ins Zielnetz, etwa über gestohlene Zugangsdaten oder eine Schwachstelle in einem VPN-Gateway."
+          "wort": "Sinkholing",
+          "text": "Abwehrverfahren, bei dem Verbindungen zu Angreifer-Servern (z. B. per DNS) auf einen Server der Verteidiger umgeleitet werden. So werden Angreifer ausgesperrt und infizierte Geräte sichtbar."
         },
         {
-          "wort": "Hypervisor (ESXi)",
-          "text": "Software, auf der viele virtuelle Maschinen laufen. Wird der Hypervisor verschlüsselt, fallen auf einen Schlag alle darauf laufenden Server aus."
+          "wort": "Botnetz",
+          "text": "Verbund vieler infizierter Geräte, die zentral gesteuert werden, etwa für Werbebetrug, Spam oder DDoS-Angriffe."
         }
       ]
     },
@@ -65,7 +65,45 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Erstzugang: Akira verschafft sich Zugang über gestohlene Zugangsdaten oder Schwachstellen in VPN- und Randgeräten, etwa Cisco ASA/FTD (CVE-2023-20269) und SonicWall SSL-VPN (CVE-2024-40766); auch MFA-geschützte SonicWall-Konten wurden übernommen.",
+          "t": "Einschleusen: Keenadu wird bereits beim Bau der Firmware mancher Tablet-Modelle eingebaut; einige infizierte Firmware-Versionen waren gültig signiert und kamen auch per Online-Update (OTA) auf die Geräte.",
+          "q": [
+            0,
+            3
+          ]
+        },
+        {
+          "t": "Weitere Verbreitungswege: Varianten steckten auch in vorinstallierten System-Apps (z. B. Gesichtsentsperrung) und in Smart-Home-Kamera-Apps bei Google Play, die über 300.000 Mal heruntergeladen und inzwischen entfernt wurden.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Einnisten: Die Firmware-Variante schleust sich in den Android-Prozess Zygote ein, sodass in jeder gestarteten App eine Kopie des Schadcodes läuft. Damit haben die Täter praktisch uneingeschränkte Kontrolle.",
+          "q": [
+            0,
+            3
+          ]
+        },
+        {
+          "t": "Tarnung: Laut Kaspersky bleibt die Firmware-Variante inaktiv, wenn Sprache und Zeitzone auf China eingestellt sind oder Google Play fehlt.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Missbrauch: Bisher dienen die Geräte vor allem für Werbebetrug (automatische Klicks auf Anzeigen) und das Umleiten von Suchanfragen; über die Hintertür könnten aber jederzeit weitere Module nachgeladen werden.",
+          "q": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Funktionsweise",
+      "schritte": [
+        {
+          "t": "Umleiten: Deutsche Internetanbieter leiten auf Anordnung die Verbindungen infizierter Geräte zu den Steuerungsservern auf Server des BSI um (Sinkhole).",
           "q": [
             0,
             1,
@@ -73,80 +111,27 @@
           ]
         },
         {
-          "t": "Ausbreitung: Im Netz nutzt die Gruppe weitere Lücken, zum Beispiel in Veeam Backup & Replication (CVE-2024-40711) und eine Authentifizierungsumgehung in VMware ESXi (CVE-2024-37085).",
+          "t": "Aussperren: Die Täter erreichen die Geräte nicht mehr und können keine weitere Schadsoftware nachladen.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Warnen: Das BSI schickt der Hintertür einen Befehl, der eine Warnung auf den Bildschirm bringt. Sie lässt sich 15 Sekunden lang nicht schließen, hinterlässt eine Erinnerung in der Statusleiste und kommt frühestens nach 8 Stunden wieder, solange die Infektion besteht.",
           "q": [
             0
           ]
         },
         {
-          "t": "Datendiebstahl: Vor der Verschlüsselung werden sensible Dateien abgezogen, um zusätzlich mit Veröffentlichung drohen zu können.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Verschlüsselung: Neben Windows-Systemen verschlüsselt ein eigener Linux-Verschlüssler VMware-ESXi-Hosts und damit viele virtuelle Maschinen gleichzeitig, später kamen Nutanix-Umgebungen dazu. Als ein EDR den Windows-Verschlüssler blockierte, nutzte die Gruppe einmal sogar eine gehackte Webcam.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Erpressung: Die Lösegeldforderung folgt per E-Mail, Telefon oder durch Druck auf Mitarbeitende; die gestohlenen Daten werden laut Behörden auch nach Zahlung nicht gelöscht.",
-          "q": [
-            0,
-            2
-          ]
-        }
-      ]
-    },
-    {
-      "titel": "Was sich ändert",
-      "text": "Die Gruppe ist geschwächt, aber nicht beseitigt: Die Leak-Seite läuft weiter, und die Behörden richten sich mit einer eigenen Webseite und einem spöttischen Video direkt an Mitglieder und Affiliates, um Misstrauen innerhalb der Gruppe zu säen. Die sichergestellten Protokolle, Wallets und Kommunikationsdaten können zu weiteren Festnahmen führen. Das FBI warnte nach eigenen Angaben über 1.000 mögliche Opfer vorab, sodass Dutzende einer Verschlüsselung entgingen. Akira soll weltweit rund 355 Millionen Euro erpresst haben, davon etwa 224 Millionen Euro seit September 2025.",
-      "q": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "titel": "Betroffene Systeme",
-      "text": "Akira ist mit etwa 12.000 betroffenen Organisationen verbunden; allein in den USA bestätigt das Justizministerium 1.830 Angriffe, vor allem auf Schulbezirke, Krankenhäuser, Finanzinstitute und kritische Infrastruktur. Bekannte Opfer sind unter anderem Nissan Oceania, Tietoevry, die Stanford University, der Toronto Zoo und Hitachi Vantara.",
-      "q": [
-        0,
-        1,
-        2
-      ]
-    },
-    {
-      "titel": "Maßnahmen",
-      "punkte": [
-        {
-          "t": "VPN-Gateways und Firewalls (Cisco, SonicWall) zeitnah patchen und auf die oben genannten CVEs prüfen.",
+          "t": "Grenzen: Die Warnung entfernt nichts, verlangt keine Eingaben und enthält keine Links. Das BSI hat den Code der Warnung auf GitHub veröffentlicht.",
           "q": [
             0,
             1
           ]
         },
         {
-          "t": "Backup-Server wie Veeam und Hypervisoren wie ESXi aktualisieren und vom normalen Netz trennen.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Zugangsdaten für VPN-Konten regelmäßig erneuern, MFA nutzen und ungewöhnliche Anmeldungen überwachen, denn MFA allein hat Akira nicht immer aufgehalten.",
-          "q": [
-            0
-          ],
-          "e": true
-        },
-        {
-          "t": "Offline- oder unveränderliche Backups vorhalten und die Wiederherstellung üben.",
-          "q": [],
-          "e": true
-        },
-        {
-          "t": "Im Ernstfall kein Lösegeld zahlen und Behörden einschalten: Akira löscht gestohlene Daten laut Ermittlern auch nach Zahlung nicht.",
+          "t": "Datenschutz: Verbindungsdaten aus dem Sinkhole werden nach höchstens drei Monaten gelöscht; Rechtsgrundlage ist § 16 BSI-Gesetz.",
           "q": [
             0
           ]
@@ -154,30 +139,86 @@
       ]
     },
     {
+      "titel": "Betroffene Systeme",
+      "text": "Betroffen sind vor allem günstige Android-Tablets weniger bekannter Hersteller, bei denen Keenadu ab Werk in der Firmware steckt. Das BSI nennt als Beispiele bestimmte iPlay-Modelle von Alldocube sowie Geräte von Acer; für einige Modelle gibt es bereinigte Firmware-Updates. Kaspersky meldete bei der Entdeckung im Februar 2026 über 13.000 infizierte Geräte, unter anderem in Deutschland; spätere Auswertungen von Kaspersky kommen laut The Hacker News auf mehr als 220.000 Geräte weltweit.",
+      "q": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Wer die BSI-Warnung sieht: Tablet nicht weiter benutzen und WLAN sowie mobile Daten trennen.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Beim Hersteller nach einer bereinigten Firmware für das genaue Modell suchen; gibt es keine, Händler wegen Rückgabe oder Umtausch kontaktieren.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Kein Vertrauen auf Werksreset: Die Schadsoftware sitzt in der Firmware und übersteht das Zurücksetzen.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Passwörter aller Konten, die auf dem Tablet genutzt wurden, von einem anderen, vertrauenswürdigen Gerät aus ändern.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Vorsicht vor Fälschungen: Das BSI fragt nie nach Passwörtern oder Bankdaten, verlangt kein Geld und keine Klicks auf Links.",
+          "q": [
+            1
+          ]
+        },
+        {
+          "t": "Für Unternehmen: Nur Geräte bekannter Hersteller mit Sicherheitsupdates beschaffen und unbekannte Geräte vom Firmennetz fernhalten (z. B. per Netzwerkzugangskontrolle).",
+          "e": true
+        }
+      ]
+    },
+    {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "Passt zu Modul 7 (Malware Threats: Ransomware, Double Extortion), Modul 6 (System Hacking: Rechteausweitung, Persistenz) und Modul 1 (Introduction to Ethical Hacking: Cyber Kill Chain, Rechtsrahmen, internationale Zusammenarbeit). Typische Prüfungsfrage: „Ein Angreifer stiehlt vor der Verschlüsselung Daten und droht mit ihrer Veröffentlichung. Wie heißt diese Taktik?“ Antwort: Double Extortion. Ebenfalls wichtig: Warum ist ein ungepatchtes VPN-Gateway ein typischer Initial-Access-Vektor?",
-      "q": [],
+      "text": "Passt zu CEH v13 Modul 7 (Malware Threats: Backdoors, Botnetze, C2), Modul 17 (Hacking Mobile Platforms: Android-Malware, vorinstallierte Schadsoftware) und Modul 10 (Denial-of-Service: Botnetze und Gegenmaßnahmen wie Sinkholing). Wichtige Begriffe: Supply-Chain-Angriff, Firmware-Persistenz, C2-Kanal, Sinkhole. Typische Prüfungsfrage: „Welche Technik leitet den Verkehr infizierter Bots zu einem von Verteidigern kontrollierten Server um, um das Botnetz zu stören?“ Antwort: Sinkholing.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "BleepingComputer",
-      "titel": "Akira ransomware disrupted in global takedown of 300 servers, domains",
-      "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-      "zeit": "2026-12-14T16:36:17Z"
-    },
-    {
-      "name": "SecurityWeek",
-      "titel": "Akira Ransomware Disrupted, Bulletproof Hosting Provider Arrested",
-      "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/",
-      "zeit": "2026-12-15T11:29:22Z"
-    },
-    {
       "name": "The Hacker News",
-      "titel": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
-      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
-      "zeit": "2026-12-14T16:52:05Z"
+      "titel": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
+      "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+      "zeit": "2026-12-16"
+    },
+    {
+      "name": "PC-Welt",
+      "titel": "BSI warnt jetzt Android-Nutzer direkt auf dem Gerät vor Schadsoftware mit Pop-Up",
+      "url": "https://www.pcwelt.de/article/3314774/bsi-warnt-android-nutzer-keenadu-malware.html",
+      "zeit": "2026-12-16"
+    },
+    {
+      "name": "netzwelt",
+      "titel": "BSI zeigt Pop-up direkt auf dem Gerät: Wer diese Meldung auf seinem Android-Tablet sieht, ist infiziert",
+      "url": "https://www.netzwelt.de/news/262199-bsi-zeigt-pop-up-direkt-geraet-meldung-seinem-android-tablet-sieht-infiziert.html",
+      "zeit": "2026-12-16T10:30:00+01:00"
+    },
+    {
+      "name": "Kaspersky",
+      "titel": "Kaspersky discovers Keenadu, a multifaceted Android malware that can come preinstalled on new devices",
+      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-discovers-keenadu-a-multifaceted-android-malware-that-can-come-preinstalled-on-new-devices",
+      "zeit": "2026-02-17"
     }
   ]
 }
