@@ -1,0 +1,199 @@
+{
+  "datum": "2026-12-18",
+  "erstellt": "2026-12-18T06:45:50+01:00",
+  "art": "Schwachstelle",
+  "thema": "Cisco ASA und FTD (CVE-2026-131524): Kritische Lücke im VPN-Webserver erlaubt Root-Zugriff und wird aktiv ausgenutzt",
+  "kurz": "Cisco warnt vor einer Lücke mit der Höchstwertung CVSS 10.0 im VPN-Webserver seiner Firewalls ASA und FTD, über die Angreifer ohne Anmeldung Code als root ausführen können. Die Lücke wird seit November aktiv ausgenutzt, und die US-Behörde CISA hat sie in ihren Katalog ausgenutzter Schwachstellen aufgenommen. Ein Workaround existiert nicht: Betroffene Firewalls mit SSL-VPN oder IKEv2-Fernzugriff müssen sofort aktualisiert und auf Spuren einer Kompromittierung geprüft werden.",
+  "fakten": [
+    {
+      "k": "CVE",
+      "v": "CVE-2026-131524"
+    },
+    {
+      "k": "CVSS",
+      "v": "10.0 (kritisch), Heap-Überlauf CWE-122"
+    },
+    {
+      "k": "Betrifft",
+      "v": "Cisco Secure Firewall ASA und FTD mit SSL-VPN oder IKEv2-Fernzugriff"
+    },
+    {
+      "k": "Patch",
+      "v": "Seit den Hardening-Releases vom September 2026, kein Workaround"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Cisco hat am 16. Dezember eine Sicherheitsmeldung zu CVE-2026-131524 veröffentlicht. Die Lücke steckt im VPN-Webserver, den die Firewall-Software Secure Firewall ASA (Adaptive Security Appliance) und FTD (Firewall Threat Defense) gemeinsam nutzen. Ein Angreifer ohne Zugangsdaten kann mit präparierten HTTP-Anfragen einen Speicherfehler auslösen und damit entweder das Gerät zum Absturz bringen oder eigenen Code mit root-Rechten ausführen. Cisco stieß bei der Bearbeitung eines Support-Falls auf die Schwachstelle und erfuhr im November 2026, dass sie bereits ausgenutzt wird. Wer hinter den Angriffen steckt und wie viele Organisationen betroffen sind, hat Cisco nicht mitgeteilt. Die CISA nahm die Lücke am 16. Dezember in ihren Katalog bekannter ausgenutzter Schwachstellen (KEV) auf; US-Bundesbehörden müssen bis zum 19. Dezember patchen und ihre Geräte forensisch prüfen.",
+      "q": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "Heap-Überlauf (CWE-122)",
+          "text": "Ein Programm schreibt mehr Daten in einen dynamisch reservierten Speicherbereich (Heap), als dort Platz haben. Dabei werden benachbarte Daten überschrieben, was Angreifer nutzen können, um den Programmablauf umzulenken und eigenen Code auszuführen."
+        },
+        {
+          "wort": "Remote Code Execution (RCE)",
+          "text": "Ein Angreifer bringt ein fremdes System über das Netzwerk dazu, von ihm gewählte Befehle auszuführen, ohne vor Ort zu sein. Ohne nötige Anmeldung (pre-auth) ist das die gefährlichste Form."
+        },
+        {
+          "wort": "SSL-VPN / IKEv2-Fernzugriff",
+          "text": "Zwei Arten, wie sich Mitarbeitende von außen sicher ins Firmennetz verbinden. Damit das funktioniert, lauscht auf der Firewall ein Dienst, der aus dem Internet erreichbar sein muss, und genau das macht ihn zum Angriffsziel."
+        },
+        {
+          "wort": "CVSS-Vektor",
+          "text": "Kurzschreibweise, wie die Bewertung zustande kommt. AV:N/AC:L/PR:N/UI:N heißt: über das Netzwerk, einfach auszunutzen, ohne Rechte, ohne Mithilfe eines Nutzers; S:C bedeutet, dass die Auswirkungen über die verwundbare Komponente hinausreichen."
+        },
+        {
+          "wort": "KEV-Katalog",
+          "text": "Liste der US-Cyberbehörde CISA mit Schwachstellen, deren Ausnutzung nachgewiesen ist. Für US-Bundesbehörden gelten feste Fristen zum Schließen; vielen Unternehmen dient sie als Prioritätenliste."
+        },
+        {
+          "wort": "Edge-Gerät",
+          "text": "Gerät am Rand des Netzes, etwa Firewall oder VPN-Gateway, das direkt aus dem Internet erreichbar ist. Wer es übernimmt, steht oft schon innerhalb der Verteidigung."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Aufklärung: Angreifer können aus dem Internet erreichbare VPN-Webserver von ASA- und FTD-Geräten aufspüren. Laut Censys waren am 16. Dezember rund 132.000 solcher Firewalls sichtbar, bei etwa 88.000 davon der VPN-Webserver.",
+          "q": [
+            5
+          ],
+          "e": true
+        },
+        {
+          "t": "Voraussetzung: Verwundbar ist ein Gerät nur, wenn SSL-VPN auf einer Schnittstelle oder IKEv2-Fernzugriff mit Client-Services aktiviert ist, also typischerweise das Firmen-VPN.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Auslösen: Der Angreifer schickt ohne Anmeldung speziell präparierte HTTP-Anfragen an den VPN-Webserver. Durch fehlerhafte Behandlung eines internen Puffers kommt es zum Heap-Überlauf.",
+          "q": [
+            0,
+            4
+          ]
+        },
+        {
+          "t": "Ergebnis: Je nach Ausführung stürzt das Gerät ab und startet neu (Denial of Service) oder der Angreifer führt beliebigen Code als root aus und übernimmt die Firewall vollständig.",
+          "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Nachwirkung: Ein späteres Update schließt nur die Lücke, entfernt aber keinen Angreifer, der sich bereits eingenistet hat. Deshalb raten Fachleute, ungepatchte Geräte als möglicherweise kompromittiert zu behandeln.",
+          "q": [
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Betroffen sind Cisco Secure Firewall ASA und FTD mit aktiviertem SSL-VPN oder IKEv2-Fernzugriff mit Client-Services. Behoben ist die Lücke ab ASA 9.16.4.103, 9.18.4.94, 9.20.4.49, 9.22.3.26, 9.23.1.47 und 9.24.1.26 sowie FTD 7.0.10, 7.2.12, 7.4.8, 7.6.6, 7.7.13 und 10.0.2; diese Fixes kamen bereits mit den Hardening-Releases im September, eine eigene CVE und Warnung gab es erst jetzt. Das Firewall Management Center (FMC) ist nicht betroffen. Am selben Tag hat Cisco vier weitere SSL-VPN-Lücken veröffentlicht (CVE-2026-131525, -131526, -131527, -131529), unter anderem eine Umgehung der Anmeldung und die Übernahme fremder Anmeldeversuche. Diese deckt das September-Update nicht ab; sie sind laut Cisco bisher nicht ausgenutzt und erst in neueren Versionen bzw. Hotfixes behoben.",
+      "q": [
+        0,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Konfiguration prüfen: Mit show running-config nachsehen, ob webvpn mit enable <Schnittstelle> oder crypto ikev2 enable mit client-services aktiv ist.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Sofort aktualisieren: Mit dem Cisco Software Checker die passende behobene Version ermitteln; einen Workaround gibt es nicht.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Auch die vier zusätzlichen SSL-VPN-Lücken mitschließen: Die Versionen aus der separaten Meldung (z. B. ASA 9.20.4.54, 9.22.3.50, 9.24.10.3 oder die FTD-Hotfixes) installieren oder auf einen unterstützten Zweig migrieren.",
+          "q": [
+            1,
+            3
+          ]
+        },
+        {
+          "t": "Auf Kompromittierung prüfen: Geräte, die vor dem Update erreichbar waren, forensisch untersuchen, da ein Patch einen vorhandenen Angreifer nicht entfernt.",
+          "q": [
+            4,
+            5
+          ]
+        },
+        {
+          "t": "Angriffsfläche verkleinern: Nicht benötigte VPN-Dienste abschalten und Protokolle der Firewall zentral sammeln, damit Abstürze und ungewöhnliche Anfragen auffallen.",
+          "q": [
+            0
+          ],
+          "e": true
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "Passt zu Modul 5 (Vulnerability Analysis: CVSS-Vektoren lesen, KEV als Priorisierung), Modul 12 (Evading IDS, Firewalls and Honeypots: Firewalls und VPN-Gateways selbst als Angriffsziel) und Modul 6 (System Hacking: Buffer Overflow führt zu Codeausführung mit höchsten Rechten). Typische Prüfungsfrage: „Eine Schwachstelle hat den Vektor AV:N/AC:L/PR:N/UI:N. Was bedeutet PR:N?“ Antwort: Der Angreifer benötigt keinerlei Berechtigungen oder Anmeldung, um die Lücke auszunutzen.",
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "Cisco",
+      "titel": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+      "zeit": "2026-12-16T16:00:00Z"
+    },
+    {
+      "name": "SecurityWeek",
+      "titel": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+      "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
+      "zeit": "2026-12-17T10:37:49Z"
+    },
+    {
+      "name": "BleepingComputer",
+      "titel": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+      "zeit": "2026-12-16"
+    },
+    {
+      "name": "The Hacker News",
+      "titel": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "zeit": "2026-12-16"
+    },
+    {
+      "name": "Rapid7",
+      "titel": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd/",
+      "zeit": "2026-12-16"
+    },
+    {
+      "name": "Censys",
+      "titel": "Dec 16 Advisory: Cisco Secure Firewall ASA and FTD VPN Web Server Remote Code Execution [CVE-2026-131524]",
+      "url": "https://censys.com/advisory/cve-2026-131524/",
+      "zeit": "2026-12-16"
+    }
+  ]
+}

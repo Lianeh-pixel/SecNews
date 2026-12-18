@@ -1,63 +1,64 @@
 {
-  "datum": "2026-12-17",
-  "erstellt": "2026-12-17T06:45:46+01:00",
-  "art": "Abwehr",
-  "thema": "Keenadu: BSI kapert Hintertür auf infizierten Android-Tablets, um Besitzer direkt zu warnen",
-  "kurz": "Das BSI zeigt seit dem 16. Dezember auf Android-Tablets, die mit der ab Werk vorinstallierten Hintertür Keenadu infiziert sind, eine Warnung direkt auf dem Bildschirm an. Möglich wird das durch Sinkholing: Der Steuerungsverkehr der Schadsoftware wird auf BSI-Server umgeleitet, und das BSI nutzt die Hintertür selbst, um den Hinweis anzuzeigen. Betroffen sind vor allem günstige Tablets wenig bekannter Hersteller; ein Zurücksetzen auf Werkseinstellungen hilft nicht.",
+  "datum": "2026-12-18",
+  "erstellt": "2026-12-18T06:45:50+01:00",
+  "art": "Schwachstelle",
+  "thema": "Cisco ASA und FTD (CVE-2026-131524): Kritische Lücke im VPN-Webserver erlaubt Root-Zugriff und wird aktiv ausgenutzt",
+  "kurz": "Cisco warnt vor einer Lücke mit der Höchstwertung CVSS 10.0 im VPN-Webserver seiner Firewalls ASA und FTD, über die Angreifer ohne Anmeldung Code als root ausführen können. Die Lücke wird seit November aktiv ausgenutzt, und die US-Behörde CISA hat sie in ihren Katalog ausgenutzter Schwachstellen aufgenommen. Ein Workaround existiert nicht: Betroffene Firewalls mit SSL-VPN oder IKEv2-Fernzugriff müssen sofort aktualisiert und auf Spuren einer Kompromittierung geprüft werden.",
   "fakten": [
     {
-      "k": "Wer",
-      "v": "BSI, mit BfDI und Telekom Security"
+      "k": "CVE",
+      "v": "CVE-2026-131524"
     },
     {
-      "k": "Methode",
-      "v": "Sinkholing + Warnung über die Hintertür"
+      "k": "CVSS",
+      "v": "10.0 (kritisch), Heap-Überlauf CWE-122"
     },
     {
-      "k": "Rechtsgrundlage",
-      "v": "§ 16 BSI-Gesetz"
+      "k": "Betrifft",
+      "v": "Cisco Secure Firewall ASA und FTD mit SSL-VPN oder IKEv2-Fernzugriff"
     },
     {
-      "k": "Ziel",
-      "v": "Keenadu-Backdoor in Tablet-Firmware"
+      "k": "Patch",
+      "v": "Seit den Hardening-Releases vom September 2026, kein Workaround"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Das Bundesamt für Sicherheit in der Informationstechnik (BSI) warnt seit dem 16. Dezember 2026 Besitzer von Android-Tablets, die mit der Schadsoftware Keenadu infiziert sind, direkt auf ihrem Gerät. Dafür hat das BSI den Verkehr zwischen den infizierten Geräten und den Steuerungsservern der Täter auf eigene Server umgeleitet. Die Täter verlieren so den Zugriff, und das BSI schickt der Schadsoftware selbst den Befehl, einen Warnhinweis anzuzeigen. Die Aktion erfolgt im Einvernehmen mit dem Bundesdatenschutzbeauftragten (BfDI) und wird von der Deutsche Telekom Security GmbH unterstützt. Auf persönliche Daten der Geräte greift das BSI nach eigenen Angaben nicht zu. Wie viele Geräte erreicht wurden, hat das BSI nicht veröffentlicht.",
+      "text": "Cisco hat am 16. Dezember eine Sicherheitsmeldung zu CVE-2026-131524 veröffentlicht. Die Lücke steckt im VPN-Webserver, den die Firewall-Software Secure Firewall ASA (Adaptive Security Appliance) und FTD (Firewall Threat Defense) gemeinsam nutzen. Ein Angreifer ohne Zugangsdaten kann mit präparierten HTTP-Anfragen einen Speicherfehler auslösen und damit entweder das Gerät zum Absturz bringen oder eigenen Code mit root-Rechten ausführen. Cisco stieß bei der Bearbeitung eines Support-Falls auf die Schwachstelle und erfuhr im November 2026, dass sie bereits ausgenutzt wird. Wer hinter den Angriffen steckt und wie viele Organisationen betroffen sind, hat Cisco nicht mitgeteilt. Die CISA nahm die Lücke am 16. Dezember in ihren Katalog bekannter ausgenutzter Schwachstellen (KEV) auf; US-Bundesbehörden müssen bis zum 19. Dezember patchen und ihre Geräte forensisch prüfen.",
       "q": [
         0,
         1,
-        2
+        2,
+        5
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Backdoor (Hintertür)",
-          "text": "Versteckter Zugang, über den Angreifer ein Gerät aus der Ferne steuern können, ohne dass der Besitzer es merkt."
+          "wort": "Heap-Überlauf (CWE-122)",
+          "text": "Ein Programm schreibt mehr Daten in einen dynamisch reservierten Speicherbereich (Heap), als dort Platz haben. Dabei werden benachbarte Daten überschrieben, was Angreifer nutzen können, um den Programmablauf umzulenken und eigenen Code auszuführen."
         },
         {
-          "wort": "Supply-Chain-Angriff",
-          "text": "Angriff auf die Lieferkette: Die Schadsoftware wird schon bei Herstellung oder Auslieferung eingeschleust, etwa in die Firmware, sodass das Gerät bereits infiziert beim Kunden ankommt."
+          "wort": "Remote Code Execution (RCE)",
+          "text": "Ein Angreifer bringt ein fremdes System über das Netzwerk dazu, von ihm gewählte Befehle auszuführen, ohne vor Ort zu sein. Ohne nötige Anmeldung (pre-auth) ist das die gefährlichste Form."
         },
         {
-          "wort": "Firmware",
-          "text": "Die fest im Gerät verankerte Systemsoftware. Schadcode dort übersteht auch ein Zurücksetzen auf Werkseinstellungen."
+          "wort": "SSL-VPN / IKEv2-Fernzugriff",
+          "text": "Zwei Arten, wie sich Mitarbeitende von außen sicher ins Firmennetz verbinden. Damit das funktioniert, lauscht auf der Firewall ein Dienst, der aus dem Internet erreichbar sein muss, und genau das macht ihn zum Angriffsziel."
         },
         {
-          "wort": "Command-and-Control (C2)",
-          "text": "Server, über die Angreifer infizierten Geräten Befehle schicken und Daten empfangen. Ohne C2 ist ein Botnetz praktisch führungslos."
+          "wort": "CVSS-Vektor",
+          "text": "Kurzschreibweise, wie die Bewertung zustande kommt. AV:N/AC:L/PR:N/UI:N heißt: über das Netzwerk, einfach auszunutzen, ohne Rechte, ohne Mithilfe eines Nutzers; S:C bedeutet, dass die Auswirkungen über die verwundbare Komponente hinausreichen."
         },
         {
-          "wort": "Sinkholing",
-          "text": "Abwehrverfahren, bei dem Verbindungen zu Angreifer-Servern (z. B. per DNS) auf einen Server der Verteidiger umgeleitet werden. So werden Angreifer ausgesperrt und infizierte Geräte sichtbar."
+          "wort": "KEV-Katalog",
+          "text": "Liste der US-Cyberbehörde CISA mit Schwachstellen, deren Ausnutzung nachgewiesen ist. Für US-Bundesbehörden gelten feste Fristen zum Schließen; vielen Unternehmen dient sie als Prioritätenliste."
         },
         {
-          "wort": "Botnetz",
-          "text": "Verbund vieler infizierter Geräte, die zentral gesteuert werden, etwa für Werbebetrug, Spam oder DDoS-Angriffe."
+          "wort": "Edge-Gerät",
+          "text": "Gerät am Rand des Netzes, etwa Firewall oder VPN-Gateway, das direkt aus dem Internet erreichbar ist. Wer es übernimmt, steht oft schon innerhalb der Verteidigung."
         }
       ]
     },
@@ -65,160 +66,134 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Einschleusen: Keenadu wird bereits beim Bau der Firmware mancher Tablet-Modelle eingebaut; einige infizierte Firmware-Versionen waren gültig signiert und kamen auch per Online-Update (OTA) auf die Geräte.",
+          "t": "Aufklärung: Angreifer können aus dem Internet erreichbare VPN-Webserver von ASA- und FTD-Geräten aufspüren. Laut Censys waren am 16. Dezember rund 132.000 solcher Firewalls sichtbar, bei etwa 88.000 davon der VPN-Webserver.",
           "q": [
-            0,
-            3
-          ]
+            5
+          ],
+          "e": true
         },
         {
-          "t": "Weitere Verbreitungswege: Varianten steckten auch in vorinstallierten System-Apps (z. B. Gesichtsentsperrung) und in Smart-Home-Kamera-Apps bei Google Play, die über 300.000 Mal heruntergeladen und inzwischen entfernt wurden.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Einnisten: Die Firmware-Variante schleust sich in den Android-Prozess Zygote ein, sodass in jeder gestarteten App eine Kopie des Schadcodes läuft. Damit haben die Täter praktisch uneingeschränkte Kontrolle.",
+          "t": "Voraussetzung: Verwundbar ist ein Gerät nur, wenn SSL-VPN auf einer Schnittstelle oder IKEv2-Fernzugriff mit Client-Services aktiviert ist, also typischerweise das Firmen-VPN.",
           "q": [
             0,
-            3
-          ]
-        },
-        {
-          "t": "Tarnung: Laut Kaspersky bleibt die Firmware-Variante inaktiv, wenn Sprache und Zeitzone auf China eingestellt sind oder Google Play fehlt.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Missbrauch: Bisher dienen die Geräte vor allem für Werbebetrug (automatische Klicks auf Anzeigen) und das Umleiten von Suchanfragen; über die Hintertür könnten aber jederzeit weitere Module nachgeladen werden.",
-          "q": [
-            0,
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "titel": "Funktionsweise",
-      "schritte": [
-        {
-          "t": "Umleiten: Deutsche Internetanbieter leiten auf Anordnung die Verbindungen infizierter Geräte zu den Steuerungsservern auf Server des BSI um (Sinkhole).",
-          "q": [
-            0,
-            1,
             2
           ]
         },
         {
-          "t": "Aussperren: Die Täter erreichen die Geräte nicht mehr und können keine weitere Schadsoftware nachladen.",
+          "t": "Auslösen: Der Angreifer schickt ohne Anmeldung speziell präparierte HTTP-Anfragen an den VPN-Webserver. Durch fehlerhafte Behandlung eines internen Puffers kommt es zum Heap-Überlauf.",
           "q": [
-            1,
-            2
+            0,
+            4
           ]
         },
         {
-          "t": "Warnen: Das BSI schickt der Hintertür einen Befehl, der eine Warnung auf den Bildschirm bringt. Sie lässt sich 15 Sekunden lang nicht schließen, hinterlässt eine Erinnerung in der Statusleiste und kommt frühestens nach 8 Stunden wieder, solange die Infektion besteht.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Grenzen: Die Warnung entfernt nichts, verlangt keine Eingaben und enthält keine Links. Das BSI hat den Code der Warnung auf GitHub veröffentlicht.",
+          "t": "Ergebnis: Je nach Ausführung stürzt das Gerät ab und startet neu (Denial of Service) oder der Angreifer führt beliebigen Code als root aus und übernimmt die Firewall vollständig.",
           "q": [
             0,
             1
           ]
         },
         {
-          "t": "Datenschutz: Verbindungsdaten aus dem Sinkhole werden nach höchstens drei Monaten gelöscht; Rechtsgrundlage ist § 16 BSI-Gesetz.",
+          "t": "Nachwirkung: Ein späteres Update schließt nur die Lücke, entfernt aber keinen Angreifer, der sich bereits eingenistet hat. Deshalb raten Fachleute, ungepatchte Geräte als möglicherweise kompromittiert zu behandeln.",
           "q": [
-            0
+            3,
+            5
           ]
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Betroffen sind vor allem günstige Android-Tablets weniger bekannter Hersteller, bei denen Keenadu ab Werk in der Firmware steckt. Das BSI nennt als Beispiele bestimmte iPlay-Modelle von Alldocube sowie Geräte von Acer; für einige Modelle gibt es bereinigte Firmware-Updates. Kaspersky meldete bei der Entdeckung im Februar 2026 über 13.000 infizierte Geräte, unter anderem in Deutschland; spätere Auswertungen von Kaspersky kommen laut The Hacker News auf mehr als 220.000 Geräte weltweit.",
+      "text": "Betroffen sind Cisco Secure Firewall ASA und FTD mit aktiviertem SSL-VPN oder IKEv2-Fernzugriff mit Client-Services. Behoben ist die Lücke ab ASA 9.16.4.103, 9.18.4.94, 9.20.4.49, 9.22.3.26, 9.23.1.47 und 9.24.1.26 sowie FTD 7.0.10, 7.2.12, 7.4.8, 7.6.6, 7.7.13 und 10.0.2; diese Fixes kamen bereits mit den Hardening-Releases im September, eine eigene CVE und Warnung gab es erst jetzt. Das Firewall Management Center (FMC) ist nicht betroffen. Am selben Tag hat Cisco vier weitere SSL-VPN-Lücken veröffentlicht (CVE-2026-131525, -131526, -131527, -131529), unter anderem eine Umgehung der Anmeldung und die Übernahme fremder Anmeldeversuche. Diese deckt das September-Update nicht ab; sie sind laut Cisco bisher nicht ausgenutzt und erst in neueren Versionen bzw. Hotfixes behoben.",
       "q": [
         0,
-        2,
-        3
+        1,
+        3,
+        5
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Wer die BSI-Warnung sieht: Tablet nicht weiter benutzen und WLAN sowie mobile Daten trennen.",
+          "t": "Konfiguration prüfen: Mit show running-config nachsehen, ob webvpn mit enable <Schnittstelle> oder crypto ikev2 enable mit client-services aktiv ist.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Sofort aktualisieren: Mit dem Cisco Software Checker die passende behobene Version ermitteln; einen Workaround gibt es nicht.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Auch die vier zusätzlichen SSL-VPN-Lücken mitschließen: Die Versionen aus der separaten Meldung (z. B. ASA 9.20.4.54, 9.22.3.50, 9.24.10.3 oder die FTD-Hotfixes) installieren oder auf einen unterstützten Zweig migrieren.",
           "q": [
             1,
-            2
+            3
           ]
         },
         {
-          "t": "Beim Hersteller nach einer bereinigten Firmware für das genaue Modell suchen; gibt es keine, Händler wegen Rückgabe oder Umtausch kontaktieren.",
+          "t": "Auf Kompromittierung prüfen: Geräte, die vor dem Update erreichbar waren, forensisch untersuchen, da ein Patch einen vorhandenen Angreifer nicht entfernt.",
           "q": [
-            1,
-            2
+            4,
+            5
           ]
         },
         {
-          "t": "Kein Vertrauen auf Werksreset: Die Schadsoftware sitzt in der Firmware und übersteht das Zurücksetzen.",
+          "t": "Angriffsfläche verkleinern: Nicht benötigte VPN-Dienste abschalten und Protokolle der Firewall zentral sammeln, damit Abstürze und ungewöhnliche Anfragen auffallen.",
           "q": [
-            2
-          ]
-        },
-        {
-          "t": "Passwörter aller Konten, die auf dem Tablet genutzt wurden, von einem anderen, vertrauenswürdigen Gerät aus ändern.",
-          "q": [
-            1,
-            2
-          ]
-        },
-        {
-          "t": "Vorsicht vor Fälschungen: Das BSI fragt nie nach Passwörtern oder Bankdaten, verlangt kein Geld und keine Klicks auf Links.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Für Unternehmen: Nur Geräte bekannter Hersteller mit Sicherheitsupdates beschaffen und unbekannte Geräte vom Firmennetz fernhalten (z. B. per Netzwerkzugangskontrolle).",
+            0
+          ],
           "e": true
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "Passt zu CEH v13 Modul 7 (Malware Threats: Backdoors, Botnetze, C2), Modul 17 (Hacking Mobile Platforms: Android-Malware, vorinstallierte Schadsoftware) und Modul 10 (Denial-of-Service: Botnetze und Gegenmaßnahmen wie Sinkholing). Wichtige Begriffe: Supply-Chain-Angriff, Firmware-Persistenz, C2-Kanal, Sinkhole. Typische Prüfungsfrage: „Welche Technik leitet den Verkehr infizierter Bots zu einem von Verteidigern kontrollierten Server um, um das Botnetz zu stören?“ Antwort: Sinkholing.",
+      "text": "Passt zu Modul 5 (Vulnerability Analysis: CVSS-Vektoren lesen, KEV als Priorisierung), Modul 12 (Evading IDS, Firewalls and Honeypots: Firewalls und VPN-Gateways selbst als Angriffsziel) und Modul 6 (System Hacking: Buffer Overflow führt zu Codeausführung mit höchsten Rechten). Typische Prüfungsfrage: „Eine Schwachstelle hat den Vektor AV:N/AC:L/PR:N/UI:N. Was bedeutet PR:N?“ Antwort: Der Angreifer benötigt keinerlei Berechtigungen oder Anmeldung, um die Lücke auszunutzen.",
       "e": true
     }
   ],
   "quellen": [
     {
+      "name": "Cisco",
+      "titel": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+      "zeit": "2026-12-16T16:00:00Z"
+    },
+    {
+      "name": "SecurityWeek",
+      "titel": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+      "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
+      "zeit": "2026-12-17T10:37:49Z"
+    },
+    {
+      "name": "BleepingComputer",
+      "titel": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+      "zeit": "2026-12-16"
+    },
+    {
       "name": "The Hacker News",
-      "titel": "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
-      "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+      "titel": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
       "zeit": "2026-12-16"
     },
     {
-      "name": "PC-Welt",
-      "titel": "BSI warnt jetzt Android-Nutzer direkt auf dem Gerät vor Schadsoftware mit Pop-Up",
-      "url": "https://www.pcwelt.de/article/3314774/bsi-warnt-android-nutzer-keenadu-malware.html",
+      "name": "Rapid7",
+      "titel": "CVE-2026-131524, Critical RCE Vulnerability in Cisco ASA and FTD",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd/",
       "zeit": "2026-12-16"
     },
     {
-      "name": "netzwelt",
-      "titel": "BSI zeigt Pop-up direkt auf dem Gerät: Wer diese Meldung auf seinem Android-Tablet sieht, ist infiziert",
-      "url": "https://www.netzwelt.de/news/262199-bsi-zeigt-pop-up-direkt-geraet-meldung-seinem-android-tablet-sieht-infiziert.html",
-      "zeit": "2026-12-16T10:30:00+01:00"
-    },
-    {
-      "name": "Kaspersky",
-      "titel": "Kaspersky discovers Keenadu, a multifaceted Android malware that can come preinstalled on new devices",
-      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-discovers-keenadu-a-multifaceted-android-malware-that-can-come-preinstalled-on-new-devices",
-      "zeit": "2026-02-17"
+      "name": "Censys",
+      "titel": "Dec 16 Advisory: Cisco Secure Firewall ASA and FTD VPN Web Server Remote Code Execution [CVE-2026-131524]",
+      "url": "https://censys.com/advisory/cve-2026-131524/",
+      "zeit": "2026-12-16"
     }
   ]
 }
