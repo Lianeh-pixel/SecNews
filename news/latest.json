@@ -1,64 +1,65 @@
 {
-  "datum": "2026-12-19",
-  "erstellt": "2026-12-19T07:05:00+01:00",
-  "art": "Angriff",
-  "thema": "1Password: Gefälschtes Bewerbungsgespräch öffnete Angreifern den Weg bis in die Produktionsumgebung",
-  "kurz": "1Password hat offengelegt, wie es im November zum Datendiebstahl kam: Ein Entwickler führte bei einem vorgetäuschten Bewerbungsgespräch eine präparierte Programmieraufgabe aus, und die Angreifer gelangten darüber an einen GitHub-Token und schließlich in die Release-Pipeline. Gestohlen wurden Kontodaten wie Namen, E-Mail-Adressen und Wiederherstellungs-Tokens eines Teils der Nutzer im US-Rechenzentrum, verschlüsselte Tresore nach Angaben des Unternehmens nicht. Der Fall zeigt, wie Social Engineering, schwach abgesicherte Geräte und Lücken in CI/CD-Regeln zusammenwirken.",
+  "datum": "2026-12-20",
+  "erstellt": "2026-12-20T07:05:00+01:00",
+  "art": "Vorfall",
+  "thema": "Orlen und Tauron: Ransomware legt Tankstellen in vier Ländern lahm, Stromversorger meldet möglichen Kundendaten-Diebstahl",
+  "kurz": "Polens größter Konzern Orlen wurde am 17. Dezember von Ransomware getroffen: Kartenzahlungen an Tankstellen fielen aus, der Gashandel an der Börse wurde ausgesetzt, auch Litauen, Tschechien und die Slowakei waren betroffen. Am selben Tag meldete der Stromversorger Tauron, dass Angreifer womöglich persönliche Daten vieler Kunden abgegriffen haben. Polen spricht von einem „digitalen Krieg“ mit Russland, eine offizielle Zuordnung gibt es aber noch nicht.",
   "fakten": [
     {
-      "k": "Einstieg",
-      "v": "Fake-Recruiter auf LinkedIn, präparierte Programmieraufgabe"
-    },
-    {
-      "k": "Ziel",
-      "v": "Entwickler bei 1Password, danach GitHub und Release-Pipeline"
-    },
-    {
       "k": "Betroffen",
-      "v": "Kontodaten eines Teils der Nutzer, nur US-Umgebung 1Password.com"
+      "v": "Orlen (Kraftstoff) und Tauron (Strom)"
     },
     {
-      "k": "Zeitraum",
-      "v": "14.–26. November 2026, Analyse veröffentlicht am 17. Dezember"
+      "k": "Datum",
+      "v": "17. Dezember 2026"
+    },
+    {
+      "k": "Methode",
+      "v": "Ransomware (Orlen), Datenzugriff (Tauron)"
+    },
+    {
+      "k": "Täter",
+      "v": "unbekannt, Verdacht Russland"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "1Password hat am 17. Dezember eine Ursachenanalyse zu dem Sicherheitsvorfall veröffentlicht, den das Unternehmen am 25. November gemeldet hatte. Ausgangspunkt war ein angeblicher Personalvermittler, der Anfang November einen Entwickler über LinkedIn wegen einer Backend-Stelle bei einem großen europäischen Fintech-Unternehmen ansprach. Am 14. November lud der Entwickler für eine Live-Programmieraufgabe ein Repository auf seinen privaten Rechner, das Schadcode enthielt. Von dort aus arbeiteten sich die Angreifer bis in die interne GitHub-Organisation und die automatische Auslieferung vor und brachten am 19. November manipulierten Code in die Produktion. Nach 24 Minuten rollte 1Password den Dienst zurück, bis dahin waren jedoch bereits Kontodaten abgeflossen. Eine Tätergruppe wurde nicht benannt. 1Password hält wegen des Tempos, der ausführlichen Commit-Nachrichten und eines User-Agents des KI-Programmierwerkzeugs OpenCode eine KI-Unterstützung für plausibel, aber nicht bewiesen.",
+      "text": "Am Donnerstag, 17. Dezember, bestätigte der staatlich kontrollierte Energiekonzern Orlen einen „schweren Cyberangriff“. An Tankstellen funktionierten Kartenzahlungen und teils Zapfsäulen nicht mehr, Barzahlung ging weiter. Orlen setzte den Gashandel an der polnischen Strombörse aus. Die Raffinerie Płock wurde von der IT getrennt und lief im Inselbetrieb normal weiter. Am Freitag bestätigte Digitalminister Krzysztof Gawkowski, dass Ransomware eingesetzt wurde; ob Lösegeld gefordert wurde, sagte er nicht. Ebenfalls am Donnerstag meldete der Stromversorger Tauron einen unbefugten Zugriff auf IT-Systeme zweier Vertriebstöchter, bei dem womöglich persönliche Daten einer „erheblichen Zahl“ von Kunden abgeflossen sind. Laut Regierung gibt es keine Hinweise auf einen Zusammenhang der beiden Vorfälle.",
       "q": [
         0,
         1,
         2,
-        3
+        3,
+        4
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Social Engineering",
-          "text": "Angriff auf den Menschen statt auf die Technik: Täter bauen Vertrauen oder Druck auf, damit das Opfer selbst etwas tut, etwa eine Datei öffnet. Gefälschte Stellenangebote sind besonders wirksam, weil Bewerber kooperieren wollen."
+          "wort": "Ransomware",
+          "text": "Schadsoftware, die Daten oder Systeme verschlüsselt und erst gegen Lösegeld wieder freigibt. Häufig stehlen die Täter vorher zusätzlich Daten, um mit Veröffentlichung zu drohen (Double Extortion)."
         },
         {
-          "wort": "Pivoting (laterale Bewegung)",
-          "text": "Ein Angreifer nutzt ein bereits übernommenes System als Sprungbrett, um weitere Rechner im Netz zu erreichen. Hier diente eine bestehende SSH-Verbindung vom Privatrechner zum Firmengerät als Brücke."
+          "wort": "Kritische Infrastruktur (KRITIS)",
+          "text": "Einrichtungen, deren Ausfall die Versorgung der Bevölkerung gefährdet, etwa Energie, Wasser, Gesundheit oder Verkehr. In der EU gelten für sie über NIS2 besonders strenge Sicherheitspflichten."
         },
         {
-          "wort": "OAuth-Token",
-          "text": "Ein digitaler Zugangsschein, den ein Programm nach der Anmeldung erhält, um ohne erneute Passworteingabe im Namen des Nutzers zu handeln. Wer den Token stiehlt, hat dieselben Rechte, solange er gültig ist."
+          "wort": "IT/OT-Trennung",
+          "text": "Büro-IT (E-Mail, Abrechnung, Kasse) und Betriebstechnik (OT, z. B. Steuerung einer Raffinerie) werden getrennt. So kann die Produktion weiterlaufen, auch wenn die IT angegriffen wird."
         },
         {
-          "wort": "CI/CD-Pipeline",
-          "text": "Automatisierte Kette aus Bauen, Testen und Ausliefern von Software (Continuous Integration/Continuous Delivery). Wer sie manipuliert, kann eigenen Code als offizielle Version in Produktion bringen."
+          "wort": "Inselbetrieb",
+          "text": "Eine Anlage wird von verbundenen Netzen abgekoppelt und arbeitet eigenständig weiter. Bei Cyberangriffen schützt das die Steuerung vor einer Ausbreitung der Schadsoftware."
         },
         {
-          "wort": "Release-Tag",
-          "text": "Eine Markierung in Git, die einen bestimmten Code-Stand als Version kennzeichnet. Viele Pipelines starten die Auslieferung automatisch, sobald ein solches Tag gesetzt wird."
+          "wort": "Attribution",
+          "text": "Die Zuordnung eines Angriffs zu einer Täterschaft. Sie beruht auf technischen Spuren, Geheimdienstwissen und Kontext und dauert oft Wochen bis Monate."
         },
         {
-          "wort": "SRP (Secure Remote Password)",
-          "text": "Anmeldeverfahren, bei dem der Server das Passwort nie selbst sieht, sondern nur einen daraus abgeleiteten Prüfwert (Verifier) speichert. Dieser Wert allein reicht nicht aus, um sich anzumelden."
+          "wort": "Hybride Kriegsführung",
+          "text": "Kombination aus Cyberangriffen, Sabotage, Desinformation und anderen Mitteln unterhalb der Schwelle eines offenen Krieges."
         }
       ]
     },
@@ -66,132 +67,107 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Köder: Ein falscher Recruiter kontaktiert Anfang November einen 1Password-Entwickler über LinkedIn und bietet eine Backend-Stelle bei einem europäischen Fintech an.",
+          "t": "Erstzugang: Wie die Angreifer bei Orlen und Tauron hineinkamen, ist bisher nicht öffentlich bekannt.",
           "q": [
-            0,
             1,
-            2
+            3
           ]
         },
         {
-          "t": "Erstinfektion: Am 14. November lädt der Entwickler für eine Live-Programmieraufgabe ein Repository auf seinen privaten Rechner und führt dabei den darin versteckten Schadcode aus.",
+          "t": "Ausführung: Bei Orlen wurde nach Angaben des Digitalministers Ransomware eingesetzt, Kassen- und Zahlungssysteme an Tankstellen fielen aus.",
           "q": [
-            0,
-            1,
-            2
+            2,
+            3,
+            4
           ]
         },
         {
-          "t": "Pivoting: Über eine bestehende SSH-Verbindung gelangt die Schadsoftware auf das Linux-Firmengerät des Entwicklers, auf dem nur ein Teil der vorgeschriebenen Sicherheitswerkzeuge lief.",
+          "t": "Eindämmung: Orlen und die Behörden schalteten Systeme vorsorglich ab, Mitarbeitende sollten laut polnischen Medien ihre Computer nicht einschalten, die Raffinerie Płock lief im Inselbetrieb weiter.",
           "q": [
             0,
             1,
-            2
+            3,
+            4
           ]
         },
         {
-          "t": "Token-Diebstahl: Die Angreifer erbeuten den OAuth-Token der GitHub-Kommandozeile für die interne GitHub-Organisation. Ab dem 17. November nutzen sie ihn, um Berechtigungen zu prüfen und private Repositorys zu kopieren.",
+          "t": "Auswirkung: In Litauen stellte Orlen den Betrieb aller 30 Tankstellen ein, in der Slowakei schloss das Netz vorübergehend, in Tschechien waren Bestellungen und Lieferungen eingeschränkt; am Flughafen Warschau verzögerte sich die Betankung.",
           "q": [
             0,
-            1,
-            2
+            4
           ]
         },
         {
-          "t": "Rechteausweitung: Über umgeschriebene Workflows auf ungeschützten Branches gelangen CI/CD-Geheimnisse und private Schlüssel von GitHub-Apps mit Schreibrechten in die Hände der Angreifer.",
+          "t": "Wiederherstellung: Am Donnerstagabend (21:37 Uhr Ortszeit) begann Orlen wieder mit der Kraftstoffausgabe, die IT-Systeme werden schrittweise wiederhergestellt.",
           "q": [
-            0,
-            1,
-            2
+            2,
+            3
           ]
         },
         {
-          "t": "Manipulierte Auslieferung: Am 19. November setzen sie ein Release-Tag auf ungeprüften Code. Weil der Schutz für Tags lückenhaft war, baut die Pipeline den Code und bringt ihn ohne menschliche Freigabe in die Produktion; die erste manipulierte Version läuft ab 13:46 Uhr UTC.",
+          "t": "Datenabfluss bei Tauron: Ein unbefugter Zugriff auf IT-Systeme von TAURON Sprzedaż und TAURON Sprzedaż GZE könnte persönliche Daten vieler Kunden offengelegt haben; Kundenservices wurden offline genommen.",
           "q": [
-            0,
-            1,
-            2
-          ]
-        },
-        {
-          "t": "Datenabfluss: Der veränderte Backend-Dienst exportiert Zeilen aus den Tabellen users und file_references als Dateien in den Speicher für Kundenanhänge und erzeugt 24 Stunden gültige Download-Links, über die die Angreifer die Daten per CDN abrufen, ohne direkt auf Datenbank oder Speicher zuzugreifen.",
-          "q": [
-            0,
-            1,
-            2
-          ]
-        },
-        {
-          "t": "Reaktion und Rückkehrversuche: 24 Minuten nach dem Go-live rollt 1Password zurück und sperrt das Auslieferungswerkzeug. Bis zum 26. November versuchen die Angreifer weiter einzudringen, darunter elfmal in zwei Minuten, eine gesperrte GitHub-App wieder zu aktivieren.",
-          "q": [
-            1,
-            2
+            3,
+            4
           ]
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Daten flossen nur aus der US-Umgebung 1Password.com ab; die kanadische, die europäische und weitere Umgebungen laufen auf getrennter Infrastruktur und waren nicht betroffen. Bei einem Teil der Nutzer wurden Namen, E-Mail-Adressen, Konto- und Nutzerkennungen, öffentliche Schlüssel, SRP-Parameter sowie Tokens aus Einladungs-, Bereitstellungs- und Wiederherstellungs-E-Mails kopiert, dazu interne Metadaten und Quellcode. Nach Angaben von 1Password wurden verschlüsselte Tresore und die Schlüssel, die sie schützen, weder abgerufen noch heruntergeladen; Apps, Browser-Erweiterungen und Updates wurden nicht verändert. Hinweise auf übernommene Konten fand das Unternehmen nicht. Wie viele Kunden betroffen sind, ist nicht bekannt. In Texas wurde am 2. Dezember eine Sammelklage eingereicht.",
+      "text": "Bei Orlen waren IT-Systeme betroffen, vor allem Zahlungs- und Kassensysteme an Tankstellen, der Gashandel und die Großhandelsabwicklung in Polen, Litauen, Tschechien und der Slowakei; Raffinerien und Kraftwerke liefen laut Orlen normal. Orlen betreibt rund 3.500 Tankstellen, knapp 2.000 davon in Polen. Bei Tauron, das fast sechs Millionen Stromkunden versorgt, waren Systeme der Vertriebstöchter betroffen; wie viele Kunden und welche Daten genau, ist noch offen.",
+      "q": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "titel": "Hintergrund",
+      "text": "Wenige Tage zuvor hatte Polen erklärt, mit hoher Sicherheit stecke die FSB-Einheit „Zentrum 16“ hinter den zerstörerischen Angriffen vom 29. Dezember 2025 auf über 30 Wind- und Solarparks und ein Heizkraftwerk; damals kam die Schadsoftware DynoWiper zum Einsatz. Orlen und Energieminister Miłosz Motyka vermuten Russland auch jetzt, Gawkowski betonte aber, dies sei noch nicht bestätigt. Moskau weist Vorwürfe zurück.",
       "q": [
         0,
         1,
         2,
-        3
+        4
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Als 1Password-Nutzer: Unerwartete E-Mails zu Einladungen, Kontowiederherstellung oder angeblichen Sicherheitsproblemen ignorieren und 1Password nur direkt über die App oder die offizielle Website öffnen.",
+          "t": "Tauron-Kunden: PESEL-Nummer (polnische Personenkennziffer) sperren, auf Phishing achten, keine Zugangs- oder Bankdaten herausgeben.",
           "q": [
-            0,
-            2,
             3
           ]
         },
         {
-          "t": "Kontopasswort, Secret Key und Bestätigungscodes niemals weitergeben; 1Password fragt nie danach.",
+          "t": "IT und OT konsequent trennen, damit die Produktion bei einem IT-Angriff im Inselbetrieb weiterlaufen kann (das hat bei Orlen die Raffinerie geschützt).",
           "q": [
             0,
-            3
-          ]
-        },
-        {
-          "t": "Bewerbungs- und Programmieraufgaben aus unbekannten Quellen nur in einer isolierten Umgebung (virtuelle Maschine, Sandbox) ausführen, nie auf Geräten mit Zugang zu Firmensystemen.",
-          "q": [
-            0,
-            1,
-            2
+            1
           ],
           "e": true
         },
         {
-          "t": "Eingehende Fernzugriffe (etwa SSH) von privaten Geräten auf Firmenrechner technisch unterbinden und auf allen Geräten mit Zugriff auf sensible Systeme die vollständige Sicherheitssoftware vorschreiben, auch unter Linux.",
+          "t": "Offline-Backups und geübte Wiederanlaufpläne für Kassen- und Zahlungssysteme bereithalten, damit der Betrieb nach Ransomware schnell zurückkommt.",
           "q": [
-            1,
+            2,
+            3
+          ],
+          "e": true
+        },
+        {
+          "t": "Eigene IT-Sicherheit jetzt überprüfen: Der polnische Digitalminister rief alle Unternehmen dazu auf und erwartet mehr Angriffe, auch mit KI-Werkzeugen.",
+          "q": [
             2
           ]
         },
         {
-          "t": "Release-Tags und Auslieferungen so schützen, dass nur freigegebene Automatisierung sie erzeugen kann und jede Änderung eine Pull-Request-Prüfung braucht.",
+          "t": "Vorfälle früh an Behörden melden und Krisenstäbe einbinden (in der EU Pflicht für Energieversorger nach NIS2).",
           "q": [
-            1,
-            2
-          ]
-        },
-        {
-          "t": "Geheimnisse in Pipelines pro Job und Repository vergeben, an geprüften Code binden und keine Zugangsschlüssel fest im Code hinterlegen.",
-          "q": [
-            1,
-            2
-          ]
-        },
-        {
-          "t": "Entwickler-Tokens zeitlich und netzwerkseitig beschränken und ungewöhnliche Nutzung (neue IP-Adresse, massenhaftes Klonen) überwachen.",
-          "q": [
-            1
+            3,
+            4
           ],
           "e": true
         }
@@ -199,39 +175,45 @@
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "Der Fall verbindet mehrere Module des CEH v13: Modul 09 (Social Engineering) mit Pretexting über ein gefälschtes Jobangebot, Modul 07 (Malware Threats) mit Schadcode in einem scheinbar harmlosen Repository, Modul 06 (System Hacking) mit Rechteausweitung und Pivoting über SSH sowie Modul 19 (Cloud Computing) mit Angriffen auf CI/CD und Secrets. Die Masche mit präparierten Programmieraufgaben bei Fake-Bewerbungen ist aus früheren Kampagnen gegen Entwickler bekannt, eine Zuordnung zu einer Gruppe gibt es hier aber nicht. Typische Prüfungsfrage: Ein Angreifer gibt sich als Personalvermittler aus und schickt einem Entwickler eine Testaufgabe mit verstecktem Schadcode. Welche Social-Engineering-Technik liegt vor? Antwort: Pretexting (vorgetäuschtes Szenario), kombiniert mit einem Trojaner.",
+      "text": "CEH v13 Modul 07 (Malware Threats: Ransomware, Verbreitung), Modul 20 (ICS/OT-Hacking, IT/OT-Trennung, Purdue-Modell) und die Incident-Handling-Phasen aus Modul 01 (Vorbereitung, Erkennung, Eindämmung, Beseitigung, Wiederherstellung). Typische Prüfungsfrage: „Ein Energieversorger trennt nach einem Ransomware-Fund betroffene Systeme vom Netz. Welche Phase des Incident Handlings ist das?“ Antwort: Containment (Eindämmung).",
       "q": [
-        0,
-        1,
-        2
+        2,
+        3,
+        4
       ],
       "e": true
     }
   ],
   "quellen": [
     {
+      "name": "Security Affairs",
+      "titel": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
+      "url": "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html",
+      "zeit": "2026-12-17T15:01:28+00:00"
+    },
+    {
+      "name": "The Next Web",
+      "titel": "Cyberattack on Poland’s Orlen cuts refinery systems and halts gas trading",
+      "url": "https://thenextweb.com/news/orlen-cyberattack-plock-refinery-gas-trading",
+      "zeit": "2026-12-17T13:57:00+00:00"
+    },
+    {
+      "name": "Notes from Poland",
+      "titel": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
+      "url": "https://notesfrompoland.com/2026/12/18/polish-state-energy-firms-orlen-and-tauron-hit-by-cyberattacks/",
+      "zeit": "2026-12-18T10:41:00+01:00"
+    },
+    {
       "name": "BleepingComputer",
-      "titel": "1Password links November security breach to fake job interview",
-      "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-      "zeit": "2026-12-18T03:13:00-05:00"
-    },
-    {
-      "name": "SecurityWeek",
-      "titel": "Fake Job Interview Led to 1Password Data Breach",
-      "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
-      "zeit": "2026-12-18T09:31:00-05:00"
-    },
-    {
-      "name": "The Hacker News",
-      "titel": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "titel": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
       "zeit": "2026-12-18"
     },
     {
-      "name": "1Password",
-      "titel": "Update on Nov 2026 security incident",
-      "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
-      "zeit": "2026-11-25"
+      "name": "The Record",
+      "titel": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+      "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+      "zeit": "2026-12-18"
     }
   ]
 }

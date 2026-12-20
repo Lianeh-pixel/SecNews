@@ -1,0 +1,219 @@
+{
+  "datum": "2026-12-20",
+  "erstellt": "2026-12-20T07:05:00+01:00",
+  "art": "Vorfall",
+  "thema": "Orlen und Tauron: Ransomware legt Tankstellen in vier Ländern lahm, Stromversorger meldet möglichen Kundendaten-Diebstahl",
+  "kurz": "Polens größter Konzern Orlen wurde am 17. Dezember von Ransomware getroffen: Kartenzahlungen an Tankstellen fielen aus, der Gashandel an der Börse wurde ausgesetzt, auch Litauen, Tschechien und die Slowakei waren betroffen. Am selben Tag meldete der Stromversorger Tauron, dass Angreifer womöglich persönliche Daten vieler Kunden abgegriffen haben. Polen spricht von einem „digitalen Krieg“ mit Russland, eine offizielle Zuordnung gibt es aber noch nicht.",
+  "fakten": [
+    {
+      "k": "Betroffen",
+      "v": "Orlen (Kraftstoff) und Tauron (Strom)"
+    },
+    {
+      "k": "Datum",
+      "v": "17. Dezember 2026"
+    },
+    {
+      "k": "Methode",
+      "v": "Ransomware (Orlen), Datenzugriff (Tauron)"
+    },
+    {
+      "k": "Täter",
+      "v": "unbekannt, Verdacht Russland"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Am Donnerstag, 17. Dezember, bestätigte der staatlich kontrollierte Energiekonzern Orlen einen „schweren Cyberangriff“. An Tankstellen funktionierten Kartenzahlungen und teils Zapfsäulen nicht mehr, Barzahlung ging weiter. Orlen setzte den Gashandel an der polnischen Strombörse aus. Die Raffinerie Płock wurde von der IT getrennt und lief im Inselbetrieb normal weiter. Am Freitag bestätigte Digitalminister Krzysztof Gawkowski, dass Ransomware eingesetzt wurde; ob Lösegeld gefordert wurde, sagte er nicht. Ebenfalls am Donnerstag meldete der Stromversorger Tauron einen unbefugten Zugriff auf IT-Systeme zweier Vertriebstöchter, bei dem womöglich persönliche Daten einer „erheblichen Zahl“ von Kunden abgeflossen sind. Laut Regierung gibt es keine Hinweise auf einen Zusammenhang der beiden Vorfälle.",
+      "q": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "Ransomware",
+          "text": "Schadsoftware, die Daten oder Systeme verschlüsselt und erst gegen Lösegeld wieder freigibt. Häufig stehlen die Täter vorher zusätzlich Daten, um mit Veröffentlichung zu drohen (Double Extortion)."
+        },
+        {
+          "wort": "Kritische Infrastruktur (KRITIS)",
+          "text": "Einrichtungen, deren Ausfall die Versorgung der Bevölkerung gefährdet, etwa Energie, Wasser, Gesundheit oder Verkehr. In der EU gelten für sie über NIS2 besonders strenge Sicherheitspflichten."
+        },
+        {
+          "wort": "IT/OT-Trennung",
+          "text": "Büro-IT (E-Mail, Abrechnung, Kasse) und Betriebstechnik (OT, z. B. Steuerung einer Raffinerie) werden getrennt. So kann die Produktion weiterlaufen, auch wenn die IT angegriffen wird."
+        },
+        {
+          "wort": "Inselbetrieb",
+          "text": "Eine Anlage wird von verbundenen Netzen abgekoppelt und arbeitet eigenständig weiter. Bei Cyberangriffen schützt das die Steuerung vor einer Ausbreitung der Schadsoftware."
+        },
+        {
+          "wort": "Attribution",
+          "text": "Die Zuordnung eines Angriffs zu einer Täterschaft. Sie beruht auf technischen Spuren, Geheimdienstwissen und Kontext und dauert oft Wochen bis Monate."
+        },
+        {
+          "wort": "Hybride Kriegsführung",
+          "text": "Kombination aus Cyberangriffen, Sabotage, Desinformation und anderen Mitteln unterhalb der Schwelle eines offenen Krieges."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Erstzugang: Wie die Angreifer bei Orlen und Tauron hineinkamen, ist bisher nicht öffentlich bekannt.",
+          "q": [
+            1,
+            3
+          ]
+        },
+        {
+          "t": "Ausführung: Bei Orlen wurde nach Angaben des Digitalministers Ransomware eingesetzt, Kassen- und Zahlungssysteme an Tankstellen fielen aus.",
+          "q": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "t": "Eindämmung: Orlen und die Behörden schalteten Systeme vorsorglich ab, Mitarbeitende sollten laut polnischen Medien ihre Computer nicht einschalten, die Raffinerie Płock lief im Inselbetrieb weiter.",
+          "q": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "t": "Auswirkung: In Litauen stellte Orlen den Betrieb aller 30 Tankstellen ein, in der Slowakei schloss das Netz vorübergehend, in Tschechien waren Bestellungen und Lieferungen eingeschränkt; am Flughafen Warschau verzögerte sich die Betankung.",
+          "q": [
+            0,
+            4
+          ]
+        },
+        {
+          "t": "Wiederherstellung: Am Donnerstagabend (21:37 Uhr Ortszeit) begann Orlen wieder mit der Kraftstoffausgabe, die IT-Systeme werden schrittweise wiederhergestellt.",
+          "q": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": "Datenabfluss bei Tauron: Ein unbefugter Zugriff auf IT-Systeme von TAURON Sprzedaż und TAURON Sprzedaż GZE könnte persönliche Daten vieler Kunden offengelegt haben; Kundenservices wurden offline genommen.",
+          "q": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Bei Orlen waren IT-Systeme betroffen, vor allem Zahlungs- und Kassensysteme an Tankstellen, der Gashandel und die Großhandelsabwicklung in Polen, Litauen, Tschechien und der Slowakei; Raffinerien und Kraftwerke liefen laut Orlen normal. Orlen betreibt rund 3.500 Tankstellen, knapp 2.000 davon in Polen. Bei Tauron, das fast sechs Millionen Stromkunden versorgt, waren Systeme der Vertriebstöchter betroffen; wie viele Kunden und welche Daten genau, ist noch offen.",
+      "q": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "titel": "Hintergrund",
+      "text": "Wenige Tage zuvor hatte Polen erklärt, mit hoher Sicherheit stecke die FSB-Einheit „Zentrum 16“ hinter den zerstörerischen Angriffen vom 29. Dezember 2025 auf über 30 Wind- und Solarparks und ein Heizkraftwerk; damals kam die Schadsoftware DynoWiper zum Einsatz. Orlen und Energieminister Miłosz Motyka vermuten Russland auch jetzt, Gawkowski betonte aber, dies sei noch nicht bestätigt. Moskau weist Vorwürfe zurück.",
+      "q": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Tauron-Kunden: PESEL-Nummer (polnische Personenkennziffer) sperren, auf Phishing achten, keine Zugangs- oder Bankdaten herausgeben.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "IT und OT konsequent trennen, damit die Produktion bei einem IT-Angriff im Inselbetrieb weiterlaufen kann (das hat bei Orlen die Raffinerie geschützt).",
+          "q": [
+            0,
+            1
+          ],
+          "e": true
+        },
+        {
+          "t": "Offline-Backups und geübte Wiederanlaufpläne für Kassen- und Zahlungssysteme bereithalten, damit der Betrieb nach Ransomware schnell zurückkommt.",
+          "q": [
+            2,
+            3
+          ],
+          "e": true
+        },
+        {
+          "t": "Eigene IT-Sicherheit jetzt überprüfen: Der polnische Digitalminister rief alle Unternehmen dazu auf und erwartet mehr Angriffe, auch mit KI-Werkzeugen.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Vorfälle früh an Behörden melden und Krisenstäbe einbinden (in der EU Pflicht für Energieversorger nach NIS2).",
+          "q": [
+            3,
+            4
+          ],
+          "e": true
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "CEH v13 Modul 07 (Malware Threats: Ransomware, Verbreitung), Modul 20 (ICS/OT-Hacking, IT/OT-Trennung, Purdue-Modell) und die Incident-Handling-Phasen aus Modul 01 (Vorbereitung, Erkennung, Eindämmung, Beseitigung, Wiederherstellung). Typische Prüfungsfrage: „Ein Energieversorger trennt nach einem Ransomware-Fund betroffene Systeme vom Netz. Welche Phase des Incident Handlings ist das?“ Antwort: Containment (Eindämmung).",
+      "q": [
+        2,
+        3,
+        4
+      ],
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "Security Affairs",
+      "titel": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
+      "url": "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html",
+      "zeit": "2026-12-17T15:01:28+00:00"
+    },
+    {
+      "name": "The Next Web",
+      "titel": "Cyberattack on Poland’s Orlen cuts refinery systems and halts gas trading",
+      "url": "https://thenextweb.com/news/orlen-cyberattack-plock-refinery-gas-trading",
+      "zeit": "2026-12-17T13:57:00+00:00"
+    },
+    {
+      "name": "Notes from Poland",
+      "titel": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
+      "url": "https://notesfrompoland.com/2026/12/18/polish-state-energy-firms-orlen-and-tauron-hit-by-cyberattacks/",
+      "zeit": "2026-12-18T10:41:00+01:00"
+    },
+    {
+      "name": "BleepingComputer",
+      "titel": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "zeit": "2026-12-18"
+    },
+    {
+      "name": "The Record",
+      "titel": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+      "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+      "zeit": "2026-12-18"
+    }
+  ]
+}
