@@ -1,65 +1,60 @@
 {
-  "datum": "2026-12-20",
-  "erstellt": "2026-12-20T07:05:00+01:00",
-  "art": "Vorfall",
-  "thema": "Orlen und Tauron: Ransomware legt Tankstellen in vier Ländern lahm, Stromversorger meldet möglichen Kundendaten-Diebstahl",
-  "kurz": "Polens größter Konzern Orlen wurde am 17. Dezember von Ransomware getroffen: Kartenzahlungen an Tankstellen fielen aus, der Gashandel an der Börse wurde ausgesetzt, auch Litauen, Tschechien und die Slowakei waren betroffen. Am selben Tag meldete der Stromversorger Tauron, dass Angreifer womöglich persönliche Daten vieler Kunden abgegriffen haben. Polen spricht von einem „digitalen Krieg“ mit Russland, eine offizielle Zuordnung gibt es aber noch nicht.",
+  "datum": "2026-12-21",
+  "erstellt": "2026-12-21T07:15:00+01:00",
+  "art": "Recht & Politik",
+  "thema": "Sector16: USA verurteilen russischen Zugangsvermittler nach Angriffen auf Steuerungsanlagen der Öl- und Gasbranche zu 100 Monaten Haft",
+  "kurz": "Ein US-Gericht hat den Russen Artem Revenskii zu 100 Monaten Haft verurteilt, weil er die staatsnahe Gruppe Sector16 finanziert und ihre Zugänge zu SCADA-Systemen von Öl- und Gasanlagen in den USA, der Ukraine und Europa vermarktet hat. Die Gruppe veränderte unter anderem Einstellungen einer Gasanlage im ukrainischen Poltava und löste dort einen kritischen Fehler aus. Der Fall zeigt, wie Behörden gegen Helfer im Hintergrund vorgehen und wie verwundbar schlecht gesicherte Industriesteuerungen sind.",
   "fakten": [
     {
-      "k": "Betroffen",
-      "v": "Orlen (Kraftstoff) und Tauron (Strom)"
+      "k": "Verurteilt",
+      "v": "Artem Revenskii („Digit“), 31, Moskau"
     },
     {
-      "k": "Datum",
-      "v": "17. Dezember 2026"
+      "k": "Strafe",
+      "v": "100 Monate Haft (8 Jahre, 4 Monate)"
     },
     {
-      "k": "Methode",
-      "v": "Ransomware (Orlen), Datenzugriff (Tauron)"
+      "k": "Gruppe",
+      "v": "Sector16 (laut US-Justiz staatlich gefördert)"
     },
     {
-      "k": "Täter",
-      "v": "unbekannt, Verdacht Russland"
+      "k": "Ziel",
+      "v": "SCADA-Systeme von Öl- und Gasanlagen"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Am Donnerstag, 17. Dezember, bestätigte der staatlich kontrollierte Energiekonzern Orlen einen „schweren Cyberangriff“. An Tankstellen funktionierten Kartenzahlungen und teils Zapfsäulen nicht mehr, Barzahlung ging weiter. Orlen setzte den Gashandel an der polnischen Strombörse aus. Die Raffinerie Płock wurde von der IT getrennt und lief im Inselbetrieb normal weiter. Am Freitag bestätigte Digitalminister Krzysztof Gawkowski, dass Ransomware eingesetzt wurde; ob Lösegeld gefordert wurde, sagte er nicht. Ebenfalls am Donnerstag meldete der Stromversorger Tauron einen unbefugten Zugriff auf IT-Systeme zweier Vertriebstöchter, bei dem womöglich persönliche Daten einer „erheblichen Zahl“ von Kunden abgeflossen sind. Laut Regierung gibt es keine Hinweise auf einen Zusammenhang der beiden Vorfälle.",
+      "text": "Der 31-jährige Moskauer Artem Vladimirovich Revenskii, online „Digit“ genannt, muss in den USA 100 Monate ins Gefängnis. Er war im November 2025 in der Dominikanischen Republik festgenommen worden und hatte sich im Mai 2026 schuldig bekannt: Verschwörung zum Betrug (Wire Fraud), Verschwörung zur vorsätzlichen Beschädigung geschützter Computer und schwerer Identitätsdiebstahl. Laut Anklage arbeitete er von Februar bis Oktober 2025 mit Sector16 zusammen, einer Gruppe, die das US-Justizministerium als von der russischen Regierung gefördert einstuft. Revenskii zahlte rund 7.000 bis 10.000 US-Dollar für ihre Angriffe und half, ihre Dienste an Kunden zu verkaufen, darunter die russische Regierung. Die Staatsanwaltschaft sieht in ihm deshalb vor allem einen Zugangsvermittler (Access Broker) und weniger einen Hacker. Ein FBI-Vertreter nannte ihn einen „kriminellen Stellvertreter der russischen Regierung“.",
       "q": [
         0,
         1,
         2,
-        3,
-        4
+        3
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Ransomware",
-          "text": "Schadsoftware, die Daten oder Systeme verschlüsselt und erst gegen Lösegeld wieder freigibt. Häufig stehlen die Täter vorher zusätzlich Daten, um mit Veröffentlichung zu drohen (Double Extortion)."
+          "wort": "SCADA",
+          "text": "Supervisory Control and Data Acquisition: Systeme, mit denen Betreiber Industrieanlagen wie Pumpen, Pipelines oder Tanks aus der Ferne überwachen und steuern."
         },
         {
-          "wort": "Kritische Infrastruktur (KRITIS)",
-          "text": "Einrichtungen, deren Ausfall die Versorgung der Bevölkerung gefährdet, etwa Energie, Wasser, Gesundheit oder Verkehr. In der EU gelten für sie über NIS2 besonders strenge Sicherheitspflichten."
+          "wort": "HMI",
+          "text": "Human-Machine Interface: die Bedienoberfläche, über die Menschen eine Anlage steuern, etwa Sollwerte ändern oder Alarme quittieren. Ist sie offen im Internet erreichbar, kann ein Angreifer dasselbe tun."
         },
         {
-          "wort": "IT/OT-Trennung",
-          "text": "Büro-IT (E-Mail, Abrechnung, Kasse) und Betriebstechnik (OT, z. B. Steuerung einer Raffinerie) werden getrennt. So kann die Produktion weiterlaufen, auch wenn die IT angegriffen wird."
+          "wort": "VNC",
+          "text": "Virtual Network Computing: Fernsteuerung eines Bildschirms über das Netz, standardmäßig auf TCP-Port 5900. Ohne oder mit schwachem Passwort erhält jeder Zugriff auf den Bildschirm."
         },
         {
-          "wort": "Inselbetrieb",
-          "text": "Eine Anlage wird von verbundenen Netzen abgekoppelt und arbeitet eigenständig weiter. Bei Cyberangriffen schützt das die Steuerung vor einer Ausbreitung der Schadsoftware."
+          "wort": "Initial Access Broker",
+          "text": "Akteur, der Zugänge zu fremden Netzen beschafft oder weiterverkauft, statt den Angriff selbst auszuführen. Andere Gruppen kaufen diese Zugänge für Sabotage, Erpressung oder Spionage."
         },
         {
-          "wort": "Attribution",
-          "text": "Die Zuordnung eines Angriffs zu einer Täterschaft. Sie beruht auf technischen Spuren, Geheimdienstwissen und Kontext und dauert oft Wochen bis Monate."
-        },
-        {
-          "wort": "Hybride Kriegsführung",
-          "text": "Kombination aus Cyberangriffen, Sabotage, Desinformation und anderen Mitteln unterhalb der Schwelle eines offenen Krieges."
+          "wort": "Hacktivismus und Proxy",
+          "text": "Hacktivisten greifen aus politischen Motiven an. Arbeiten solche Gruppen im Interesse eines Staates, ohne offiziell zu ihm zu gehören, spricht man von Stellvertretern (Proxys), was dem Staat Abstreitbarkeit verschafft."
         }
       ]
     },
@@ -67,153 +62,142 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Erstzugang: Wie die Angreifer bei Orlen und Tauron hineinkamen, ist bisher nicht öffentlich bekannt.",
+          "t": "Aufklärung: Die Gruppen suchen mit Internet-Scannern nach offen erreichbaren VNC-Diensten, meist auf Port 5900 bis 5910.",
           "q": [
-            1,
-            3
+            5
           ]
         },
         {
-          "t": "Ausführung: Bei Orlen wurde nach Angaben des Digitalministers Ransomware eingesetzt, Kassen- und Zahlungssysteme an Tankstellen fielen aus.",
+          "t": "Zugang: Von kurzlebigen gemieteten Servern aus probieren sie per Password Spraying Standard-, schwache oder fehlende Passwörter an HMI-Geräten.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Manipulation: Über die grafische Oberfläche ändern sie Sollwerte und Parameter, sperren Bediener durch neue Zugangsdaten aus oder löschen Alarme. Sector16 veränderte im Oktober 2025 Einstellungen einer Gasanlage in Poltava und löste einen kritischen Fehler aus.",
           "q": [
             2,
             3,
-            4
+            5
           ]
         },
         {
-          "t": "Eindämmung: Orlen und die Behörden schalteten Systeme vorsorglich ab, Mitarbeitende sollten laut polnischen Medien ihre Computer nicht einschalten, die Raffinerie Płock lief im Inselbetrieb weiter.",
+          "t": "Vermarktung: Zugänge werden an Käufer angeboten. Ein Mitglied hatte laut Anklage Zugriff auf die größte Ölplattform der USA, verlor ihn aber während der Verkaufsverhandlungen.",
           "q": [
-            0,
             1,
-            3,
-            4
-          ]
-        },
-        {
-          "t": "Auswirkung: In Litauen stellte Orlen den Betrieb aller 30 Tankstellen ein, in der Slowakei schloss das Netz vorübergehend, in Tschechien waren Bestellungen und Lieferungen eingeschränkt; am Flughafen Warschau verzögerte sich die Betankung.",
-          "q": [
-            0,
-            4
-          ]
-        },
-        {
-          "t": "Wiederherstellung: Am Donnerstagabend (21:37 Uhr Ortszeit) begann Orlen wieder mit der Kraftstoffausgabe, die IT-Systeme werden schrittweise wiederhergestellt.",
-          "q": [
             2,
             3
           ]
         },
         {
-          "t": "Datenabfluss bei Tauron: Ein unbefugter Zugriff auf IT-Systeme von TAURON Sprzedaż und TAURON Sprzedaż GZE könnte persönliche Daten vieler Kunden offengelegt haben; Kundenservices wurden offline genommen.",
+          "t": "Propaganda: Screenshots und Videos landen auf Telegram, oft mit übertriebener Darstellung der Wirkung. So zeigte Sector16 gemeinsam mit Z-Pentest im Januar 2025 Zugriff auf eine texanische Steuerung für Ölpumpen und Tanks.",
           "q": [
+            2,
             3,
-            4
+            5
           ]
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Bei Orlen waren IT-Systeme betroffen, vor allem Zahlungs- und Kassensysteme an Tankstellen, der Gashandel und die Großhandelsabwicklung in Polen, Litauen, Tschechien und der Slowakei; Raffinerien und Kraftwerke liefen laut Orlen normal. Orlen betreibt rund 3.500 Tankstellen, knapp 2.000 davon in Polen. Bei Tauron, das fast sechs Millionen Stromkunden versorgt, waren Systeme der Vertriebstöchter betroffen; wie viele Kunden und welche Daten genau, ist noch offen.",
+      "text": "Sector16 griff SCADA-Systeme von Öl- und Gasanlagen in den USA, der Ukraine, Lettland, Frankreich und Deutschland an. In den USA kompromittierte die Gruppe zwischen März und Oktober 2025 vier bis sieben SCADA-Systeme, darunter eine Öl- und Gasanlage in North Dakota. In der Ukraine drang sie im September 2025 in die Steuerung einer Erdgasanlage in Poltava ein; Revenskiis Plan nannte Verformung der Leitung, Zündung und Explosion als gewünschte Folgen. Außerdem gab es Pläne gegen Tankstellen in Kiew und zur dreitägigen Abschaltung des ukrainischen Stromnetzes. Nebenbei betrieb Revenskii mit der Gruppe 22C einen Hotelbuchungsbetrug mit gestohlenen Zugangsdaten, Brute-Force-Angriffen und gefälschten Reiseseiten mit Schadsoftware.",
       "q": [
-        0,
-        3,
-        4
-      ]
-    },
-    {
-      "titel": "Hintergrund",
-      "text": "Wenige Tage zuvor hatte Polen erklärt, mit hoher Sicherheit stecke die FSB-Einheit „Zentrum 16“ hinter den zerstörerischen Angriffen vom 29. Dezember 2025 auf über 30 Wind- und Solarparks und ein Heizkraftwerk; damals kam die Schadsoftware DynoWiper zum Einsatz. Orlen und Energieminister Miłosz Motyka vermuten Russland auch jetzt, Gawkowski betonte aber, dies sei noch nicht bestätigt. Moskau weist Vorwürfe zurück.",
-      "q": [
-        0,
         1,
         2,
-        4
+        3
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Tauron-Kunden: PESEL-Nummer (polnische Personenkennziffer) sperren, auf Phishing achten, keine Zugangs- oder Bankdaten herausgeben.",
+          "t": "OT-Systeme nicht direkt ins Internet stellen und die eigenen IP-Bereiche, auch über Dienstleister angebundene, regelmäßig nach offenem VNC durchsuchen.",
           "q": [
-            3
+            5
           ]
         },
         {
-          "t": "IT und OT konsequent trennen, damit die Produktion bei einem IT-Angriff im Inselbetrieb weiterlaufen kann (das hat bei Orlen die Raffinerie geschützt).",
+          "t": "IT- und OT-Netz trennen und Steuerungsdaten nur über eine DMZ austauschen; Fernzugriff nur per VPN bzw. Firewall und zeitlich begrenzt freigeben.",
           "q": [
-            0,
-            1
-          ],
-          "e": true
-        },
-        {
-          "t": "Offline-Backups und geübte Wiederanlaufpläne für Kassen- und Zahlungssysteme bereithalten, damit der Betrieb nach Ransomware schnell zurückkommt.",
-          "q": [
-            2,
-            3
-          ],
-          "e": true
-        },
-        {
-          "t": "Eigene IT-Sicherheit jetzt überprüfen: Der polnische Digitalminister rief alle Unternehmen dazu auf und erwartet mehr Angriffe, auch mit KI-Werkzeugen.",
-          "q": [
-            2
+            5
           ]
         },
         {
-          "t": "Vorfälle früh an Behörden melden und Krisenstäbe einbinden (in der EU Pflicht für Energieversorger nach NIS2).",
+          "t": "Standardpasswörter und ungenutzte Anmeldeverfahren abschalten, wo möglich MFA einsetzen, sonst starke, eindeutige Passwörter.",
           "q": [
-            3,
-            4
-          ],
-          "e": true
+            5
+          ]
+        },
+        {
+          "t": "Fernzugänge und Standardkonten auf reines Ansehen beschränken; Änderungen an Steuerungslogik nur nach Authentifizierung zulassen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "OT-Verkehr auf ungewöhnliche Anmeldungen und geänderte Sollwerte überwachen und bei Abweichungen alarmieren.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Manuellen Notbetrieb üben und HMI-Konfiguration, Logik und Firmware sichern und die Sicherungen testen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Offen erreichbare Systeme mit schwachen oder Standardpasswörtern als kompromittiert behandeln und den Notfallplan starten.",
+          "q": [
+            4,
+            5
+          ]
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 07 (Malware Threats: Ransomware, Verbreitung), Modul 20 (ICS/OT-Hacking, IT/OT-Trennung, Purdue-Modell) und die Incident-Handling-Phasen aus Modul 01 (Vorbereitung, Erkennung, Eindämmung, Beseitigung, Wiederherstellung). Typische Prüfungsfrage: „Ein Energieversorger trennt nach einem Ransomware-Fund betroffene Systeme vom Netz. Welche Phase des Incident Handlings ist das?“ Antwort: Containment (Eindämmung).",
-      "q": [
-        2,
-        3,
-        4
-      ],
+      "text": "CEH v13 Modul 18 (IoT and OT Hacking): SCADA, HMI, ICS, IT/OT-Konvergenz und das Purdue-Modell; Modul 2/3 (Footprinting, Scanning): Suche nach offenen Diensten wie VNC auf Port 5900, etwa mit Shodan oder Nmap; Modul 6 (System Hacking): Password Spraying und Standardpasswörter; Modul 1: Bedrohungsakteure wie Hacktivisten, staatlich gesteuerte Gruppen und Initial Access Broker. Typische Prüfungsfrage: „Ein Angreifer findet über Shodan eine HMI mit offenem VNC ohne Passwort. Welche Maßnahme verhindert diesen Zugriff am wirksamsten?“ Antwort: Die HMI vom Internet trennen und IT/OT segmentieren.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "Security Affairs",
-      "titel": "Poland’s Energy Sector Faces Another Cyberattack, One Year After DynoWiper",
-      "url": "https://securityaffairs.com/205799/security/polands-energy-sector-faces-another-cyberattack-one-year-after-dynowiper.html",
-      "zeit": "2026-12-17T15:01:28+00:00"
-    },
-    {
-      "name": "The Next Web",
-      "titel": "Cyberattack on Poland’s Orlen cuts refinery systems and halts gas trading",
-      "url": "https://thenextweb.com/news/orlen-cyberattack-plock-refinery-gas-trading",
-      "zeit": "2026-12-17T13:57:00+00:00"
-    },
-    {
-      "name": "Notes from Poland",
-      "titel": "Polish state energy firms Orlen and Tauron hit by cyberattacks",
-      "url": "https://notesfrompoland.com/2026/12/18/polish-state-energy-firms-orlen-and-tauron-hit-by-cyberattacks/",
-      "zeit": "2026-12-18T10:41:00+01:00"
-    },
-    {
-      "name": "BleepingComputer",
-      "titel": "Polish energy giants hit by cyberattacks disrupting gas station sales",
-      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-      "zeit": "2026-12-18"
-    },
-    {
       "name": "The Record",
-      "titel": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
-      "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+      "titel": "Russian hacker jailed for attacks on U.S. and European energy facilities",
+      "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced",
       "zeit": "2026-12-18"
+    },
+    {
+      "name": "SecurityWeek",
+      "titel": "Russian Jailed in US for Role in ICS Hacking Spree",
+      "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "zeit": "2026-12-19T13:24:00+01:00"
+    },
+    {
+      "name": "CyberScoop",
+      "titel": "Russian man gets 100 months in prison for role in oil and gas hacking conspiracy",
+      "url": "https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada/",
+      "zeit": "2026-12-18T00:20:00+01:00"
+    },
+    {
+      "name": "Help Net Security",
+      "titel": "Russian cybercriminal who funded SCADA attacks on oil and gas sites gets 100 months behind bars",
+      "url": "https://helpnetsecurity.com/2026/12/18/russian-cybercriminal-scada-attacks",
+      "zeit": "2026-12-18"
+    },
+    {
+      "name": "NSA",
+      "titel": "NSA, FBI, and others call out pro-Russia hacktivist groups targeting critical infrastructure",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4355881/nsa-fbi-and-others-call-out-pro-russia-hacktivist-groups-targeting-critical-inf/",
+      "zeit": "2025-12-09"
+    },
+    {
+      "name": "ASD's ACSC (cyber.gov.au)",
+      "titel": "Pro-Russia hacktivists conduct opportunistic attacks against US and global critical infrastructure",
+      "url": "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/pro-russia-hacktivists-conduct-opportunistic-attacks-against-us-and-global-critical-infrastructure",
+      "zeit": "2025-12-10"
     }
   ]
 }

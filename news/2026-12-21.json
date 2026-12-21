@@ -1,0 +1,203 @@
+{
+  "datum": "2026-12-21",
+  "erstellt": "2026-12-21T07:15:00+01:00",
+  "art": "Recht & Politik",
+  "thema": "Sector16: USA verurteilen russischen Zugangsvermittler nach Angriffen auf Steuerungsanlagen der Öl- und Gasbranche zu 100 Monaten Haft",
+  "kurz": "Ein US-Gericht hat den Russen Artem Revenskii zu 100 Monaten Haft verurteilt, weil er die staatsnahe Gruppe Sector16 finanziert und ihre Zugänge zu SCADA-Systemen von Öl- und Gasanlagen in den USA, der Ukraine und Europa vermarktet hat. Die Gruppe veränderte unter anderem Einstellungen einer Gasanlage im ukrainischen Poltava und löste dort einen kritischen Fehler aus. Der Fall zeigt, wie Behörden gegen Helfer im Hintergrund vorgehen und wie verwundbar schlecht gesicherte Industriesteuerungen sind.",
+  "fakten": [
+    {
+      "k": "Verurteilt",
+      "v": "Artem Revenskii („Digit“), 31, Moskau"
+    },
+    {
+      "k": "Strafe",
+      "v": "100 Monate Haft (8 Jahre, 4 Monate)"
+    },
+    {
+      "k": "Gruppe",
+      "v": "Sector16 (laut US-Justiz staatlich gefördert)"
+    },
+    {
+      "k": "Ziel",
+      "v": "SCADA-Systeme von Öl- und Gasanlagen"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Der 31-jährige Moskauer Artem Vladimirovich Revenskii, online „Digit“ genannt, muss in den USA 100 Monate ins Gefängnis. Er war im November 2025 in der Dominikanischen Republik festgenommen worden und hatte sich im Mai 2026 schuldig bekannt: Verschwörung zum Betrug (Wire Fraud), Verschwörung zur vorsätzlichen Beschädigung geschützter Computer und schwerer Identitätsdiebstahl. Laut Anklage arbeitete er von Februar bis Oktober 2025 mit Sector16 zusammen, einer Gruppe, die das US-Justizministerium als von der russischen Regierung gefördert einstuft. Revenskii zahlte rund 7.000 bis 10.000 US-Dollar für ihre Angriffe und half, ihre Dienste an Kunden zu verkaufen, darunter die russische Regierung. Die Staatsanwaltschaft sieht in ihm deshalb vor allem einen Zugangsvermittler (Access Broker) und weniger einen Hacker. Ein FBI-Vertreter nannte ihn einen „kriminellen Stellvertreter der russischen Regierung“.",
+      "q": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "SCADA",
+          "text": "Supervisory Control and Data Acquisition: Systeme, mit denen Betreiber Industrieanlagen wie Pumpen, Pipelines oder Tanks aus der Ferne überwachen und steuern."
+        },
+        {
+          "wort": "HMI",
+          "text": "Human-Machine Interface: die Bedienoberfläche, über die Menschen eine Anlage steuern, etwa Sollwerte ändern oder Alarme quittieren. Ist sie offen im Internet erreichbar, kann ein Angreifer dasselbe tun."
+        },
+        {
+          "wort": "VNC",
+          "text": "Virtual Network Computing: Fernsteuerung eines Bildschirms über das Netz, standardmäßig auf TCP-Port 5900. Ohne oder mit schwachem Passwort erhält jeder Zugriff auf den Bildschirm."
+        },
+        {
+          "wort": "Initial Access Broker",
+          "text": "Akteur, der Zugänge zu fremden Netzen beschafft oder weiterverkauft, statt den Angriff selbst auszuführen. Andere Gruppen kaufen diese Zugänge für Sabotage, Erpressung oder Spionage."
+        },
+        {
+          "wort": "Hacktivismus und Proxy",
+          "text": "Hacktivisten greifen aus politischen Motiven an. Arbeiten solche Gruppen im Interesse eines Staates, ohne offiziell zu ihm zu gehören, spricht man von Stellvertretern (Proxys), was dem Staat Abstreitbarkeit verschafft."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Aufklärung: Die Gruppen suchen mit Internet-Scannern nach offen erreichbaren VNC-Diensten, meist auf Port 5900 bis 5910.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Zugang: Von kurzlebigen gemieteten Servern aus probieren sie per Password Spraying Standard-, schwache oder fehlende Passwörter an HMI-Geräten.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Manipulation: Über die grafische Oberfläche ändern sie Sollwerte und Parameter, sperren Bediener durch neue Zugangsdaten aus oder löschen Alarme. Sector16 veränderte im Oktober 2025 Einstellungen einer Gasanlage in Poltava und löste einen kritischen Fehler aus.",
+          "q": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "t": "Vermarktung: Zugänge werden an Käufer angeboten. Ein Mitglied hatte laut Anklage Zugriff auf die größte Ölplattform der USA, verlor ihn aber während der Verkaufsverhandlungen.",
+          "q": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "t": "Propaganda: Screenshots und Videos landen auf Telegram, oft mit übertriebener Darstellung der Wirkung. So zeigte Sector16 gemeinsam mit Z-Pentest im Januar 2025 Zugriff auf eine texanische Steuerung für Ölpumpen und Tanks.",
+          "q": [
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Sector16 griff SCADA-Systeme von Öl- und Gasanlagen in den USA, der Ukraine, Lettland, Frankreich und Deutschland an. In den USA kompromittierte die Gruppe zwischen März und Oktober 2025 vier bis sieben SCADA-Systeme, darunter eine Öl- und Gasanlage in North Dakota. In der Ukraine drang sie im September 2025 in die Steuerung einer Erdgasanlage in Poltava ein; Revenskiis Plan nannte Verformung der Leitung, Zündung und Explosion als gewünschte Folgen. Außerdem gab es Pläne gegen Tankstellen in Kiew und zur dreitägigen Abschaltung des ukrainischen Stromnetzes. Nebenbei betrieb Revenskii mit der Gruppe 22C einen Hotelbuchungsbetrug mit gestohlenen Zugangsdaten, Brute-Force-Angriffen und gefälschten Reiseseiten mit Schadsoftware.",
+      "q": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "OT-Systeme nicht direkt ins Internet stellen und die eigenen IP-Bereiche, auch über Dienstleister angebundene, regelmäßig nach offenem VNC durchsuchen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "IT- und OT-Netz trennen und Steuerungsdaten nur über eine DMZ austauschen; Fernzugriff nur per VPN bzw. Firewall und zeitlich begrenzt freigeben.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Standardpasswörter und ungenutzte Anmeldeverfahren abschalten, wo möglich MFA einsetzen, sonst starke, eindeutige Passwörter.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Fernzugänge und Standardkonten auf reines Ansehen beschränken; Änderungen an Steuerungslogik nur nach Authentifizierung zulassen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "OT-Verkehr auf ungewöhnliche Anmeldungen und geänderte Sollwerte überwachen und bei Abweichungen alarmieren.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Manuellen Notbetrieb üben und HMI-Konfiguration, Logik und Firmware sichern und die Sicherungen testen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Offen erreichbare Systeme mit schwachen oder Standardpasswörtern als kompromittiert behandeln und den Notfallplan starten.",
+          "q": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "CEH v13 Modul 18 (IoT and OT Hacking): SCADA, HMI, ICS, IT/OT-Konvergenz und das Purdue-Modell; Modul 2/3 (Footprinting, Scanning): Suche nach offenen Diensten wie VNC auf Port 5900, etwa mit Shodan oder Nmap; Modul 6 (System Hacking): Password Spraying und Standardpasswörter; Modul 1: Bedrohungsakteure wie Hacktivisten, staatlich gesteuerte Gruppen und Initial Access Broker. Typische Prüfungsfrage: „Ein Angreifer findet über Shodan eine HMI mit offenem VNC ohne Passwort. Welche Maßnahme verhindert diesen Zugriff am wirksamsten?“ Antwort: Die HMI vom Internet trennen und IT/OT segmentieren.",
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "The Record",
+      "titel": "Russian hacker jailed for attacks on U.S. and European energy facilities",
+      "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced",
+      "zeit": "2026-12-18"
+    },
+    {
+      "name": "SecurityWeek",
+      "titel": "Russian Jailed in US for Role in ICS Hacking Spree",
+      "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "zeit": "2026-12-19T13:24:00+01:00"
+    },
+    {
+      "name": "CyberScoop",
+      "titel": "Russian man gets 100 months in prison for role in oil and gas hacking conspiracy",
+      "url": "https://cyberscoop.com/russian-access-broker-artem-revenskii-100-months-prison-sector16-scada/",
+      "zeit": "2026-12-18T00:20:00+01:00"
+    },
+    {
+      "name": "Help Net Security",
+      "titel": "Russian cybercriminal who funded SCADA attacks on oil and gas sites gets 100 months behind bars",
+      "url": "https://helpnetsecurity.com/2026/12/18/russian-cybercriminal-scada-attacks",
+      "zeit": "2026-12-18"
+    },
+    {
+      "name": "NSA",
+      "titel": "NSA, FBI, and others call out pro-Russia hacktivist groups targeting critical infrastructure",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4355881/nsa-fbi-and-others-call-out-pro-russia-hacktivist-groups-targeting-critical-inf/",
+      "zeit": "2025-12-09"
+    },
+    {
+      "name": "ASD's ACSC (cyber.gov.au)",
+      "titel": "Pro-Russia hacktivists conduct opportunistic attacks against US and global critical infrastructure",
+      "url": "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/pro-russia-hacktivists-conduct-opportunistic-attacks-against-us-and-global-critical-infrastructure",
+      "zeit": "2025-12-10"
+    }
+  ]
+}
