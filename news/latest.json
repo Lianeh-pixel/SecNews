@@ -1,65 +1,64 @@
 {
-  "datum": "2026-12-22",
-  "erstellt": "2026-12-22T06:46:01+01:00",
-  "art": "Angriff",
-  "thema": "Storm-3429: Bei Ivanti gestohlene App-Zugangsdaten öffnen Angreifern Microsoft-365-Umgebungen",
-  "kurz": "Ivanti hat seinen Cloud-Dienst für IT-Service-Management (ITSM) weltweit abgeschaltet, nachdem Angreifer eine Datenbank mit Zugangsdaten von Kunden geöffnet hatten. Mit den gestohlenen App-Geheimnissen meldeten sie sich in einigen Microsoft-365-Umgebungen an, ganz ohne Benutzerpasswort und MFA. Microsoft führt die mutmaßlich KI-gestützte Kampagne als Storm-3429; Ivanti-Kunden sollten alle hinterlegten Zugangsdaten sofort austauschen.",
+  "datum": "2026-12-23",
+  "erstellt": "2026-12-23T06:45:07+01:00",
+  "art": "Schwachstelle",
+  "thema": "Apple MobileBackup (CVE-2026-145459): Zero-Day in iOS wurde vermutlich für gezielte Angriffe auf Einzelpersonen genutzt",
+  "kurz": "Apple schließt mit iOS und iPadOS 27.3.1 eine Lücke in der Backup-Funktion, über die eine manipulierte Datenbank fremden Code ausführen kann. Sie wurde laut Apple möglicherweise bereits in einem äußerst ausgefeilten Angriff auf ausgewählte Personen genutzt. Wer ein iPhone oder iPad mit iOS 27 verwendet, sollte das Update sofort installieren.",
   "fakten": [
     {
-      "k": "Gruppe",
-      "v": "Storm-3429 (Bezeichnung von Microsoft)"
+      "k": "CVE",
+      "v": "CVE-2026-145459"
     },
     {
-      "k": "Ziel",
-      "v": "Kunden von Ivanti ITSM (Cloud), Microsoft Entra ID"
+      "k": "CVSS",
+      "v": "7,0 (hoch)"
     },
     {
-      "k": "Methode",
-      "v": "Missbrauch gestohlener App-Geheimnisse"
+      "k": "Betrifft",
+      "v": "MobileBackup in iOS und iPadOS"
     },
     {
-      "k": "Seit",
-      "v": "17. Dezember 2026 (erste Auffälligkeiten)"
+      "k": "Patch",
+      "v": "iOS / iPadOS 27.3.1 (21. Dezember 2026)"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Am 21. Dezember um 4:22 Uhr deutscher Zeit meldete Ivanti, den ITSM-Dienst in der Cloud wegen eines Sicherheitsvorfalls vorsorglich ausgesetzt zu haben. Angreifer hatten Zugriff auf eine Datenbank mit Zugangsdaten, die Kunden für Schnittstellen zu anderen Diensten hinterlegt hatten. Ein Teil davon wurde bei einer begrenzten Zahl von Kunden eingesetzt. Ob dabei Daten abgeflossen sind, war zunächst nicht geklärt, einen Termin für die Wiederinbetriebnahme nannte Ivanti nicht. Wie die Angreifer an die Datenbank kamen, ist nicht bekannt; Ivanti geht nicht von einer Zero-Day-Lücke aus. Das Unternehmen spricht von automatisierten, KI-gesteuerten Werkzeugen, darunter ARTEX, hat dafür aber keine Belege veröffentlicht. Microsoft beobachtete ab dem 19. Dezember Angriffe auf die Dienstkonten der Ivanti-Anbindungen. ARTEX ist ein KI-System für Penetrationstests, das im Juli offen auf GitHub erschien und laut ReliaQuest seit mindestens August von mehreren Angreifern genutzt wird.",
+      "text": "Apple hat am 21. Dezember iOS 27.3.1 und iPadOS 27.3.1 veröffentlicht und damit drei Schwachstellen behoben. Die wichtigste steckt in MobileBackup, der Komponente für Gerätesicherungen: Verarbeitet das System eine präparierte SQLite-Datenbank, kann beliebiger Code ausgeführt werden. Apple kennt einen Bericht, wonach die Lücke möglicherweise gegen gezielt ausgewählte Personen eingesetzt wurde, und zwar auf iOS-Versionen vor 27.3. Gemeldet haben sie Maddie Stone (OpenAI) und Bill Marczak vom Citizen Lab der Universität Toronto. Wer angegriffen wurde, wer dahintersteckt und wie die Datenbank auf die Geräte kam, ist nicht bekannt. Dass Citizen Lab beteiligt ist, werten Fachleute als Hinweis auf kommerzielle Spionagesoftware; bestätigt ist das nicht.",
       "q": [
         0,
         1,
-        3,
-        4,
-        5
+        2,
+        3
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "ITSM",
-          "text": "IT-Service-Management: Software, mit der IT-Abteilungen Störungen, Anfragen und Geräte verwalten. Sie ist oft mit E-Mail, Verzeichnisdiensten und weiteren Systemen verbunden und speichert dafür Zugangsdaten."
+          "wort": "Zero-Day",
+          "text": "Eine Schwachstelle, die Angreifer ausnutzen, bevor der Hersteller ein Update bereitstellt. Die Verteidiger hatten also „null Tage“ Zeit zum Reagieren."
         },
         {
-          "wort": "Service Principal",
-          "text": "Die Identität einer Anwendung in Microsoft Entra ID, vergleichbar mit einem Benutzerkonto für Programme. An ihr hängen die Rechte, die die Anwendung in der Umgebung hat."
+          "wort": "SQLite",
+          "text": "Eine kleine Datenbank, die aus einer einzigen Datei besteht und ohne Server auskommt. Sehr viele Apps und Systemdienste speichern ihre Daten darin."
         },
         {
-          "wort": "Client Secret",
-          "text": "Eine Art Passwort für Anwendungen. Wer es kennt, kann sich als diese Anwendung anmelden; eine MFA-Abfrage gibt es dabei nicht, weil kein Mensch beteiligt ist."
+          "wort": "Arbitrary Code Execution",
+          "text": "Ausführung beliebigen Codes: Angreifer bringen ein Programm dazu, ihre eigenen Befehle auszuführen, zunächst mit den Rechten dieses Programms."
         },
         {
-          "wort": "Microsoft Graph",
-          "text": "Die zentrale Programmierschnittstelle (API) von Microsoft 365. Darüber lassen sich je nach Berechtigung Benutzer, Gruppen, Postfächer und Dateien abfragen."
+          "wort": "Mercenary Spyware",
+          "text": "Kommerzielle Spionagesoftware, die Firmen meist an staatliche Stellen verkaufen. Sie wird gezielt gegen wenige Personen eingesetzt, zum Beispiel Journalisten oder Aktivisten."
         },
         {
-          "wort": "Lieferkettenangriff",
-          "text": "Angreifer kompromittieren einen Dienstleister oder Softwareanbieter, um über dessen Verbindungen oder Produkte an die eigentlichen Ziele zu gelangen."
+          "wort": "Zero-Click",
+          "text": "Ein Angriff, der ganz ohne Zutun des Opfers funktioniert. Bei einem One-Click-Angriff muss es dagegen zum Beispiel einen Link öffnen."
         },
         {
-          "wort": "Agentic Offensive Framework",
-          "text": "Angriffswerkzeug, bei dem KI-Agenten selbstständig Schwachstellen suchen, Wege ausprobieren und bei Fehlschlägen die Taktik wechseln. Ein Mensch gibt weiterhin die Richtung vor."
+          "wort": "Adversary-in-the-Middle",
+          "text": "Angreifer schalten sich unbemerkt zwischen zwei Kommunikationspartner und lesen oder verändern den Datenverkehr. Geprüfte TLS-Zertifikate sollen genau das verhindern."
         }
       ]
     },
@@ -67,44 +66,52 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Zugriff auf den Anbieter: Die Angreifer öffnen bei Ivanti eine Datenbank mit Zugangsdaten, die Kunden für ihre Anbindungen hinterlegt haben. Der genaue Einstiegsweg ist offen.",
+          "t": "Zielauswahl: Der Angriff richtete sich laut Apple gegen bestimmte Einzelpersonen. Hinweise auf eine breite Welle nennen die Quellen nicht.",
           "q": [
             0,
-            3
+            2
+          ],
+          "e": true
+        },
+        {
+          "t": "Zustellung: Eine präparierte SQLite-Datenbank gelangt auf das Gerät. Der Weg dorthin ist nicht veröffentlicht; ein Zero-Click-Angriff ist nicht bestätigt.",
+          "q": [
+            2
           ]
         },
         {
-          "t": "Anmeldung als Anwendung: Mit gültigen App-Geheimnissen melden sie sich bei Entra ID an. Benutzeranmeldung und MFA werden dadurch umgangen. Der Dienstleister Nomios sah solche Versuche am 20. Dezember ab etwa 2:38 Uhr deutscher Zeit.",
+          "t": "Auslösung: Bei einem Backup verarbeitet MobileBackup die manipulierte Datenbank.",
           "q": [
             0,
-            3
+            2
           ]
         },
         {
-          "t": "Erkundung: Über Microsoft Graph fragen sie Verzeichnisdaten und weitere erreichbare Ressourcen ab. Die Zugriffe bleiben im Rahmen der Rechte, die die jeweilige App bereits hat.",
+          "t": "Codeausführung: Durch die Verarbeitung kann Code der Angreifer laufen.",
           "q": [
             0,
-            1,
-            3
+            2
           ]
         },
         {
-          "t": "Postfachsuche: Laut Microsoft durchsuchen die Angreifer auch Postfächer.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Festsetzen: Microsoft beobachtete außerdem, dass sich die Angreifer dauerhaften Zugang verschaffen. Deshalb sollen Betroffene nach unbefugt hinzugefügten Anmeldedaten an ihren Apps suchen.",
-          "q": [
-            1
-          ]
+          "t": "Weitere Schritte: Für eine dauerhafte Überwachung sind auf Smartphones meist mehrere Lücken nacheinander nötig (Exploit-Kette). Ob das hier so war, ist nicht bekannt.",
+          "e": true
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Betroffen ist die von Ivanti in der Cloud betriebene ITSM-Lösung; erste Auffälligkeiten gab es am 17. Dezember in der Region WAZ, ab dem 20. Dezember auch in weiteren Umgebungen. Ivanti nennt rund 30 Arten von Zugangsdaten, die ausgetauscht werden sollen, darunter Exchange- und Graph-Geheimnisse, Entra-ID- und SSO-Schlüssel, LDAP-Passwörter, Tokens für Azure DevOps und Jira sowie Datenbankzugänge.",
+      "text": "iOS 27.3.1 gibt es für das iPhone 11 und neuere Modelle, iPadOS 27.3.1 für mehrere iPad-Reihen. Auch Geräte mit Version 27.3 brauchen das Update. Den Zero-Day führt Apple nur für diese beiden Systeme auf; ob ältere Versionen verwundbar sind, hat der Hersteller nicht gesagt. Für ältere Geräte und Macs sind eigene Updates erschienen, darunter iOS 18.7.13, iPadOS 26.7.5 und macOS 27.3.1.",
+      "q": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "titel": "Zwei weitere Lücken",
+      "text": "CVE-2026-114015 (CVSS 8,1) betrifft die Zertifikatsprüfung in der Verschlüsselungsbibliothek BoringSSL: Angreifer mit privilegierter Position im Netzwerk könnten Datenverkehr abfangen. CVE-2026-145443 (CVSS 6,5) in WebKit verrät Webseiten unter Umständen die IP-Adresse, obwohl Private Relay eingeschaltet ist. Dieser Fehler war im August schon einmal behoben und kam mit iOS 27.3 zurück. Hinweise auf eine Ausnutzung nennt Apple bei beiden nicht.",
       "q": [
         0,
         1,
@@ -112,109 +119,100 @@
       ]
     },
     {
-      "titel": "Ähnlicher Fall: ClickDimensions",
-      "text": "Auch die Marketing-Plattform Click (früher ClickDimensions) ging nach dem Missbrauch von App-Geheimnissen ihrer Kunden vom Netz. Der Sicherheitsanbieter Huntress sah das in 18 von ihm überwachten Microsoft-365- oder Google-Workspace-Umgebungen. In einem Fall übernahmen die Angreifer das nur mit Passwort geschützte Konto des App-Besitzers und legten sechs neue Geheimnisse in drei Apps an. Eine Verbindung zum Ivanti-Vorfall wird in den Quellen nicht hergestellt; gemeinsam ist beiden Fällen die Methode.",
-      "q": [
-        2
-      ],
-      "e": true
-    },
-    {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Alle Anbindungen und mit Ivanti geteilten Zugangsdaten erfassen und austauschen, zuerst für E-Mail und Identitätsdienste. Danach prüfen, dass die alten wirklich ungültig sind.",
+          "t": "Update sofort installieren: Einstellungen > Allgemein > Softwareupdate. Danach prüfen, ob Version 27.3.1 angezeigt wird.",
           "q": [
-            0,
-            1,
-            3
+            2
           ]
         },
         {
-          "t": "Anmeldungen von Dienstkonten (AADServicePrincipalSignInLogs) seit mindestens 17. Dezember auf neue IP-Adressen, ungewöhnliche Länder und Fehlversuche mit anschließendem Erfolg prüfen.",
+          "t": "Automatische Updates einschalten.",
           "q": [
-            3
+            2
           ]
         },
         {
-          "t": "Graph-Zugriffe auf Verzeichnis, Rollen und Postfächer mit dem Normalverhalten der App vergleichen.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Nach neu angelegten Geheimnissen, Zertifikaten, Berechtigungen und geänderten App-Besitzern suchen, sonst bleibt Angreifern trotz Austausch ein Zugang.",
+          "t": "Ältere iPhones, iPads und Macs ebenfalls aktualisieren, denn auch dafür gibt es neue Versionen.",
           "q": [
             1,
-            3
-          ],
+            4
+          ]
+        },
+        {
+          "t": "Bei erhöhtem Risiko durch Beruf oder Bekanntheit den Blockierungsmodus (Lockdown Mode) erwägen. Er sperrt unter anderem die meisten Nachrichtenanhänge und komplexe Webtechniken.",
+          "q": [
+            2,
+            5
+          ]
+        },
+        {
+          "t": "Apps nur aus vertrauenswürdigen Quellen laden und auf Jailbreaks verzichten.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Warnungen von Apple nicht über Links prüfen, sondern durch direkte Anmeldung auf account.apple.com.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Bei Verdacht auf einen Angriff Fachleute hinzuziehen: Ein Update entfernt bereits installierte Spionagesoftware nicht unbedingt.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "In Unternehmen die iOS-Version über die Geräteverwaltung (MDM) abfragen und veralteten Geräten den Zugriff auf Firmendaten sperren.",
           "e": true
-        },
-        {
-          "t": "Rechte jeder App auf das Nötigste kürzen, besonders Mail.ReadWrite, Mail.Send, User.Read.All und Directory.Read.All.",
-          "q": [
-            0,
-            3
-          ]
-        },
-        {
-          "t": "Zugriffe aus Hongkong, China und Singapur sowie von Tencent-Adressen einschränken, wie von Ivanti empfohlen, sofern der eigene Betrieb sie nicht braucht. Ein IP-Treffer allein beweist noch keinen Einbruch.",
-          "q": [
-            0,
-            3
-          ]
-        },
-        {
-          "t": "Protokolle sichern, bevor sie überschrieben werden.",
-          "q": [
-            0,
-            3
-          ]
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 19 (Cloud Computing): Identitäten, API-Schlüssel und geteilte Verantwortung in der Cloud; Modul 4 (Enumeration): Abfrage von Benutzern und Rollen nach dem Zugang; Modul 6 (System Hacking): Zugang erhalten und aufrechterhalten (Persistenz); Modul 1: Lieferkettenangriff und Phasen eines Angriffs. Typische Prüfungsfrage: „Ein Angreifer meldet sich mit einem gestohlenen Client Secret bei einem Cloud-Dienst an. Warum hält ihn die MFA der Benutzer nicht auf?“ Antwort: Die Anmeldung erfolgt als Anwendung und nicht als Benutzer; wirksam sind der Austausch des Geheimnisses, minimale Rechte und die Überwachung der Dienstkonten.",
+      "text": "CEH v13 Modul 17 (Hacking Mobile Platforms): Angriffe auf iOS, Spyware, Jailbreak und MDM; Modul 5 (Vulnerability Analysis): CVE, CVSS und Zero-Day; Modul 8 (Sniffing): Abfangen von Datenverkehr, passend zur BoringSSL-Lücke. Nicht verwechseln: Bei einer SQL-Injection (Modul 15) schleusen Angreifer Befehle in eine Datenbankabfrage ein, hier ist nach Apples Beschreibung die Datenbankdatei selbst präpariert. Außerdem lehrreich: Die Lücke mit dem höchsten CVSS-Wert (8,1) ist nicht die dringendste, weil nur für die mit 7,0 ein Hinweis auf Angriffe vorliegt. Typische Prüfungsfrage: „Wie nennt man eine Schwachstelle, die ausgenutzt wird, bevor der Hersteller einen Patch bereitstellt?“ Antwort: Zero-Day-Schwachstelle.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "The Hacker News",
-      "titel": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
-      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "name": "Apple",
+      "titel": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+      "url": "https://support.apple.com/en-us/150281",
       "zeit": "2026-12-21"
     },
     {
       "name": "The Hacker News",
-      "titel": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
-      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "titel": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
       "zeit": "2026-12-22"
     },
     {
-      "name": "The Hacker News",
-      "titel": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
-      "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+      "name": "Bitdefender",
+      "titel": "Apple patches iPhone zero-day exploited in targeted attacks",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/apple-iphone-zero-day-targeted-attacks-ios-27-3-1",
       "zeit": "2026-12-22"
     },
     {
-      "name": "Nomios",
-      "titel": "Ivanti ITSM incident: Nomios SOC findings and guidance",
-      "url": "https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/",
-      "zeit": "2026-12-21"
+      "name": "CyberScoop",
+      "titel": "Apple patches iPhone flaws, including one suspected in targeted attacks",
+      "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup",
+      "zeit": "2026-12-22T18:06:00+01:00"
     },
     {
-      "name": "Ivanti",
-      "titel": "Statusmeldung zum ITSM-Sicherheitsvorfall",
-      "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
-      "zeit": "2026-12-21T04:22:00+01:00"
+      "name": "IT-Connect",
+      "titel": "iOS 27.3.1 Fixes Zero-Day in iPhone Backup Tool",
+      "url": "https://www.it-connect.tech/ios-27-3-1-apple-patches-zero-day-in-iphone-backup-tool-cve-2026-145459/",
+      "zeit": "2026-12-22T16:34:03+01:00"
     },
     {
-      "name": "ReliaQuest",
-      "titel": "Inside ARTEX: What Defenders Need to Know About Agentic Offensive Frameworks",
-      "url": "https://reliaquest.com/blog/inside-artex-what-defenders-need-to-know-about-agentic-offensive-frameworks/",
-      "zeit": "2026-11-19"
+      "name": "Apple",
+      "titel": "About Lockdown Mode",
+      "url": "https://support.apple.com/en-us/105120",
+      "zeit": "2026-09-14"
     }
   ]
 }

@@ -1,0 +1,218 @@
+{
+  "datum": "2026-12-23",
+  "erstellt": "2026-12-23T06:45:07+01:00",
+  "art": "Schwachstelle",
+  "thema": "Apple MobileBackup (CVE-2026-145459): Zero-Day in iOS wurde vermutlich für gezielte Angriffe auf Einzelpersonen genutzt",
+  "kurz": "Apple schließt mit iOS und iPadOS 27.3.1 eine Lücke in der Backup-Funktion, über die eine manipulierte Datenbank fremden Code ausführen kann. Sie wurde laut Apple möglicherweise bereits in einem äußerst ausgefeilten Angriff auf ausgewählte Personen genutzt. Wer ein iPhone oder iPad mit iOS 27 verwendet, sollte das Update sofort installieren.",
+  "fakten": [
+    {
+      "k": "CVE",
+      "v": "CVE-2026-145459"
+    },
+    {
+      "k": "CVSS",
+      "v": "7,0 (hoch)"
+    },
+    {
+      "k": "Betrifft",
+      "v": "MobileBackup in iOS und iPadOS"
+    },
+    {
+      "k": "Patch",
+      "v": "iOS / iPadOS 27.3.1 (21. Dezember 2026)"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Apple hat am 21. Dezember iOS 27.3.1 und iPadOS 27.3.1 veröffentlicht und damit drei Schwachstellen behoben. Die wichtigste steckt in MobileBackup, der Komponente für Gerätesicherungen: Verarbeitet das System eine präparierte SQLite-Datenbank, kann beliebiger Code ausgeführt werden. Apple kennt einen Bericht, wonach die Lücke möglicherweise gegen gezielt ausgewählte Personen eingesetzt wurde, und zwar auf iOS-Versionen vor 27.3. Gemeldet haben sie Maddie Stone (OpenAI) und Bill Marczak vom Citizen Lab der Universität Toronto. Wer angegriffen wurde, wer dahintersteckt und wie die Datenbank auf die Geräte kam, ist nicht bekannt. Dass Citizen Lab beteiligt ist, werten Fachleute als Hinweis auf kommerzielle Spionagesoftware; bestätigt ist das nicht.",
+      "q": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "Zero-Day",
+          "text": "Eine Schwachstelle, die Angreifer ausnutzen, bevor der Hersteller ein Update bereitstellt. Die Verteidiger hatten also „null Tage“ Zeit zum Reagieren."
+        },
+        {
+          "wort": "SQLite",
+          "text": "Eine kleine Datenbank, die aus einer einzigen Datei besteht und ohne Server auskommt. Sehr viele Apps und Systemdienste speichern ihre Daten darin."
+        },
+        {
+          "wort": "Arbitrary Code Execution",
+          "text": "Ausführung beliebigen Codes: Angreifer bringen ein Programm dazu, ihre eigenen Befehle auszuführen, zunächst mit den Rechten dieses Programms."
+        },
+        {
+          "wort": "Mercenary Spyware",
+          "text": "Kommerzielle Spionagesoftware, die Firmen meist an staatliche Stellen verkaufen. Sie wird gezielt gegen wenige Personen eingesetzt, zum Beispiel Journalisten oder Aktivisten."
+        },
+        {
+          "wort": "Zero-Click",
+          "text": "Ein Angriff, der ganz ohne Zutun des Opfers funktioniert. Bei einem One-Click-Angriff muss es dagegen zum Beispiel einen Link öffnen."
+        },
+        {
+          "wort": "Adversary-in-the-Middle",
+          "text": "Angreifer schalten sich unbemerkt zwischen zwei Kommunikationspartner und lesen oder verändern den Datenverkehr. Geprüfte TLS-Zertifikate sollen genau das verhindern."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Zielauswahl: Der Angriff richtete sich laut Apple gegen bestimmte Einzelpersonen. Hinweise auf eine breite Welle nennen die Quellen nicht.",
+          "q": [
+            0,
+            2
+          ],
+          "e": true
+        },
+        {
+          "t": "Zustellung: Eine präparierte SQLite-Datenbank gelangt auf das Gerät. Der Weg dorthin ist nicht veröffentlicht; ein Zero-Click-Angriff ist nicht bestätigt.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Auslösung: Bei einem Backup verarbeitet MobileBackup die manipulierte Datenbank.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Codeausführung: Durch die Verarbeitung kann Code der Angreifer laufen.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Weitere Schritte: Für eine dauerhafte Überwachung sind auf Smartphones meist mehrere Lücken nacheinander nötig (Exploit-Kette). Ob das hier so war, ist nicht bekannt.",
+          "e": true
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "iOS 27.3.1 gibt es für das iPhone 11 und neuere Modelle, iPadOS 27.3.1 für mehrere iPad-Reihen. Auch Geräte mit Version 27.3 brauchen das Update. Den Zero-Day führt Apple nur für diese beiden Systeme auf; ob ältere Versionen verwundbar sind, hat der Hersteller nicht gesagt. Für ältere Geräte und Macs sind eigene Updates erschienen, darunter iOS 18.7.13, iPadOS 26.7.5 und macOS 27.3.1.",
+      "q": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "titel": "Zwei weitere Lücken",
+      "text": "CVE-2026-114015 (CVSS 8,1) betrifft die Zertifikatsprüfung in der Verschlüsselungsbibliothek BoringSSL: Angreifer mit privilegierter Position im Netzwerk könnten Datenverkehr abfangen. CVE-2026-145443 (CVSS 6,5) in WebKit verrät Webseiten unter Umständen die IP-Adresse, obwohl Private Relay eingeschaltet ist. Dieser Fehler war im August schon einmal behoben und kam mit iOS 27.3 zurück. Hinweise auf eine Ausnutzung nennt Apple bei beiden nicht.",
+      "q": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Update sofort installieren: Einstellungen > Allgemein > Softwareupdate. Danach prüfen, ob Version 27.3.1 angezeigt wird.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Automatische Updates einschalten.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Ältere iPhones, iPads und Macs ebenfalls aktualisieren, denn auch dafür gibt es neue Versionen.",
+          "q": [
+            1,
+            4
+          ]
+        },
+        {
+          "t": "Bei erhöhtem Risiko durch Beruf oder Bekanntheit den Blockierungsmodus (Lockdown Mode) erwägen. Er sperrt unter anderem die meisten Nachrichtenanhänge und komplexe Webtechniken.",
+          "q": [
+            2,
+            5
+          ]
+        },
+        {
+          "t": "Apps nur aus vertrauenswürdigen Quellen laden und auf Jailbreaks verzichten.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Warnungen von Apple nicht über Links prüfen, sondern durch direkte Anmeldung auf account.apple.com.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Bei Verdacht auf einen Angriff Fachleute hinzuziehen: Ein Update entfernt bereits installierte Spionagesoftware nicht unbedingt.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "In Unternehmen die iOS-Version über die Geräteverwaltung (MDM) abfragen und veralteten Geräten den Zugriff auf Firmendaten sperren.",
+          "e": true
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "CEH v13 Modul 17 (Hacking Mobile Platforms): Angriffe auf iOS, Spyware, Jailbreak und MDM; Modul 5 (Vulnerability Analysis): CVE, CVSS und Zero-Day; Modul 8 (Sniffing): Abfangen von Datenverkehr, passend zur BoringSSL-Lücke. Nicht verwechseln: Bei einer SQL-Injection (Modul 15) schleusen Angreifer Befehle in eine Datenbankabfrage ein, hier ist nach Apples Beschreibung die Datenbankdatei selbst präpariert. Außerdem lehrreich: Die Lücke mit dem höchsten CVSS-Wert (8,1) ist nicht die dringendste, weil nur für die mit 7,0 ein Hinweis auf Angriffe vorliegt. Typische Prüfungsfrage: „Wie nennt man eine Schwachstelle, die ausgenutzt wird, bevor der Hersteller einen Patch bereitstellt?“ Antwort: Zero-Day-Schwachstelle.",
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "Apple",
+      "titel": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+      "url": "https://support.apple.com/en-us/150281",
+      "zeit": "2026-12-21"
+    },
+    {
+      "name": "The Hacker News",
+      "titel": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "zeit": "2026-12-22"
+    },
+    {
+      "name": "Bitdefender",
+      "titel": "Apple patches iPhone zero-day exploited in targeted attacks",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/apple-iphone-zero-day-targeted-attacks-ios-27-3-1",
+      "zeit": "2026-12-22"
+    },
+    {
+      "name": "CyberScoop",
+      "titel": "Apple patches iPhone flaws, including one suspected in targeted attacks",
+      "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup",
+      "zeit": "2026-12-22T18:06:00+01:00"
+    },
+    {
+      "name": "IT-Connect",
+      "titel": "iOS 27.3.1 Fixes Zero-Day in iPhone Backup Tool",
+      "url": "https://www.it-connect.tech/ios-27-3-1-apple-patches-zero-day-in-iphone-backup-tool-cve-2026-145459/",
+      "zeit": "2026-12-22T16:34:03+01:00"
+    },
+    {
+      "name": "Apple",
+      "titel": "About Lockdown Mode",
+      "url": "https://support.apple.com/en-us/105120",
+      "zeit": "2026-09-14"
+    }
+  ]
+}
