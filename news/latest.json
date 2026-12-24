@@ -1,218 +1,210 @@
 {
-  "datum": "2026-12-23",
-  "erstellt": "2026-12-23T06:45:07+01:00",
-  "art": "Schwachstelle",
-  "thema": "Apple MobileBackup (CVE-2026-145459): Zero-Day in iOS wurde vermutlich für gezielte Angriffe auf Einzelpersonen genutzt",
-  "kurz": "Apple schließt mit iOS und iPadOS 27.3.1 eine Lücke in der Backup-Funktion, über die eine manipulierte Datenbank fremden Code ausführen kann. Sie wurde laut Apple möglicherweise bereits in einem äußerst ausgefeilten Angriff auf ausgewählte Personen genutzt. Wer ein iPhone oder iPad mit iOS 27 verwendet, sollte das Update sofort installieren.",
+  "datum": "2026-12-24",
+  "erstellt": "2026-12-24T06:45:58+01:00",
+  "art": "Neue Technologie",
+  "thema": "Post-Quanten-Kryptografie: WhatsApp beginnt mit hybrider Verschlüsselung für Einzelchats",
+  "kurz": "WhatsApp ergänzt die Ende-zu-Ende-Verschlüsselung von Einzelchats auf Handy und im Web schrittweise um ein Verfahren, das auch künftigen Quantencomputern standhalten soll. Das schützt vor Angreifern, die Nachrichten heute aufzeichnen, um sie Jahre später zu entschlüsseln. Nutzer müssen nichts tun, Unternehmen sollten ihre eigene Umstellung laut BSI jetzt zügig angehen.",
   "fakten": [
     {
-      "k": "CVE",
-      "v": "CVE-2026-145459"
+      "k": "Was",
+      "v": "Hybride Post-Quanten-Verschlüsselung"
     },
     {
-      "k": "CVSS",
-      "v": "7,0 (hoch)"
+      "k": "Wer",
+      "v": "WhatsApp (Meta)"
     },
     {
-      "k": "Betrifft",
-      "v": "MobileBackup in iOS und iPadOS"
+      "k": "Status",
+      "v": "Einführung läuft, zuerst Einzelchats"
     },
     {
-      "k": "Patch",
-      "v": "iOS / iPadOS 27.3.1 (21. Dezember 2026)"
+      "k": "Nächste Stufe",
+      "v": "1. Halbjahr 2027"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Apple hat am 21. Dezember iOS 27.3.1 und iPadOS 27.3.1 veröffentlicht und damit drei Schwachstellen behoben. Die wichtigste steckt in MobileBackup, der Komponente für Gerätesicherungen: Verarbeitet das System eine präparierte SQLite-Datenbank, kann beliebiger Code ausgeführt werden. Apple kennt einen Bericht, wonach die Lücke möglicherweise gegen gezielt ausgewählte Personen eingesetzt wurde, und zwar auf iOS-Versionen vor 27.3. Gemeldet haben sie Maddie Stone (OpenAI) und Bill Marczak vom Citizen Lab der Universität Toronto. Wer angegriffen wurde, wer dahintersteckt und wie die Datenbank auf die Geräte kam, ist nicht bekannt. Dass Citizen Lab beteiligt ist, werten Fachleute als Hinweis auf kommerzielle Spionagesoftware; bestätigt ist das nicht.",
+      "text": "Meta hat am 21. Dezember bekannt gegeben, dass WhatsApp seine Ende-zu-Ende-Verschlüsselung um Post-Quanten-Kryptografie erweitert. Den Anfang machen Einzelchats auf Mobilgeräten und im Web, weitere Bereiche und Plattformen sollen im ersten Halbjahr 2027 folgen. Die Verbindung zwischen App und WhatsApp-Servern war bereits so geschützt. Bis Ende 2027 will Meta die geplante Umstellung im gesamten Konzern abschließen. Andere sind schon weiter: Signal begann im September 2023, Apple führte bei iMessage im Februar 2024 ein vergleichbares Verfahren ein.",
       "q": [
         0,
-        1,
-        2,
-        3
+        1
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Zero-Day",
-          "text": "Eine Schwachstelle, die Angreifer ausnutzen, bevor der Hersteller ein Update bereitstellt. Die Verteidiger hatten also „null Tage“ Zeit zum Reagieren."
+          "wort": "Asymmetrische Kryptografie",
+          "text": "Verfahren mit einem öffentlichen und einem privaten Schlüssel, etwa RSA und elliptische Kurven (ECC). Sie dienen vor allem dem Schlüsselaustausch und digitalen Signaturen und wären durch große Quantencomputer angreifbar."
         },
         {
-          "wort": "SQLite",
-          "text": "Eine kleine Datenbank, die aus einer einzigen Datei besteht und ohne Server auskommt. Sehr viele Apps und Systemdienste speichern ihre Daten darin."
+          "wort": "Symmetrische Kryptografie",
+          "text": "Beide Seiten nutzen denselben geheimen Schlüssel, zum Beispiel bei AES. Quantencomputer schwächen solche Verfahren deutlich weniger; AES-256 gilt weiterhin als sicher."
         },
         {
-          "wort": "Arbitrary Code Execution",
-          "text": "Ausführung beliebigen Codes: Angreifer bringen ein Programm dazu, ihre eigenen Befehle auszuführen, zunächst mit den Rechten dieses Programms."
+          "wort": "Post-Quanten-Kryptografie (PQC)",
+          "text": "Verfahren, die auf normalen Computern laufen, aber auf mathematischen Problemen beruhen, für die auch Quantencomputer keine bekannte schnelle Lösung haben."
         },
         {
-          "wort": "Mercenary Spyware",
-          "text": "Kommerzielle Spionagesoftware, die Firmen meist an staatliche Stellen verkaufen. Sie wird gezielt gegen wenige Personen eingesetzt, zum Beispiel Journalisten oder Aktivisten."
+          "wort": "Store now, decrypt later",
+          "text": "Angreifer speichern verschlüsselte Daten heute und warten, bis sie diese mit besserer Technik entschlüsseln können. Auch „Harvest now, decrypt later“ genannt."
         },
         {
-          "wort": "Zero-Click",
-          "text": "Ein Angriff, der ganz ohne Zutun des Opfers funktioniert. Bei einem One-Click-Angriff muss es dagegen zum Beispiel einen Link öffnen."
+          "wort": "Hybrides Verfahren",
+          "text": "Ein klassisches und ein Post-Quanten-Verfahren werden kombiniert. Solange eines von beiden hält, bleibt der Schutz bestehen."
         },
         {
-          "wort": "Adversary-in-the-Middle",
-          "text": "Angreifer schalten sich unbemerkt zwischen zwei Kommunikationspartner und lesen oder verändern den Datenverkehr. Geprüfte TLS-Zertifikate sollen genau das verhindern."
+          "wort": "Kryptoagilität",
+          "text": "Die Fähigkeit, kryptografische Verfahren in einem System schnell auszutauschen, ohne es neu bauen zu müssen."
         }
       ]
     },
     {
-      "titel": "Angriffsablauf",
+      "titel": "Funktionsweise",
       "schritte": [
         {
-          "t": "Zielauswahl: Der Angriff richtete sich laut Apple gegen bestimmte Einzelpersonen. Hinweise auf eine breite Welle nennen die Quellen nicht.",
+          "t": "Zwei Geheimnisse: Beim Aufbau eines Chats handeln die Geräte mit zwei verschiedenen Verfahren je ein gemeinsames Geheimnis aus. Bei Signal, dessen Entwurf offen dokumentiert ist, sind das die elliptische Kurve X25519 und das Post-Quanten-Verfahren Kyber.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Kombination: Beide Geheimnisse werden zu einem gemeinsamen Sitzungsschlüssel verrechnet. Ein Angreifer müsste also beide Verfahren brechen.",
           "q": [
             0,
-            2
-          ],
+            5
+          ]
+        },
+        {
+          "t": "Nachrichtenverschlüsselung: Aus diesem Geheimnis leiten Messenger die Schlüssel ab, mit denen die Nachrichten symmetrisch verschlüsselt werden.",
           "e": true
         },
         {
-          "t": "Zustellung: Eine präparierte SQLite-Datenbank gelangt auf das Gerät. Der Weg dorthin ist nicht veröffentlicht; ein Zero-Click-Angriff ist nicht bestätigt.",
+          "t": "Warum nicht nur das neue Verfahren: Post-Quanten-Verfahren sind jünger und weniger erprobt. Ein früherer Kandidat im NIST-Wettbewerb wurde sogar mit einem gewöhnlichen Computer gebrochen.",
           "q": [
-            2
+            5
           ]
         },
         {
-          "t": "Auslösung: Bei einem Backup verarbeitet MobileBackup die manipulierte Datenbank.",
-          "q": [
-            0,
-            2
-          ]
-        },
-        {
-          "t": "Codeausführung: Durch die Verarbeitung kann Code der Angreifer laufen.",
+          "t": "Standards: Meta setzt grundsätzlich auf ML-KEM für den Schlüsselaustausch und ML-DSA für digitale Signaturen. Welches Protokoll WhatsApp genau verwendet, geht aus der Ankündigung nicht hervor.",
           "q": [
             0,
-            2
+            1
           ]
-        },
-        {
-          "t": "Weitere Schritte: Für eine dauerhafte Überwachung sind auf Smartphones meist mehrere Lücken nacheinander nötig (Exploit-Kette). Ob das hier so war, ist nicht bekannt.",
-          "e": true
         }
       ]
     },
     {
-      "titel": "Betroffene Systeme",
-      "text": "iOS 27.3.1 gibt es für das iPhone 11 und neuere Modelle, iPadOS 27.3.1 für mehrere iPad-Reihen. Auch Geräte mit Version 27.3 brauchen das Update. Den Zero-Day führt Apple nur für diese beiden Systeme auf; ob ältere Versionen verwundbar sind, hat der Hersteller nicht gesagt. Für ältere Geräte und Macs sind eigene Updates erschienen, darunter iOS 18.7.13, iPadOS 26.7.5 und macOS 27.3.1.",
+      "titel": "Warum gerade jetzt",
+      "text": "Meta begründet das höhere Tempo mit Fortschritten der KI-gestützten Kryptoanalyse: Sie hätten die geschätzten Sicherheitsreserven heutiger Standardverfahren verringert. Gebrochen ist die aktuelle Verschlüsselung damit nicht. Am 2. Dezember hatte die NSA Betreiber nationaler Sicherheitssysteme der USA zum sofortigen Umstieg gedrängt, einen Tag später riet auch das BSI zur zügigen Migration. Eine unmittelbare, breite Bedrohung sehen beide Seiten nicht, das BSI hält eine Gefahr in absehbarer Zeit aber für nicht verlässlich ausschließbar.",
       "q": [
         0,
-        1,
         2,
-        4
+        3
       ]
     },
     {
-      "titel": "Zwei weitere Lücken",
-      "text": "CVE-2026-114015 (CVSS 8,1) betrifft die Zertifikatsprüfung in der Verschlüsselungsbibliothek BoringSSL: Angreifer mit privilegierter Position im Netzwerk könnten Datenverkehr abfangen. CVE-2026-145443 (CVSS 6,5) in WebKit verrät Webseiten unter Umständen die IP-Adresse, obwohl Private Relay eingeschaltet ist. Dieser Fehler war im August schon einmal behoben und kam mit iOS 27.3 zurück. Hinweise auf eine Ausnutzung nennt Apple bei beiden nicht.",
+      "titel": "Grenzen",
+      "text": "Meta nennt weder die Zahl der bereits geschützten Chats noch eine App-Version, ab der der Schutz gilt. Ob ein bestimmter Chat umgestellt ist, lässt sich mit den Angaben nicht prüfen. Von Gruppenchats ist in der Ankündigung nicht ausdrücklich die Rede. Früher aufgezeichnete Nachrichten werden durch die Umstellung nicht nachträglich geschützt, und gegen Phishing oder ein infiziertes Handy hilft auch die stärkste Verschlüsselung nicht.",
       "q": [
         0,
-        1,
-        3
-      ]
+        1
+      ],
+      "e": true
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Update sofort installieren: Einstellungen > Allgemein > Softwareupdate. Danach prüfen, ob Version 27.3.1 angezeigt wird.",
+          "t": "Privat: Es gibt nichts einzuschalten. WhatsApp trotzdem aktuell halten, damit neue Schutzfunktionen und Fehlerkorrekturen ankommen.",
+          "q": [
+            1
+          ],
+          "e": true
+        },
+        {
+          "t": "Bestandsaufnahme: In Unternehmen erfassen, wo welche kryptografischen Verfahren im Einsatz sind.",
+          "q": [
+            3,
+            2
+          ]
+        },
+        {
+          "t": "Risiko bewerten und priorisieren: Besonders schutzbedürftige Anwendungen so früh wie möglich umstellen.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "TLS-Dienste auf TLS 1.3 bringen und Post-Quanten-Einstellungen aktivieren, wo sie verfügbar sind.",
           "q": [
             2
           ]
         },
         {
-          "t": "Automatische Updates einschalten.",
+          "t": "Signaturen und Zertifikate mitplanen: Auch eine hybrid verschlüsselte Verbindung kann noch an einem rein klassischen Zertifikat hängen.",
+          "q": [
+            0
+          ]
+        },
+        {
+          "t": "Bei Neuanschaffungen auf Kryptoagilität achten und bei Hardware und Firmware früh beginnen, weil sie sich später schwer ändern lassen.",
           "q": [
             2
           ]
         },
         {
-          "t": "Ältere iPhones, iPads und Macs ebenfalls aktualisieren, denn auch dafür gibt es neue Versionen.",
+          "t": "Nur geprüfte, standardisierte Verfahren einsetzen und nichts selbst entwickeln. NIST hat ML-KEM (FIPS 203), ML-DSA (FIPS 204) und SLH-DSA (FIPS 205) im August 2024 veröffentlicht.",
           "q": [
-            1,
             4
-          ]
-        },
-        {
-          "t": "Bei erhöhtem Risiko durch Beruf oder Bekanntheit den Blockierungsmodus (Lockdown Mode) erwägen. Er sperrt unter anderem die meisten Nachrichtenanhänge und komplexe Webtechniken.",
-          "q": [
-            2,
-            5
-          ]
-        },
-        {
-          "t": "Apps nur aus vertrauenswürdigen Quellen laden und auf Jailbreaks verzichten.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Warnungen von Apple nicht über Links prüfen, sondern durch direkte Anmeldung auf account.apple.com.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Bei Verdacht auf einen Angriff Fachleute hinzuziehen: Ein Update entfernt bereits installierte Spionagesoftware nicht unbedingt.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "In Unternehmen die iOS-Version über die Geräteverwaltung (MDM) abfragen und veralteten Geräten den Zugriff auf Firmendaten sperren.",
+          ],
           "e": true
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 17 (Hacking Mobile Platforms): Angriffe auf iOS, Spyware, Jailbreak und MDM; Modul 5 (Vulnerability Analysis): CVE, CVSS und Zero-Day; Modul 8 (Sniffing): Abfangen von Datenverkehr, passend zur BoringSSL-Lücke. Nicht verwechseln: Bei einer SQL-Injection (Modul 15) schleusen Angreifer Befehle in eine Datenbankabfrage ein, hier ist nach Apples Beschreibung die Datenbankdatei selbst präpariert. Außerdem lehrreich: Die Lücke mit dem höchsten CVSS-Wert (8,1) ist nicht die dringendste, weil nur für die mit 7,0 ein Hinweis auf Angriffe vorliegt. Typische Prüfungsfrage: „Wie nennt man eine Schwachstelle, die ausgenutzt wird, bevor der Hersteller einen Patch bereitstellt?“ Antwort: Zero-Day-Schwachstelle.",
+      "text": "CEH v13 Modul 20 (Cryptography): symmetrische und asymmetrische Verfahren, Schlüsselaustausch, digitale Signaturen, PKI und Kryptoanalyse einschließlich Quantenrisiken. Merkhilfe: Der Shor-Algorithmus bedroht RSA, Diffie-Hellman und ECC; der Grover-Algorithmus schwächt symmetrische Verfahren nur, weshalb längere Schlüssel wie bei AES-256 helfen. Nicht verwechseln: Quantenkryptografie nutzt physikalische Effekte zur Schlüsselverteilung, Post-Quanten-Kryptografie ist gewöhnliche Software. Typische Prüfungsfrage: „Welche Verfahren sind durch leistungsfähige Quantencomputer am stärksten gefährdet?“ Antwort: Asymmetrische Verfahren wie RSA und ECC.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "Apple",
-      "titel": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
-      "url": "https://support.apple.com/en-us/150281",
-      "zeit": "2026-12-21"
+      "name": "Meta",
+      "titel": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+      "zeit": "2026-12-21T18:00:08+01:00"
     },
     {
       "name": "The Hacker News",
-      "titel": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
-      "zeit": "2026-12-22"
+      "titel": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+      "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+      "zeit": "2026-12-23"
     },
     {
-      "name": "Bitdefender",
-      "titel": "Apple patches iPhone zero-day exploited in targeted attacks",
-      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/apple-iphone-zero-day-targeted-attacks-ios-27-3-1",
-      "zeit": "2026-12-22"
+      "name": "The Hacker News",
+      "titel": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
+      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+      "zeit": "2026-12-03"
     },
     {
-      "name": "CyberScoop",
-      "titel": "Apple patches iPhone flaws, including one suspected in targeted attacks",
-      "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup",
-      "zeit": "2026-12-22T18:06:00+01:00"
+      "name": "BSI",
+      "titel": "BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie",
+      "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
+      "zeit": "2026-12-03"
     },
     {
-      "name": "IT-Connect",
-      "titel": "iOS 27.3.1 Fixes Zero-Day in iPhone Backup Tool",
-      "url": "https://www.it-connect.tech/ios-27-3-1-apple-patches-zero-day-in-iphone-backup-tool-cve-2026-145459/",
-      "zeit": "2026-12-22T16:34:03+01:00"
+      "name": "NIST",
+      "titel": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "zeit": "2024-08-13"
     },
     {
-      "name": "Apple",
-      "titel": "About Lockdown Mode",
-      "url": "https://support.apple.com/en-us/105120",
-      "zeit": "2026-09-14"
+      "name": "Signal",
+      "titel": "Quantum Resistance and the Signal Protocol",
+      "url": "https://signal.org/blog/pqxdh/",
+      "zeit": "2023-09-19"
     }
   ]
 }
