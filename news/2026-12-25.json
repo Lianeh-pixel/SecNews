@@ -1,0 +1,232 @@
+{
+  "datum": "2026-12-25",
+  "erstellt": "2026-12-25T06:45:59+01:00",
+  "art": "Angriff",
+  "thema": "PaperCut NG/MF: Angreifer nutzen ungepatchte Lücken in Druckservern mit KI-erzeugten Angriffsketten aus",
+  "kurz": "PaperCut warnt vor gezielten Angriffen auf aus dem Internet erreichbare Druckserver mit PaperCut NG und MF, bei denen mehrere noch ungepatchte Lücken mithilfe von KI verkettet werden. Updates erscheinen erst in der Nacht zum 29. Dezember um 0 Uhr deutscher Zeit. Bis dahin sollen Betreiber den Zugriff aus dem Internet sperren und ihre Server auf Spuren eines Einbruchs prüfen.",
+  "fakten": [
+    {
+      "k": "Ziel",
+      "v": "PaperCut NG/MF, aus dem Internet erreichbar"
+    },
+    {
+      "k": "Methode",
+      "v": "Verkettete Zero-Days, KI-gestützt"
+    },
+    {
+      "k": "CVE",
+      "v": "Noch nicht veröffentlicht"
+    },
+    {
+      "k": "Patch",
+      "v": "26.0.8 / 25.0.15, ab 29.12., 0 Uhr MEZ"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "PaperCut hat am 24. Dezember vor laufenden, gezielten Angriffen auf seine Druckverwaltung NG und MF gewarnt. Die Angreifer verketten mehrere Schwachstellen in mehrstufigen Angriffen, die laut Hersteller mit KI erzeugt werden. Hinweise kamen von Sicherheitsfirmen und vom KI-Unternehmen Anthropic. Technische Einzelheiten, CVE-Nummern und die Zahl der Opfer nennt PaperCut nicht. Der Zeitpunkt ist nach Einschätzung des Herstellers vermutlich bewusst gewählt, weil über die Feiertage weniger Personal da ist. Es ist die zweite Welle KI-gestützter Angriffe auf PaperCut-Kunden innerhalb weniger Monate; ob beide zusammenhängen, ist unklar.",
+      "q": [
+        0,
+        1
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "PaperCut NG/MF",
+          "text": "Selbst betriebene Software, mit der Schulen, Hochschulen und Firmen Drucker, Druckkosten und Benutzerkonten verwalten. Der zentrale Application Server ist oft mit dem Active Directory verbunden."
+        },
+        {
+          "wort": "Zero-Day",
+          "text": "Eine Schwachstelle, die bereits ausgenutzt wird, bevor der Hersteller ein Update bereitstellt."
+        },
+        {
+          "wort": "Exploit-Kette",
+          "text": "Mehrere Lücken werden nacheinander genutzt. Die erste umgeht zum Beispiel die Anmeldung, die zweite führt fremden Code aus."
+        },
+        {
+          "wort": "KI-Agent",
+          "text": "Ein Programm, das mit einem Sprachmodell selbstständig Teilschritte plant, Werkzeuge aufruft und auf Ergebnisse reagiert. Viele Agenten können gleichzeitig arbeiten."
+        },
+        {
+          "wort": "Patch-Diffing",
+          "text": "Der Vergleich der alten mit der reparierten Version einer Software. So lässt sich erkennen, wo die Lücke saß, und ein Exploit für ungepatchte Systeme entwickeln."
+        },
+        {
+          "wort": "Indicator of Compromise (IoC)",
+          "text": "Eine Spur, die auf einen Einbruch hindeutet, etwa ein unbekanntes Administratorkonto oder gelöschte Protokolle."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Hinweis: Der Ablauf der aktuellen Angriffe ist nicht veröffentlicht. Die folgenden Schritte stammen aus der gut dokumentierten ersten Welle ab 31. August und zeigen, wie ein solcher Angriff aussehen kann.",
+          "q": [
+            0,
+            3
+          ],
+          "e": true
+        },
+        {
+          "t": "Vorbereitung: Der Angreifer lud Sicherheitshinweis sowie gepatchte und ungepatchte Versionen herunter, verglich sie und testete Exploits in einem eigenen Labor mit Active Directory.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Zielsuche: Mit Daten des Scan-Dienstes Netlas.io entstand eine Liste erreichbarer PaperCut-Server.",
+          "q": [
+            3,
+            2
+          ]
+        },
+        {
+          "t": "Erstzugriff: CVE-2026-81578 erlaubte es, ohne Anmeldung die Systemkonfiguration zu ändern. Über CVE-2026-82078 ließ sich anschließend beliebiger Java-Code auf dem Server ausführen.",
+          "q": [
+            4,
+            5
+          ]
+        },
+        {
+          "t": "Automatisierung: Hunderte KI-Agenten griffen parallel an. Elf Organisationen waren innerhalb von 26 Sekunden kompromittiert.",
+          "q": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": "Zugangsdaten: Bei 280 Opfern wurden Zugangsdaten abgegriffen, etwa aus dem LSASS-Speicher und der Registry.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Rechteausweitung: Mit Pass-the-Hash oder der noPac-Technik ging es weiter zum Domänencontroller. Bei zwölf Opfern erreichte der Angreifer Domänen-Administratorrechte und konnte per DCSync die Kennwort-Hashes der Domäne auslesen.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Bilanz: Mindestens 440 Server von 395 identifizierten Organisationen in 48 Ländern waren betroffen, darunter 204 Opfer aus dem Bildungsbereich.",
+          "q": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Betroffen sind PaperCut NG und MF, auch die kürzlich erschienenen Versionen 26.0.7 und 25.0.14. Für Version 24 und älter gibt es keinen Patch; hier ist zuerst der Umstieg auf Version 26 nötig. Nicht betroffen sind PaperCut Hive, PaperCut Pocket, Mobility Print und Print Deploy.",
+      "q": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Sofort: Zugriff aus dem Internet auf den Application Server sperren, auch über Reverse-Proxys und Portweiterleitungen.",
+          "q": [
+            0,
+            6
+          ]
+        },
+        {
+          "t": "Fernverwaltung, falls nötig, nur über ein VPN zulassen.",
+          "q": [
+            6
+          ]
+        },
+        {
+          "t": "Update einplanen: 26.0.8 oder 25.0.15 direkt nach Erscheinen am 29. Dezember, 0 Uhr MEZ, einspielen. Laut PaperCut werden Patches innerhalb von 24 bis 48 Stunden automatisiert analysiert und zu Angriffen umgebaut.",
+          "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Konten prüfen: Nach unbekannten Benutzern, geänderten Administratorrechten und kurz nach dem Anlegen wieder gelöschten Konten suchen.",
+          "q": [
+            0
+          ]
+        },
+        {
+          "t": "Server prüfen: Unbekannte Plugins im Ordner server/lib-ext, fehlende oder gekürzte server.log-Dateien, unerklärte Neustarts und ungewöhnliche ausgehende Verbindungen untersuchen.",
+          "q": [
+            0,
+            6
+          ]
+        },
+        {
+          "t": "Bei Verdacht: Notfallplan starten, Server neu aufsetzen und aus einer sauberen Sicherung von vor dem Vorfall wiederherstellen.",
+          "q": [
+            1,
+            6
+          ]
+        },
+        {
+          "t": "Dauerhaft: Verwaltungsserver nicht direkt ins Internet stellen und ihre Dienstkonten nur mit den nötigsten Rechten betreiben. Läuft PaperCut mit Domänen-Administratorrechten, ist mit dem Server auch die Domäne verloren.",
+          "q": [
+            3
+          ],
+          "e": true
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "CEH v13 Modul 14 (Hacking Web Applications): fehlerhafte Zugriffskontrolle und Umgehen der Anmeldung. Modul 6 (System Hacking): Auslesen von Zugangsdaten, Pass-the-Hash, Rechteausweitung und Verwischen von Spuren durch gelöschte Logs. Modul 5 (Vulnerability Analysis): Zero-Day, Patch-Management und Übergangsmaßnahmen. Merkhilfe: Gibt es noch keinen Patch, wird zuerst die Angriffsfläche verkleinert. Typische Prüfungsfrage: „Ein Angreifer meldet sich mit einem gestohlenen NTLM-Hash an, ohne das Kennwort zu kennen. Wie heißt die Technik?“ Antwort: Pass-the-Hash.",
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "The Hacker News",
+      "titel": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "zeit": "2026-12-24"
+    },
+    {
+      "name": "BleepingComputer",
+      "titel": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "zeit": "2026-12-24"
+    },
+    {
+      "name": "The Hacker News",
+      "titel": "PaperCut Attacker Uses Hundreds of AI Agents to Compromise 440+ Instances",
+      "url": "https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html",
+      "zeit": "2026-09-10"
+    },
+    {
+      "name": "GreyNoise",
+      "titel": "Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF",
+      "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+      "zeit": "2026-09-09"
+    },
+    {
+      "name": "Huntress",
+      "titel": "PaperCut Zero-Day: Active Exploitation and Pre-Auth RCE",
+      "url": "https://www.huntress.com/blog/papercut-actively-exploited",
+      "zeit": "2026-08-27"
+    },
+    {
+      "name": "Rapid7",
+      "titel": "PaperCut NG/MF Critical Zero-Day Exploited in the Wild",
+      "url": "https://www.rapid7.com/blog/post/etr-papercut-ng-mf-critical-zero-day-exploited-in-the-wild/",
+      "zeit": "2026-08-28"
+    },
+    {
+      "name": "Field Effect",
+      "titel": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
+      "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
+      "zeit": "2026-12-24"
+    }
+  ]
+}

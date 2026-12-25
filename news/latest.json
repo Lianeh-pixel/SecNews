@@ -1,31 +1,31 @@
 {
-  "datum": "2026-12-24",
-  "erstellt": "2026-12-24T06:45:58+01:00",
-  "art": "Neue Technologie",
-  "thema": "Post-Quanten-Kryptografie: WhatsApp beginnt mit hybrider Verschlüsselung für Einzelchats",
-  "kurz": "WhatsApp ergänzt die Ende-zu-Ende-Verschlüsselung von Einzelchats auf Handy und im Web schrittweise um ein Verfahren, das auch künftigen Quantencomputern standhalten soll. Das schützt vor Angreifern, die Nachrichten heute aufzeichnen, um sie Jahre später zu entschlüsseln. Nutzer müssen nichts tun, Unternehmen sollten ihre eigene Umstellung laut BSI jetzt zügig angehen.",
+  "datum": "2026-12-25",
+  "erstellt": "2026-12-25T06:45:59+01:00",
+  "art": "Angriff",
+  "thema": "PaperCut NG/MF: Angreifer nutzen ungepatchte Lücken in Druckservern mit KI-erzeugten Angriffsketten aus",
+  "kurz": "PaperCut warnt vor gezielten Angriffen auf aus dem Internet erreichbare Druckserver mit PaperCut NG und MF, bei denen mehrere noch ungepatchte Lücken mithilfe von KI verkettet werden. Updates erscheinen erst in der Nacht zum 29. Dezember um 0 Uhr deutscher Zeit. Bis dahin sollen Betreiber den Zugriff aus dem Internet sperren und ihre Server auf Spuren eines Einbruchs prüfen.",
   "fakten": [
     {
-      "k": "Was",
-      "v": "Hybride Post-Quanten-Verschlüsselung"
+      "k": "Ziel",
+      "v": "PaperCut NG/MF, aus dem Internet erreichbar"
     },
     {
-      "k": "Wer",
-      "v": "WhatsApp (Meta)"
+      "k": "Methode",
+      "v": "Verkettete Zero-Days, KI-gestützt"
     },
     {
-      "k": "Status",
-      "v": "Einführung läuft, zuerst Einzelchats"
+      "k": "CVE",
+      "v": "Noch nicht veröffentlicht"
     },
     {
-      "k": "Nächste Stufe",
-      "v": "1. Halbjahr 2027"
+      "k": "Patch",
+      "v": "26.0.8 / 25.0.15, ab 29.12., 0 Uhr MEZ"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Meta hat am 21. Dezember bekannt gegeben, dass WhatsApp seine Ende-zu-Ende-Verschlüsselung um Post-Quanten-Kryptografie erweitert. Den Anfang machen Einzelchats auf Mobilgeräten und im Web, weitere Bereiche und Plattformen sollen im ersten Halbjahr 2027 folgen. Die Verbindung zwischen App und WhatsApp-Servern war bereits so geschützt. Bis Ende 2027 will Meta die geplante Umstellung im gesamten Konzern abschließen. Andere sind schon weiter: Signal begann im September 2023, Apple führte bei iMessage im Februar 2024 ein vergleichbares Verfahren ein.",
+      "text": "PaperCut hat am 24. Dezember vor laufenden, gezielten Angriffen auf seine Druckverwaltung NG und MF gewarnt. Die Angreifer verketten mehrere Schwachstellen in mehrstufigen Angriffen, die laut Hersteller mit KI erzeugt werden. Hinweise kamen von Sicherheitsfirmen und vom KI-Unternehmen Anthropic. Technische Einzelheiten, CVE-Nummern und die Zahl der Opfer nennt PaperCut nicht. Der Zeitpunkt ist nach Einschätzung des Herstellers vermutlich bewusst gewählt, weil über die Feiertage weniger Personal da ist. Es ist die zweite Welle KI-gestützter Angriffe auf PaperCut-Kunden innerhalb weniger Monate; ob beide zusammenhängen, ist unklar.",
       "q": [
         0,
         1
@@ -35,129 +35,145 @@
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Asymmetrische Kryptografie",
-          "text": "Verfahren mit einem öffentlichen und einem privaten Schlüssel, etwa RSA und elliptische Kurven (ECC). Sie dienen vor allem dem Schlüsselaustausch und digitalen Signaturen und wären durch große Quantencomputer angreifbar."
+          "wort": "PaperCut NG/MF",
+          "text": "Selbst betriebene Software, mit der Schulen, Hochschulen und Firmen Drucker, Druckkosten und Benutzerkonten verwalten. Der zentrale Application Server ist oft mit dem Active Directory verbunden."
         },
         {
-          "wort": "Symmetrische Kryptografie",
-          "text": "Beide Seiten nutzen denselben geheimen Schlüssel, zum Beispiel bei AES. Quantencomputer schwächen solche Verfahren deutlich weniger; AES-256 gilt weiterhin als sicher."
+          "wort": "Zero-Day",
+          "text": "Eine Schwachstelle, die bereits ausgenutzt wird, bevor der Hersteller ein Update bereitstellt."
         },
         {
-          "wort": "Post-Quanten-Kryptografie (PQC)",
-          "text": "Verfahren, die auf normalen Computern laufen, aber auf mathematischen Problemen beruhen, für die auch Quantencomputer keine bekannte schnelle Lösung haben."
+          "wort": "Exploit-Kette",
+          "text": "Mehrere Lücken werden nacheinander genutzt. Die erste umgeht zum Beispiel die Anmeldung, die zweite führt fremden Code aus."
         },
         {
-          "wort": "Store now, decrypt later",
-          "text": "Angreifer speichern verschlüsselte Daten heute und warten, bis sie diese mit besserer Technik entschlüsseln können. Auch „Harvest now, decrypt later“ genannt."
+          "wort": "KI-Agent",
+          "text": "Ein Programm, das mit einem Sprachmodell selbstständig Teilschritte plant, Werkzeuge aufruft und auf Ergebnisse reagiert. Viele Agenten können gleichzeitig arbeiten."
         },
         {
-          "wort": "Hybrides Verfahren",
-          "text": "Ein klassisches und ein Post-Quanten-Verfahren werden kombiniert. Solange eines von beiden hält, bleibt der Schutz bestehen."
+          "wort": "Patch-Diffing",
+          "text": "Der Vergleich der alten mit der reparierten Version einer Software. So lässt sich erkennen, wo die Lücke saß, und ein Exploit für ungepatchte Systeme entwickeln."
         },
         {
-          "wort": "Kryptoagilität",
-          "text": "Die Fähigkeit, kryptografische Verfahren in einem System schnell auszutauschen, ohne es neu bauen zu müssen."
+          "wort": "Indicator of Compromise (IoC)",
+          "text": "Eine Spur, die auf einen Einbruch hindeutet, etwa ein unbekanntes Administratorkonto oder gelöschte Protokolle."
         }
       ]
     },
     {
-      "titel": "Funktionsweise",
+      "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Zwei Geheimnisse: Beim Aufbau eines Chats handeln die Geräte mit zwei verschiedenen Verfahren je ein gemeinsames Geheimnis aus. Bei Signal, dessen Entwurf offen dokumentiert ist, sind das die elliptische Kurve X25519 und das Post-Quanten-Verfahren Kyber.",
-          "q": [
-            5
-          ]
-        },
-        {
-          "t": "Kombination: Beide Geheimnisse werden zu einem gemeinsamen Sitzungsschlüssel verrechnet. Ein Angreifer müsste also beide Verfahren brechen.",
+          "t": "Hinweis: Der Ablauf der aktuellen Angriffe ist nicht veröffentlicht. Die folgenden Schritte stammen aus der gut dokumentierten ersten Welle ab 31. August und zeigen, wie ein solcher Angriff aussehen kann.",
           "q": [
             0,
-            5
-          ]
-        },
-        {
-          "t": "Nachrichtenverschlüsselung: Aus diesem Geheimnis leiten Messenger die Schlüssel ab, mit denen die Nachrichten symmetrisch verschlüsselt werden.",
-          "e": true
-        },
-        {
-          "t": "Warum nicht nur das neue Verfahren: Post-Quanten-Verfahren sind jünger und weniger erprobt. Ein früherer Kandidat im NIST-Wettbewerb wurde sogar mit einem gewöhnlichen Computer gebrochen.",
-          "q": [
-            5
-          ]
-        },
-        {
-          "t": "Standards: Meta setzt grundsätzlich auf ML-KEM für den Schlüsselaustausch und ML-DSA für digitale Signaturen. Welches Protokoll WhatsApp genau verwendet, geht aus der Ankündigung nicht hervor.",
-          "q": [
-            0,
-            1
-          ]
-        }
-      ]
-    },
-    {
-      "titel": "Warum gerade jetzt",
-      "text": "Meta begründet das höhere Tempo mit Fortschritten der KI-gestützten Kryptoanalyse: Sie hätten die geschätzten Sicherheitsreserven heutiger Standardverfahren verringert. Gebrochen ist die aktuelle Verschlüsselung damit nicht. Am 2. Dezember hatte die NSA Betreiber nationaler Sicherheitssysteme der USA zum sofortigen Umstieg gedrängt, einen Tag später riet auch das BSI zur zügigen Migration. Eine unmittelbare, breite Bedrohung sehen beide Seiten nicht, das BSI hält eine Gefahr in absehbarer Zeit aber für nicht verlässlich ausschließbar.",
-      "q": [
-        0,
-        2,
-        3
-      ]
-    },
-    {
-      "titel": "Grenzen",
-      "text": "Meta nennt weder die Zahl der bereits geschützten Chats noch eine App-Version, ab der der Schutz gilt. Ob ein bestimmter Chat umgestellt ist, lässt sich mit den Angaben nicht prüfen. Von Gruppenchats ist in der Ankündigung nicht ausdrücklich die Rede. Früher aufgezeichnete Nachrichten werden durch die Umstellung nicht nachträglich geschützt, und gegen Phishing oder ein infiziertes Handy hilft auch die stärkste Verschlüsselung nicht.",
-      "q": [
-        0,
-        1
-      ],
-      "e": true
-    },
-    {
-      "titel": "Maßnahmen",
-      "punkte": [
-        {
-          "t": "Privat: Es gibt nichts einzuschalten. WhatsApp trotzdem aktuell halten, damit neue Schutzfunktionen und Fehlerkorrekturen ankommen.",
-          "q": [
-            1
+            3
           ],
           "e": true
         },
         {
-          "t": "Bestandsaufnahme: In Unternehmen erfassen, wo welche kryptografischen Verfahren im Einsatz sind.",
+          "t": "Vorbereitung: Der Angreifer lud Sicherheitshinweis sowie gepatchte und ungepatchte Versionen herunter, verglich sie und testete Exploits in einem eigenen Labor mit Active Directory.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Zielsuche: Mit Daten des Scan-Dienstes Netlas.io entstand eine Liste erreichbarer PaperCut-Server.",
           "q": [
             3,
             2
           ]
         },
         {
-          "t": "Risiko bewerten und priorisieren: Besonders schutzbedürftige Anwendungen so früh wie möglich umstellen.",
+          "t": "Erstzugriff: CVE-2026-81578 erlaubte es, ohne Anmeldung die Systemkonfiguration zu ändern. Über CVE-2026-82078 ließ sich anschließend beliebiger Java-Code auf dem Server ausführen.",
+          "q": [
+            4,
+            5
+          ]
+        },
+        {
+          "t": "Automatisierung: Hunderte KI-Agenten griffen parallel an. Elf Organisationen waren innerhalb von 26 Sekunden kompromittiert.",
+          "q": [
+            2,
+            3
+          ]
+        },
+        {
+          "t": "Zugangsdaten: Bei 280 Opfern wurden Zugangsdaten abgegriffen, etwa aus dem LSASS-Speicher und der Registry.",
           "q": [
             3
           ]
         },
         {
-          "t": "TLS-Dienste auf TLS 1.3 bringen und Post-Quanten-Einstellungen aktivieren, wo sie verfügbar sind.",
+          "t": "Rechteausweitung: Mit Pass-the-Hash oder der noPac-Technik ging es weiter zum Domänencontroller. Bei zwölf Opfern erreichte der Angreifer Domänen-Administratorrechte und konnte per DCSync die Kennwort-Hashes der Domäne auslesen.",
           "q": [
-            2
+            3
           ]
         },
         {
-          "t": "Signaturen und Zertifikate mitplanen: Auch eine hybrid verschlüsselte Verbindung kann noch an einem rein klassischen Zertifikat hängen.",
+          "t": "Bilanz: Mindestens 440 Server von 395 identifizierten Organisationen in 48 Ländern waren betroffen, darunter 204 Opfer aus dem Bildungsbereich.",
+          "q": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Betroffen sind PaperCut NG und MF, auch die kürzlich erschienenen Versionen 26.0.7 und 25.0.14. Für Version 24 und älter gibt es keinen Patch; hier ist zuerst der Umstieg auf Version 26 nötig. Nicht betroffen sind PaperCut Hive, PaperCut Pocket, Mobility Print und Print Deploy.",
+      "q": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Sofort: Zugriff aus dem Internet auf den Application Server sperren, auch über Reverse-Proxys und Portweiterleitungen.",
+          "q": [
+            0,
+            6
+          ]
+        },
+        {
+          "t": "Fernverwaltung, falls nötig, nur über ein VPN zulassen.",
+          "q": [
+            6
+          ]
+        },
+        {
+          "t": "Update einplanen: 26.0.8 oder 25.0.15 direkt nach Erscheinen am 29. Dezember, 0 Uhr MEZ, einspielen. Laut PaperCut werden Patches innerhalb von 24 bis 48 Stunden automatisiert analysiert und zu Angriffen umgebaut.",
+          "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Konten prüfen: Nach unbekannten Benutzern, geänderten Administratorrechten und kurz nach dem Anlegen wieder gelöschten Konten suchen.",
           "q": [
             0
           ]
         },
         {
-          "t": "Bei Neuanschaffungen auf Kryptoagilität achten und bei Hardware und Firmware früh beginnen, weil sie sich später schwer ändern lassen.",
+          "t": "Server prüfen: Unbekannte Plugins im Ordner server/lib-ext, fehlende oder gekürzte server.log-Dateien, unerklärte Neustarts und ungewöhnliche ausgehende Verbindungen untersuchen.",
           "q": [
-            2
+            0,
+            6
           ]
         },
         {
-          "t": "Nur geprüfte, standardisierte Verfahren einsetzen und nichts selbst entwickeln. NIST hat ML-KEM (FIPS 203), ML-DSA (FIPS 204) und SLH-DSA (FIPS 205) im August 2024 veröffentlicht.",
+          "t": "Bei Verdacht: Notfallplan starten, Server neu aufsetzen und aus einer sauberen Sicherung von vor dem Vorfall wiederherstellen.",
           "q": [
-            4
+            1,
+            6
+          ]
+        },
+        {
+          "t": "Dauerhaft: Verwaltungsserver nicht direkt ins Internet stellen und ihre Dienstkonten nur mit den nötigsten Rechten betreiben. Läuft PaperCut mit Domänen-Administratorrechten, ist mit dem Server auch die Domäne verloren.",
+          "q": [
+            3
           ],
           "e": true
         }
@@ -165,46 +181,52 @@
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 20 (Cryptography): symmetrische und asymmetrische Verfahren, Schlüsselaustausch, digitale Signaturen, PKI und Kryptoanalyse einschließlich Quantenrisiken. Merkhilfe: Der Shor-Algorithmus bedroht RSA, Diffie-Hellman und ECC; der Grover-Algorithmus schwächt symmetrische Verfahren nur, weshalb längere Schlüssel wie bei AES-256 helfen. Nicht verwechseln: Quantenkryptografie nutzt physikalische Effekte zur Schlüsselverteilung, Post-Quanten-Kryptografie ist gewöhnliche Software. Typische Prüfungsfrage: „Welche Verfahren sind durch leistungsfähige Quantencomputer am stärksten gefährdet?“ Antwort: Asymmetrische Verfahren wie RSA und ECC.",
+      "text": "CEH v13 Modul 14 (Hacking Web Applications): fehlerhafte Zugriffskontrolle und Umgehen der Anmeldung. Modul 6 (System Hacking): Auslesen von Zugangsdaten, Pass-the-Hash, Rechteausweitung und Verwischen von Spuren durch gelöschte Logs. Modul 5 (Vulnerability Analysis): Zero-Day, Patch-Management und Übergangsmaßnahmen. Merkhilfe: Gibt es noch keinen Patch, wird zuerst die Angriffsfläche verkleinert. Typische Prüfungsfrage: „Ein Angreifer meldet sich mit einem gestohlenen NTLM-Hash an, ohne das Kennwort zu kennen. Wie heißt die Technik?“ Antwort: Pass-the-Hash.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "Meta",
-      "titel": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
-      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
-      "zeit": "2026-12-21T18:00:08+01:00"
+      "name": "The Hacker News",
+      "titel": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "zeit": "2026-12-24"
+    },
+    {
+      "name": "BleepingComputer",
+      "titel": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "zeit": "2026-12-24"
     },
     {
       "name": "The Hacker News",
-      "titel": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
-      "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
-      "zeit": "2026-12-23"
+      "titel": "PaperCut Attacker Uses Hundreds of AI Agents to Compromise 440+ Instances",
+      "url": "https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html",
+      "zeit": "2026-09-10"
     },
     {
-      "name": "The Hacker News",
-      "titel": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
-      "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
-      "zeit": "2026-12-03"
+      "name": "GreyNoise",
+      "titel": "Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF",
+      "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+      "zeit": "2026-09-09"
     },
     {
-      "name": "BSI",
-      "titel": "BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie",
-      "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
-      "zeit": "2026-12-03"
+      "name": "Huntress",
+      "titel": "PaperCut Zero-Day: Active Exploitation and Pre-Auth RCE",
+      "url": "https://www.huntress.com/blog/papercut-actively-exploited",
+      "zeit": "2026-08-27"
     },
     {
-      "name": "NIST",
-      "titel": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
-      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
-      "zeit": "2024-08-13"
+      "name": "Rapid7",
+      "titel": "PaperCut NG/MF Critical Zero-Day Exploited in the Wild",
+      "url": "https://www.rapid7.com/blog/post/etr-papercut-ng-mf-critical-zero-day-exploited-in-the-wild/",
+      "zeit": "2026-08-28"
     },
     {
-      "name": "Signal",
-      "titel": "Quantum Resistance and the Signal Protocol",
-      "url": "https://signal.org/blog/pqxdh/",
-      "zeit": "2023-09-19"
+      "name": "Field Effect",
+      "titel": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
+      "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
+      "zeit": "2026-12-24"
     }
   ]
 }
