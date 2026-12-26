@@ -1,62 +1,64 @@
 {
-  "datum": "2026-12-25",
-  "erstellt": "2026-12-25T06:45:59+01:00",
-  "art": "Angriff",
-  "thema": "PaperCut NG/MF: Angreifer nutzen ungepatchte Lücken in Druckservern mit KI-erzeugten Angriffsketten aus",
-  "kurz": "PaperCut warnt vor gezielten Angriffen auf aus dem Internet erreichbare Druckserver mit PaperCut NG und MF, bei denen mehrere noch ungepatchte Lücken mithilfe von KI verkettet werden. Updates erscheinen erst in der Nacht zum 29. Dezember um 0 Uhr deutscher Zeit. Bis dahin sollen Betreiber den Zugriff aus dem Internet sperren und ihre Server auf Spuren eines Einbruchs prüfen.",
+  "datum": "2026-12-26",
+  "erstellt": "2026-12-26T06:45:50+01:00",
+  "art": "Vorfall",
+  "thema": "Anacron (CVE-2026-159651): Hintertür steckte ein Jahr lang in einem Linux-Paket von Debian, Ubuntu und Kali",
+  "kurz": "Google hat im Linux-Paket anacron eine absichtlich eingebaute Hintertür entdeckt, die seit Dezember 2025 über Debian verteilt wurde und auch in Ubuntu 26.10 und Kali Linux gelangte. Wer eine bestimmte, bisher unbekannte Datei auf dem System ablegen kann, erhält damit Root-Rechte. Debian und Ubuntu haben Updates veröffentlicht, die stabilen Debian-Versionen und Ubuntu LTS sind nicht betroffen.",
   "fakten": [
     {
-      "k": "Ziel",
-      "v": "PaperCut NG/MF, aus dem Internet erreichbar"
-    },
-    {
-      "k": "Methode",
-      "v": "Verkettete Zero-Days, KI-gestützt"
-    },
-    {
       "k": "CVE",
-      "v": "Noch nicht veröffentlicht"
+      "v": "CVE-2026-159651"
+    },
+    {
+      "k": "CVSS",
+      "v": "7,0 (hoch)"
+    },
+    {
+      "k": "Betrifft",
+      "v": "anacron 2.3-46 bis 2.3-53"
     },
     {
       "k": "Patch",
-      "v": "26.0.8 / 25.0.15, ab 29.12., 0 Uhr MEZ"
+      "v": "Debian 2.3-53.1, Ubuntu 26.10: 2.3-50ubuntu1.1"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "PaperCut hat am 24. Dezember vor laufenden, gezielten Angriffen auf seine Druckverwaltung NG und MF gewarnt. Die Angreifer verketten mehrere Schwachstellen in mehrstufigen Angriffen, die laut Hersteller mit KI erzeugt werden. Hinweise kamen von Sicherheitsfirmen und vom KI-Unternehmen Anthropic. Technische Einzelheiten, CVE-Nummern und die Zahl der Opfer nennt PaperCut nicht. Der Zeitpunkt ist nach Einschätzung des Herstellers vermutlich bewusst gewählt, weil über die Feiertage weniger Personal da ist. Es ist die zweite Welle KI-gestützter Angriffe auf PaperCut-Kunden innerhalb weniger Monate; ob beide zusammenhängen, ist unklar.",
+      "text": "Googles Sicherheitsteam hat bei einer Prüfung von Debian-Paketen eine Hintertür in anacron gefunden und sie am 24. Dezember öffentlich gemacht. Der Code war rund ein Jahr lang unbemerkt im Paket und kam auf normalem Weg über die offiziellen Paketquellen auf die Rechner. Bekannte Angriffe meldet Google nicht. Das schließt eine Nutzung aber nicht aus, und ein Update zeigt auch nicht, ob die Hintertür verwendet wurde. Wer dahintersteckt, ist offen. Der Fall erinnert an die Hintertür in den XZ Utils vom März 2024.",
       "q": [
         0,
-        1
+        1,
+        2,
+        4
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "PaperCut NG/MF",
-          "text": "Selbst betriebene Software, mit der Schulen, Hochschulen und Firmen Drucker, Druckkosten und Benutzerkonten verwalten. Der zentrale Application Server ist oft mit dem Active Directory verbunden."
+          "wort": "Anacron",
+          "text": "Ein kleiner Linux-Dienst, der geplante Aufgaben nachholt, wenn der Rechner zur vorgesehenen Zeit ausgeschaltet war. Er läuft mit Root-Rechten."
         },
         {
-          "wort": "Zero-Day",
-          "text": "Eine Schwachstelle, die bereits ausgenutzt wird, bevor der Hersteller ein Update bereitstellt."
+          "wort": "Hintertür (Backdoor)",
+          "text": "Ein absichtlich eingebauter, versteckter Zugang, der die normalen Schutzmechanismen umgeht. Eine gewöhnliche Schwachstelle entsteht dagegen aus Versehen."
         },
         {
-          "wort": "Exploit-Kette",
-          "text": "Mehrere Lücken werden nacheinander genutzt. Die erste umgeht zum Beispiel die Anmeldung, die zweite führt fremden Code aus."
+          "wort": "Lieferkettenangriff",
+          "text": "Der Angreifer greift nicht das Ziel direkt an, sondern Software, der das Ziel vertraut. Der Schadcode kommt dann als reguläres Paket oder Update."
         },
         {
-          "wort": "KI-Agent",
-          "text": "Ein Programm, das mit einem Sprachmodell selbstständig Teilschritte plant, Werkzeuge aufruft und auf Ergebnisse reagiert. Viele Agenten können gleichzeitig arbeiten."
+          "wort": "Lokale Rechteausweitung",
+          "text": "Ein Angreifer mit einfachem Benutzerzugang verschafft sich höhere Rechte, unter Linux meist die des Benutzers root."
         },
         {
-          "wort": "Patch-Diffing",
-          "text": "Der Vergleich der alten mit der reparierten Version einer Software. So lässt sich erkennen, wo die Lücke saß, und ein Exploit für ungepatchte Systeme entwickeln."
+          "wort": "SHA-256-Hash",
+          "text": "Ein digitaler Fingerabdruck fester Länge. Aus dem Hash lässt sich der Inhalt der Datei praktisch nicht zurückrechnen."
         },
         {
-          "wort": "Indicator of Compromise (IoC)",
-          "text": "Eine Spur, die auf einen Einbruch hindeutet, etwa ein unbekanntes Administratorkonto oder gelöschte Protokolle."
+          "wort": "Stager",
+          "text": "Ein kleines Startprogramm, das nur dazu dient, weiteren Schadcode nachzuladen oder auszuführen."
         }
       ]
     },
@@ -64,116 +66,113 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Hinweis: Der Ablauf der aktuellen Angriffe ist nicht veröffentlicht. Die folgenden Schritte stammen aus der gut dokumentierten ersten Welle ab 31. August und zeigen, wie ein solcher Angriff aussehen kann.",
+          "t": "Vorwand: Im November 2025 wünschte sich ein Nutzer im Debian-Fehlersystem, dass anacron geänderte Skripte erkennt, und bot an, den Code selbst zu schreiben.",
           "q": [
-            0,
-            3
-          ],
-          "e": true
-        },
-        {
-          "t": "Vorbereitung: Der Angreifer lud Sicherheitshinweis sowie gepatchte und ungepatchte Versionen herunter, verglich sie und testete Exploits in einem eigenen Labor mit Active Directory.",
-          "q": [
-            3
+            2,
+            4
           ]
         },
         {
-          "t": "Zielsuche: Mit Daten des Scan-Dienstes Netlas.io entstand eine Liste erreichbarer PaperCut-Server.",
+          "t": "Einschleusen: Der Beitrag vom 16. Dezember 2025 enthielt die gewünschte Hash-Prüfung und zusätzlich die Hintertür. Debian übernahm ihn in Version 2.3-46.",
           "q": [
-            3,
+            1,
             2
           ]
         },
         {
-          "t": "Erstzugriff: CVE-2026-81578 erlaubte es, ohne Anmeldung die Systemkonfiguration zu ändern. Über CVE-2026-82078 ließ sich anschließend beliebiger Java-Code auf dem Server ausführen.",
+          "t": "Tarnung: Der Schlüssel, ein kodierter SHA-256-Hash, war in einer harmlos wirkenden Fehlermeldung versteckt. Der Schadauftrag wurde außerdem aus den Protokollen herausgehalten.",
           "q": [
-            4,
-            5
+            0,
+            1,
+            6
           ]
         },
         {
-          "t": "Automatisierung: Hunderte KI-Agenten griffen parallel an. Elf Organisationen waren innerhalb von 26 Sekunden kompromittiert.",
+          "t": "Verbreitung: Über Debian gelangte das Paket in Kali Linux und in Ubuntu 26.10, dort seit dem 15. Oktober standardmäßig auf Desktop-Systemen.",
           "q": [
             2,
-            3
+            4
           ]
         },
         {
-          "t": "Zugangsdaten: Bei 280 Opfern wurden Zugangsdaten abgegriffen, etwa aus dem LSASS-Speicher und der Registry.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Rechteausweitung: Mit Pass-the-Hash oder der noPac-Technik ging es weiter zum Domänencontroller. Bei zwölf Opfern erreichte der Angreifer Domänen-Administratorrechte und konnte per DCSync die Kennwort-Hashes der Domäne auslesen.",
-          "q": [
-            3
-          ]
-        },
-        {
-          "t": "Bilanz: Mindestens 440 Server von 395 identifizierten Organisationen in 48 Ländern waren betroffen, darunter 204 Opfer aus dem Bildungsbereich.",
-          "q": [
-            3
-          ]
-        }
-      ]
-    },
-    {
-      "titel": "Betroffene Systeme",
-      "text": "Betroffen sind PaperCut NG und MF, auch die kürzlich erschienenen Versionen 26.0.7 und 25.0.14. Für Version 24 und älter gibt es keinen Patch; hier ist zuerst der Umstieg auf Version 26 nötig. Nicht betroffen sind PaperCut Hive, PaperCut Pocket, Mobility Print und Print Deploy.",
-      "q": [
-        0,
-        1,
-        6
-      ]
-    },
-    {
-      "titel": "Maßnahmen",
-      "punkte": [
-        {
-          "t": "Sofort: Zugriff aus dem Internet auf den Application Server sperren, auch über Reverse-Proxys und Portweiterleitungen.",
-          "q": [
-            0,
-            6
-          ]
-        },
-        {
-          "t": "Fernverwaltung, falls nötig, nur über ein VPN zulassen.",
-          "q": [
-            6
-          ]
-        },
-        {
-          "t": "Update einplanen: 26.0.8 oder 25.0.15 direkt nach Erscheinen am 29. Dezember, 0 Uhr MEZ, einspielen. Laut PaperCut werden Patches innerhalb von 24 bis 48 Stunden automatisiert analysiert und zu Angriffen umgebaut.",
-          "q": [
-            0,
-            1
-          ]
-        },
-        {
-          "t": "Konten prüfen: Nach unbekannten Benutzern, geänderten Administratorrechten und kurz nach dem Anlegen wieder gelöschten Konten suchen.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Server prüfen: Unbekannte Plugins im Ordner server/lib-ext, fehlende oder gekürzte server.log-Dateien, unerklärte Neustarts und ungewöhnliche ausgehende Verbindungen untersuchen.",
-          "q": [
-            0,
-            6
-          ]
-        },
-        {
-          "t": "Bei Verdacht: Notfallplan starten, Server neu aufsetzen und aus einer sauberen Sicherung von vor dem Vorfall wiederherstellen.",
+          "t": "Auslöser: Anacron sucht in /tmp nach einer Datei mit bestimmtem Namensmuster und einer Größe von genau 4 KB. Der Angreifer braucht also schon einen Weg, dort eine Datei abzulegen.",
           "q": [
             1,
             6
           ]
         },
         {
-          "t": "Dauerhaft: Verwaltungsserver nicht direkt ins Internet stellen und ihre Dienstkonten nur mit den nötigsten Rechten betreiben. Läuft PaperCut mit Domänen-Administratorrechten, ist mit dem Server auch die Domäne verloren.",
+          "t": "Ausführung: Stimmt der Hash der Datei mit dem versteckten Wert überein, führt anacron ihren Inhalt als root aus. Google vermutet einen Stager, die Datei selbst ist nicht bekannt.",
           "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Folge: Andere Angreifer können die Hintertür kaum nutzen, weil ihnen die passende Datei fehlt. Für den Urheber wäre sie ein zuverlässiger Weg vom einfachen Zugang zur vollen Kontrolle.",
+          "q": [
+            1,
+            2
+          ],
+          "e": true
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Betroffen sind Debian Testing und Unstable, Ubuntu 26.10 und die Entwicklungsversion 27.04, Kali Linux Rolling sowie Raspbian Testing, sofern dort anacron 2.3-46 bis 2.3-53 installiert ist. Nicht betroffen sind Debian 12 und 13 sowie Ubuntu 26.04 LTS und ältere LTS-Versionen. Bei Kali lag die reparierte Version am 25. Dezember zwar schon auf dem Server, der Paketindex führte aber noch die alte.",
+      "q": [
+        2,
+        5
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Version prüfen: „apt-cache policy anacron“ zeigt die installierte Version. Kritisch sind 2.3-46 bis 2.3-53; das korrigierte Ubuntu-Paket heißt 2.3-50ubuntu1.1.",
+          "q": [
+            2,
             3
+          ]
+        },
+        {
+          "t": "Aktualisieren: In Debian Testing und Unstable auf 2.3-53.1, in Ubuntu 26.10 auf 2.3-50ubuntu1.1.",
+          "q": [
+            2,
+            3,
+            7
+          ]
+        },
+        {
+          "t": "Kali: Regelmäßig nach dem Update sehen und anacron bis dahin abschalten (anacron.timer und anacron.service maskieren).",
+          "q": [
+            2,
+            6
+          ]
+        },
+        {
+          "t": "Spuren suchen: Dateien mit dem Muster /tmp/anacron-*, die genau 4096 Byte groß sind oder einem normalen Benutzer gehören, sind verdächtig. Kein Fund ist kein Beweis für ein sauberes System, weil sich die Datei löschen lässt.",
+          "q": [
+            6
+          ]
+        },
+        {
+          "t": "Bei einem Treffer: System vom Netz trennen, Beweise vor einem Neustart sichern, Zugangsdaten ändern und den Rechner neu aufsetzen.",
+          "q": [
+            6
+          ]
+        },
+        {
+          "t": "Nicht auf Paketprüfungen verlassen: „debsums“ meldet die manipulierte Datei als in Ordnung, weil sie genau so ausgeliefert wurde.",
+          "q": [
+            6
+          ]
+        },
+        {
+          "t": "Dauerhaft: Für Server möglichst stabile oder LTS-Versionen verwenden, nur benötigte Pakete installieren und eine Liste der eingesetzten Software führen (SBOM).",
+          "q": [
+            2
           ],
           "e": true
         }
@@ -181,52 +180,58 @@
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 14 (Hacking Web Applications): fehlerhafte Zugriffskontrolle und Umgehen der Anmeldung. Modul 6 (System Hacking): Auslesen von Zugangsdaten, Pass-the-Hash, Rechteausweitung und Verwischen von Spuren durch gelöschte Logs. Modul 5 (Vulnerability Analysis): Zero-Day, Patch-Management und Übergangsmaßnahmen. Merkhilfe: Gibt es noch keinen Patch, wird zuerst die Angriffsfläche verkleinert. Typische Prüfungsfrage: „Ein Angreifer meldet sich mit einem gestohlenen NTLM-Hash an, ohne das Kennwort zu kennen. Wie heißt die Technik?“ Antwort: Pass-the-Hash.",
+      "text": "CEH v13 Modul 6 (System Hacking): lokale Rechteausweitung, Ausführen von Programmen mit Root-Rechten und Verbergen von Spuren. Modul 7 (Malware Threats): Backdoor, Trojaner und Stager. Modul 20 (Cryptography): Hashfunktionen wie SHA-256. Merkhilfe: Ein Hash oder eine Signatur belegt, dass eine Datei unverändert ist, nicht dass ihr Inhalt gutartig ist. Typische Prüfungsfrage: „Schadcode gelangt über ein offizielles, korrekt signiertes Softwarepaket auf viele Systeme. Um welche Angriffsart handelt es sich?“ Antwort: Lieferkettenangriff (Supply Chain Attack).",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "The Hacker News",
-      "titel": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "zeit": "2026-12-24"
-    },
-    {
-      "name": "BleepingComputer",
-      "titel": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "zeit": "2026-12-24"
+      "name": "Google Security (oss-security)",
+      "titel": "backdoor in upstream anacron since Dec 2025",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "zeit": "2026-12-24T08:59:00+01:00"
     },
     {
       "name": "The Hacker News",
-      "titel": "PaperCut Attacker Uses Hundreds of AI Agents to Compromise 440+ Instances",
-      "url": "https://thehackernews.com/2026/09/papercut-attacker-uses-hundreds-of-ai.html",
-      "zeit": "2026-09-10"
+      "titel": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "zeit": "2026-12-25"
     },
     {
-      "name": "GreyNoise",
-      "titel": "Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF",
-      "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
-      "zeit": "2026-09-09"
+      "name": "Tenable",
+      "titel": "CVE-2026-159651: anacron backdoor FAQ (Debian, Kali, Ubuntu)",
+      "url": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "zeit": "2026-12-25T09:58:00+01:00"
     },
     {
-      "name": "Huntress",
-      "titel": "PaperCut Zero-Day: Active Exploitation and Pre-Auth RCE",
-      "url": "https://www.huntress.com/blog/papercut-actively-exploited",
-      "zeit": "2026-08-27"
+      "name": "Ubuntu",
+      "titel": "USN-9926-1: Anacron vulnerability",
+      "url": "https://ubuntu.com/security/notices/USN-9926-1",
+      "zeit": "2026-12-25"
     },
     {
-      "name": "Rapid7",
-      "titel": "PaperCut NG/MF Critical Zero-Day Exploited in the Wild",
-      "url": "https://www.rapid7.com/blog/post/etr-papercut-ng-mf-critical-zero-day-exploited-in-the-wild/",
-      "zeit": "2026-08-28"
+      "name": "The Next Web",
+      "titel": "Google finds a year-old backdoor that shipped with Ubuntu 26.10",
+      "url": "https://thenextweb.com/news/ubuntu-anacron-backdoor-google-debian-linux",
+      "zeit": "2026-12-25T16:58:00+01:00"
     },
     {
-      "name": "Field Effect",
-      "titel": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
-      "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
-      "zeit": "2026-12-24"
+      "name": "Ubuntu",
+      "titel": "CVE-2026-159651",
+      "url": "https://ubuntu.com/security/CVE-2026-159651",
+      "zeit": "2026-12-25"
+    },
+    {
+      "name": "ComputingForGeeks",
+      "titel": "Anacron Backdoor CVE-2026-159651: Check Debian, Ubuntu and Kali",
+      "url": "https://computingforgeeks.com/anacron-backdoor-debian-check-fix/",
+      "zeit": "2026-12-26T01:07:00+01:00"
+    },
+    {
+      "name": "Debian (oss-security)",
+      "titel": "Re: backdoor in upstream anacron since Dec 2025",
+      "url": "https://seclists.org/oss-sec/2026/q4/1320",
+      "zeit": "2026-12-24T22:15:40+01:00"
     }
   ]
 }
