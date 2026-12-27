@@ -1,64 +1,65 @@
 {
-  "datum": "2026-12-26",
-  "erstellt": "2026-12-26T06:45:50+01:00",
-  "art": "Vorfall",
-  "thema": "Anacron (CVE-2026-159651): Hintertür steckte ein Jahr lang in einem Linux-Paket von Debian, Ubuntu und Kali",
-  "kurz": "Google hat im Linux-Paket anacron eine absichtlich eingebaute Hintertür entdeckt, die seit Dezember 2025 über Debian verteilt wurde und auch in Ubuntu 26.10 und Kali Linux gelangte. Wer eine bestimmte, bisher unbekannte Datei auf dem System ablegen kann, erhält damit Root-Rechte. Debian und Ubuntu haben Updates veröffentlicht, die stabilen Debian-Versionen und Ubuntu LTS sind nicht betroffen.",
+  "datum": "2026-12-27",
+  "erstellt": "2026-12-27T06:46:32+01:00",
+  "art": "Angriff",
+  "thema": "QuickFetch und PartyLine: Kartendiebe schleusen Skimmer über fremde Skripte in Hunderte Bezahlseiten ein",
+  "kurz": "Mehrere Gruppen stehlen derzeit Kreditkartendaten direkt auf den Bezahlseiten echter Online-Shops und Behördenportale, zuletzt bei der australischen Modekette Supré mit mehr als 32.000 möglichen Betroffenen. Der Schadcode kommt meist über eingebundene Skripte von Drittanbietern und überträgt die Daten per WebRTC, was gängige Schutzregeln im Browser umgeht. Wer online mit Karte bezahlt, sollte Abbuchungen prüfen, und Shop-Betreiber sollten jedes Skript auf ihrer Bezahlseite kontrollieren.",
   "fakten": [
     {
-      "k": "CVE",
-      "v": "CVE-2026-159651"
+      "k": "Gruppen",
+      "v": "QuickFetch (KghRtc), PartyLine u. a."
     },
     {
-      "k": "CVSS",
-      "v": "7,0 (hoch)"
+      "k": "Ziel",
+      "v": "Bezahlseiten von Shops und Behörden"
     },
     {
-      "k": "Betrifft",
-      "v": "anacron 2.3-46 bis 2.3-53"
+      "k": "Methode",
+      "v": "Web-Skimming über Drittanbieter-Skripte und WebRTC"
     },
     {
-      "k": "Patch",
-      "v": "Debian 2.3-53.1, Ubuntu 26.10: 2.3-50ubuntu1.1"
+      "k": "Umfang",
+      "v": "PartyLine: über 300 Seiten in 8 Ländern"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Googles Sicherheitsteam hat bei einer Prüfung von Debian-Paketen eine Hintertür in anacron gefunden und sie am 24. Dezember öffentlich gemacht. Der Code war rund ein Jahr lang unbemerkt im Paket und kam auf normalem Weg über die offiziellen Paketquellen auf die Rechner. Bekannte Angriffe meldet Google nicht. Das schließt eine Nutzung aber nicht aus, und ein Update zeigt auch nicht, ob die Hintertür verwendet wurde. Wer dahintersteckt, ist offen. Der Fall erinnert an die Hintertür in den XZ Utils vom März 2024.",
+      "text": "Rund um Weihnachten häufen sich Berichte über manipulierte Bezahlseiten. Guardio Labs ordnet der Operation PartyLine mehr als 300 Seiten in acht Ländern zu, darunter Portale für Steuern, Strafzettel und Sozialversicherung. Eine zweite, davon getrennte Gruppe namens QuickFetch traf laut Sansec unter anderem den Warenkorb des Zertifikatsanbieters DigiCert. Bei Supré war der Schadcode vom 10. November bis zum 24. Dezember aktiv. Am 25. Dezember wurde außerdem ein Angriff auf fünf australische Shops von Electrolux bekannt, hinter dem ein weiterer Skimmer steckt. Dort ist noch offen, ob Kundendaten abgeflossen sind.",
       "q": [
         0,
         1,
         2,
-        4
+        4,
+        7
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Anacron",
-          "text": "Ein kleiner Linux-Dienst, der geplante Aufgaben nachholt, wenn der Rechner zur vorgesehenen Zeit ausgeschaltet war. Er läuft mit Root-Rechten."
+          "wort": "Web-Skimming (Magecart)",
+          "text": "Schadcode auf einer Bezahlseite liest Kartendaten mit, während der Kunde sie eintippt. Magecart ist der Sammelbegriff für Gruppen, die so vorgehen."
         },
         {
-          "wort": "Hintertür (Backdoor)",
-          "text": "Ein absichtlich eingebauter, versteckter Zugang, der die normalen Schutzmechanismen umgeht. Eine gewöhnliche Schwachstelle entsteht dagegen aus Versehen."
+          "wort": "Drittanbieter-Skript",
+          "text": "JavaScript, das eine Website von einem anderen Anbieter lädt, etwa für Statistik oder Übersetzung. Es läuft im Browser meist mit denselben Rechten wie der eigene Code der Seite."
         },
         {
-          "wort": "Lieferkettenangriff",
-          "text": "Der Angreifer greift nicht das Ziel direkt an, sondern Software, der das Ziel vertraut. Der Schadcode kommt dann als reguläres Paket oder Update."
+          "wort": "Loader",
+          "text": "Ein kleines Startprogramm, das den eigentlichen Schadcode erst bei Bedarf nachlädt. So bleibt er bei Prüfungen leichter unentdeckt."
         },
         {
-          "wort": "Lokale Rechteausweitung",
-          "text": "Ein Angreifer mit einfachem Benutzerzugang verschafft sich höhere Rechte, unter Linux meist die des Benutzers root."
+          "wort": "WebRTC",
+          "text": "Browser-Technik für Videoanrufe und direkte Datenübertragung. Sie nutzt eigene Verbindungen statt normaler HTTP-Anfragen."
         },
         {
-          "wort": "SHA-256-Hash",
-          "text": "Ein digitaler Fingerabdruck fester Länge. Aus dem Hash lässt sich der Inhalt der Datei praktisch nicht zurückrechnen."
+          "wort": "Content Security Policy (CSP)",
+          "text": "Regeln, mit denen eine Website dem Browser vorgibt, woher Inhalte geladen werden dürfen. Die Regel connect-src begrenzt, wohin Skripte Verbindungen aufbauen."
         },
         {
-          "wort": "Stager",
-          "text": "Ein kleines Startprogramm, das nur dazu dient, weiteren Schadcode nachzuladen oder auszuführen."
+          "wort": "Subresource Integrity (SRI)",
+          "text": "Die Website hinterlegt den Hash eines externen Skripts. Weicht die geladene Datei davon ab, führt der Browser sie nicht aus."
         }
       ]
     },
@@ -66,53 +67,43 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Vorwand: Im November 2025 wünschte sich ein Nutzer im Debian-Fehlersystem, dass anacron geänderte Skripte erkennt, und bot an, den Code selbst zu schreiben.",
+          "t": "Einstieg: Die Angreifer brechen meist nicht in den Shop selbst ein, sondern verändern ein Skript, das er von einem Dienstleister lädt. Bei Supré war es das Analysewerkzeug SkyGlue, bei DigiCert der Übersetzungsdienst OneLink.",
           "q": [
+            0,
             2,
+            3,
             4
           ]
         },
         {
-          "t": "Einschleusen: Der Beitrag vom 16. Dezember 2025 enthielt die gewünschte Hash-Prüfung und zusätzlich die Hintertür. Debian übernahm ihn in Version 2.3-46.",
+          "t": "Tarnung: Der Rest der Datei bleibt unverändert, und oft wird nur die Datei eines einzigen Kunden manipuliert. Der Loader wird nur auf den Bezahlseiten des Ziels aktiv.",
           "q": [
-            1,
             2
           ]
         },
         {
-          "t": "Tarnung: Der Schlüssel, ein kodierter SHA-256-Hash, war in einer harmlos wirkenden Fehlermeldung versteckt. Der Schadauftrag wurde außerdem aus den Protokollen herausgehalten.",
+          "t": "Nachladen: Der Loader baut eine WebRTC-Verbindung zum Server der Angreifer auf und erhält darüber den Skimmer. Dieser taucht nie als eigene Datei auf.",
           "q": [
-            0,
-            1,
-            6
+            2
           ]
         },
         {
-          "t": "Verbreitung: Über Debian gelangte das Paket in Kali Linux und in Ubuntu 26.10, dort seit dem 15. Oktober standardmäßig auf Desktop-Systemen.",
+          "t": "Abgreifen: Bei Supré lagen gefälschte Eingabefelder über den echten. Erfasst wurden Kartennummer, Ablaufdatum und Prüfnummer sowie Name, E-Mail, Telefon und Anschrift.",
           "q": [
-            2,
             4
           ]
         },
         {
-          "t": "Auslöser: Anacron sucht in /tmp nach einer Datei mit bestimmtem Namensmuster und einer Größe von genau 4 KB. Der Angreifer braucht also schon einen Weg, dort eine Datei abzulegen.",
-          "q": [
-            1,
-            6
-          ]
-        },
-        {
-          "t": "Ausführung: Stimmt der Hash der Datei mit dem versteckten Wert überein, führt anacron ihren Inhalt als root aus. Google vermutet einen Stager, die Datei selbst ist nicht bekannt.",
+          "t": "Abfluss: QuickFetch verschlüsselt die Daten mit einem RSA-Schlüssel und schickt sie über WebRTC zurück. In gewöhnlichen Web-Protokollen erscheinen sie deshalb nicht.",
           "q": [
             0,
-            1
+            2
           ]
         },
         {
-          "t": "Folge: Andere Angreifer können die Hintertür kaum nutzen, weil ihnen die passende Datei fehlt. Für den Urheber wäre sie ein zuverlässiger Weg vom einfachen Zugang zur vollen Kontrolle.",
+          "t": "Verschleierung: Danach sieht der Kunde das echte Bezahlfenster und schließt den Kauf normal ab. Er hat kaum eine Chance, den Diebstahl zu bemerken.",
           "q": [
-            1,
-            2
+            4
           ],
           "e": true
         }
@@ -120,59 +111,58 @@
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Betroffen sind Debian Testing und Unstable, Ubuntu 26.10 und die Entwicklungsversion 27.04, Kali Linux Rolling sowie Raspbian Testing, sofern dort anacron 2.3-46 bis 2.3-53 installiert ist. Nicht betroffen sind Debian 12 und 13 sowie Ubuntu 26.04 LTS und ältere LTS-Versionen. Bei Kali lag die reparierte Version am 25. Dezember zwar schon auf dem Server, der Paketindex führte aber noch die alte.",
+      "text": "Betroffen sind Bezahlseiten, die Skripte aus fremden Quellen laden, unabhängig vom Shopsystem. Sansec fand den Schlüssel von QuickFetch zunächst auf 72 kleineren Shops, viele davon in Italien und Frankreich. Seit Oktober greift die Gruppe über Zulieferer an. Am 21. Dezember wurden zwei Skripte des Datenschutzdienstleisters Clarip manipuliert, die auch Barnes & Noble nutzt; sie wurden am selben Tag bereinigt. Bei Supré gibt es keine Hinweise, dass Zahlungen mit Apple Pay, Google Pay oder PayPal betroffen waren.",
       "q": [
         2,
-        5
+        3,
+        4
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Version prüfen: „apt-cache policy anacron“ zeigt die installierte Version. Kritisch sind 2.3-46 bis 2.3-53; das korrigierte Ubuntu-Paket heißt 2.3-50ubuntu1.1.",
+          "t": "Kunden: Kontoauszüge und Umsatzmeldungen genau prüfen. Wer im betroffenen Zeitraum bei Supré bezahlt hat, kann bei der Bank eine neue Karte anfordern.",
           "q": [
-            2,
+            4
+          ]
+        },
+        {
+          "t": "Kunden: Für Online-Käufe möglichst virtuelle Einmalkarten verwenden oder ein Ausgabenlimit setzen.",
+          "q": [
             3
           ]
         },
         {
-          "t": "Aktualisieren: In Debian Testing und Unstable auf 2.3-53.1, in Ubuntu 26.10 auf 2.3-50ubuntu1.1.",
+          "t": "Betreiber: Alle Skripte der Bezahlseite erfassen, begründen und freigeben und Änderungen automatisch melden lassen. Das verlangt der Kartenstandard PCI DSS in den Anforderungen 6.4.3 und 11.6.1.",
+          "q": [
+            6
+          ]
+        },
+        {
+          "t": "Betreiber: Externe Skripte auf eine geprüfte Version festlegen und mit SRI absichern.",
+          "q": [
+            1,
+            6
+          ]
+        },
+        {
+          "t": "Betreiber: Auf WebRTC-Verbindungen achten. Eine Bezahlseite braucht sie normalerweise nicht, ein Fund ist als Sicherheitsvorfall zu behandeln.",
+          "q": [
+            1
+          ]
+        },
+        {
+          "t": "Betreiber: connect-src auf Bezahlseiten durchsetzen, sich aber nicht darauf verlassen. Die Regel kann das Nachladen über HTTP stoppen, WebRTC selbst erfasst sie nicht.",
           "q": [
             2,
-            3,
-            7
+            5
           ]
         },
         {
-          "t": "Kali: Regelmäßig nach dem Update sehen und anacron bis dahin abschalten (anacron.timer und anacron.service maskieren).",
-          "q": [
-            2,
-            6
-          ]
-        },
-        {
-          "t": "Spuren suchen: Dateien mit dem Muster /tmp/anacron-*, die genau 4096 Byte groß sind oder einem normalen Benutzer gehören, sind verdächtig. Kein Fund ist kein Beweis für ein sauberes System, weil sich die Datei löschen lässt.",
+          "t": "Betreiber: Nicht unbedingt nötige Skripte wie Statistik oder Werbung ganz von der Bezahlseite entfernen.",
           "q": [
             6
-          ]
-        },
-        {
-          "t": "Bei einem Treffer: System vom Netz trennen, Beweise vor einem Neustart sichern, Zugangsdaten ändern und den Rechner neu aufsetzen.",
-          "q": [
-            6
-          ]
-        },
-        {
-          "t": "Nicht auf Paketprüfungen verlassen: „debsums“ meldet die manipulierte Datei als in Ordnung, weil sie genau so ausgeliefert wurde.",
-          "q": [
-            6
-          ]
-        },
-        {
-          "t": "Dauerhaft: Für Server möglichst stabile oder LTS-Versionen verwenden, nur benötigte Pakete installieren und eine Liste der eingesetzten Software führen (SBOM).",
-          "q": [
-            2
           ],
           "e": true
         }
@@ -180,58 +170,58 @@
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 6 (System Hacking): lokale Rechteausweitung, Ausführen von Programmen mit Root-Rechten und Verbergen von Spuren. Modul 7 (Malware Threats): Backdoor, Trojaner und Stager. Modul 20 (Cryptography): Hashfunktionen wie SHA-256. Merkhilfe: Ein Hash oder eine Signatur belegt, dass eine Datei unverändert ist, nicht dass ihr Inhalt gutartig ist. Typische Prüfungsfrage: „Schadcode gelangt über ein offizielles, korrekt signiertes Softwarepaket auf viele Systeme. Um welche Angriffsart handelt es sich?“ Antwort: Lieferkettenangriff (Supply Chain Attack).",
+      "text": "CEH v13 Modul 14 (Hacking Web Applications): Web-Skimming, Magecart, schädliches JavaScript und Angriffe auf der Client-Seite. Modul 20 (Cryptography): Hashwerte zur Integritätsprüfung (SRI) und RSA. Dazu passt der Begriff Lieferkettenangriff. Merkhilfe: HTTPS schützt die Daten nur auf dem Transportweg, nicht vor Schadcode, der bereits im Browser auf der Seite läuft. Typische Prüfungsfrage: „Ein Angreifer verändert ein extern eingebundenes JavaScript, sodass Kartendaten beim Bezahlen mitgelesen werden. Wie heißt dieser Angriff?“ Antwort: Web-Skimming (Magecart-Angriff).",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "Google Security (oss-security)",
-      "titel": "backdoor in upstream anacron since Dec 2025",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-      "zeit": "2026-12-24T08:59:00+01:00"
+      "name": "The Hacker News",
+      "titel": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers' Credit Card Data",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "zeit": "2026-12-26"
     },
     {
       "name": "The Hacker News",
-      "titel": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-      "zeit": "2026-12-25"
+      "titel": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "zeit": "2026-12-24"
     },
     {
-      "name": "Tenable",
-      "titel": "CVE-2026-159651: anacron backdoor FAQ (Debian, Kali, Ubuntu)",
-      "url": "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
-      "zeit": "2026-12-25T09:58:00+01:00"
+      "name": "Sansec",
+      "titel": "QuickFetch supply chain attacks hit DigiCert and Barnes & Noble",
+      "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+      "zeit": "2026-12-22"
     },
     {
-      "name": "Ubuntu",
-      "titel": "USN-9926-1: Anacron vulnerability",
-      "url": "https://ubuntu.com/security/notices/USN-9926-1",
-      "zeit": "2026-12-25"
+      "name": "BleepingComputer",
+      "titel": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+      "zeit": "2026-12-23"
     },
     {
-      "name": "The Next Web",
-      "titel": "Google finds a year-old backdoor that shipped with Ubuntu 26.10",
-      "url": "https://thenextweb.com/news/ubuntu-anacron-backdoor-google-debian-linux",
-      "zeit": "2026-12-25T16:58:00+01:00"
+      "name": "ABC News (Australien)",
+      "titel": "Supré customers' card details stolen by hackers in six-week mass skimming attack",
+      "url": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746",
+      "zeit": "2026-12-24T09:12:00+01:00"
     },
     {
-      "name": "Ubuntu",
-      "titel": "CVE-2026-159651",
-      "url": "https://ubuntu.com/security/CVE-2026-159651",
-      "zeit": "2026-12-25"
+      "name": "Report URI",
+      "titel": "WebRTC Skimmers: Magecart Exfiltration With No Request to Find",
+      "url": "https://ams.report-uri.com/threat-intel/webrtc-magecart-skimmers",
+      "zeit": "2026-12-18"
     },
     {
-      "name": "ComputingForGeeks",
-      "titel": "Anacron Backdoor CVE-2026-159651: Check Debian, Ubuntu and Kali",
-      "url": "https://computingforgeeks.com/anacron-backdoor-debian-check-fix/",
-      "zeit": "2026-12-26T01:07:00+01:00"
+      "name": "Report URI",
+      "titel": "PCI DSS 4.0.1 and Requirements 6.4.3 and 11.6.1: What Changed for Payment Page Scripts",
+      "url": "https://blog.report-uri.com/pci-dss-4-0-1-and-requirements-6-4-3-and-11-6-1-what-changed-for-payment-page-scripts/",
+      "zeit": "2026-08-18"
     },
     {
-      "name": "Debian (oss-security)",
-      "titel": "Re: backdoor in upstream anacron since Dec 2025",
-      "url": "https://seclists.org/oss-sec/2026/q4/1320",
-      "zeit": "2026-12-24T22:15:40+01:00"
+      "name": "ABC News (Australien)",
+      "titel": "Electrolux customers exposed in latest credit card skimming attack",
+      "url": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006",
+      "zeit": "2026-12-25T07:14:00+01:00"
     }
   ]
 }
