@@ -1,65 +1,66 @@
 {
-  "datum": "2026-12-27",
-  "erstellt": "2026-12-27T06:46:32+01:00",
-  "art": "Angriff",
-  "thema": "QuickFetch und PartyLine: Kartendiebe schleusen Skimmer über fremde Skripte in Hunderte Bezahlseiten ein",
-  "kurz": "Mehrere Gruppen stehlen derzeit Kreditkartendaten direkt auf den Bezahlseiten echter Online-Shops und Behördenportale, zuletzt bei der australischen Modekette Supré mit mehr als 32.000 möglichen Betroffenen. Der Schadcode kommt meist über eingebundene Skripte von Drittanbietern und überträgt die Daten per WebRTC, was gängige Schutzregeln im Browser umgeht. Wer online mit Karte bezahlt, sollte Abbuchungen prüfen, und Shop-Betreiber sollten jedes Skript auf ihrer Bezahlseite kontrollieren.",
+  "datum": "2026-12-28",
+  "erstellt": "2026-12-28T06:46:27+01:00",
+  "art": "Vorfall",
+  "thema": "Singapur: Behörden führen Serie von Datenlecks auf KI-Angriffswerkzeuge wie ARTEX zurück",
+  "kurz": "Polizei und Cybersicherheitsbehörde in Singapur haben bestätigt, dass bei der jüngsten Serie von Datenlecks KI-gestützte Angriffswerkzeuge wie ARTEX eingesetzt wurden. Allein beim Gesundheitsverbund NHG Health waren persönliche Daten von rund 1,1 Millionen Menschen zugänglich, auch dort wird ein KI-gestützter Angriff vermutet. Solche Werkzeuge automatisieren viele Angriffsschritte, deshalb müssen Organisationen Lücken und offenliegende Zugangsdaten deutlich schneller beseitigen.",
   "fakten": [
     {
-      "k": "Gruppen",
-      "v": "QuickFetch (KghRtc), PartyLine u. a."
-    },
-    {
-      "k": "Ziel",
-      "v": "Bezahlseiten von Shops und Behörden"
-    },
-    {
-      "k": "Methode",
-      "v": "Web-Skimming über Drittanbieter-Skripte und WebRTC"
+      "k": "Betroffen",
+      "v": "NHG Health, MoneyMax, Koufu, Aspial Lifestyle u. a."
     },
     {
       "k": "Umfang",
-      "v": "PartyLine: über 300 Seiten in 8 Ländern"
+      "v": "NHG Health: rund 1,1 Mio. Personen"
+    },
+    {
+      "k": "Werkzeuge",
+      "v": "ARTEX, CyberStrikeAI, Cairn"
+    },
+    {
+      "k": "Status",
+      "v": "Verdächtige identifiziert, Ermittlungen laufen"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Rund um Weihnachten häufen sich Berichte über manipulierte Bezahlseiten. Guardio Labs ordnet der Operation PartyLine mehr als 300 Seiten in acht Ländern zu, darunter Portale für Steuern, Strafzettel und Sozialversicherung. Eine zweite, davon getrennte Gruppe namens QuickFetch traf laut Sansec unter anderem den Warenkorb des Zertifikatsanbieters DigiCert. Bei Supré war der Schadcode vom 10. November bis zum 24. Dezember aktiv. Am 25. Dezember wurde außerdem ein Angriff auf fünf australische Shops von Electrolux bekannt, hinter dem ein weiterer Skimmer steckt. Dort ist noch offen, ob Kundendaten abgeflossen sind.",
+      "text": "Am 27. Dezember erklärten die Polizei und die Cyber Security Agency (CSA) von Singapur gemeinsam, dass Täter aus dem Ausland bei den jüngsten Datenlecks KI-Werkzeuge verwendet haben. In bestimmten Fällen wurden Schwachstellen mit ARTEX ausgenutzt. Einige Personen mit möglicher Verbindung zu einzelnen Angriffen sind identifiziert, ausländische Behörden wurden um Hilfe gebeten. Bereits am 23. Dezember hatte die CSA die nationale Warnstufe angehoben. Der größte zuletzt gemeldete Fall betrifft NHG Health. Ob dort ARTEX im Spiel war, haben die Behörden nicht gesagt; der Gesundheitsminister vermutet einen opportunistischen Angriff mit KI-Werkzeugen.",
       "q": [
         0,
         1,
         2,
+        3,
         4,
-        7
+        6
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Web-Skimming (Magecart)",
-          "text": "Schadcode auf einer Bezahlseite liest Kartendaten mit, während der Kunde sie eintippt. Magecart ist der Sammelbegriff für Gruppen, die so vorgehen."
+          "wort": "Agentic Offensive Framework (AOF)",
+          "text": "Software, die KI-Modelle mit Sicherheitswerkzeugen verbindet und Angriffsschritte weitgehend selbstständig plant und ausführt. Die meisten wurden für erlaubte Sicherheitstests entwickelt."
         },
         {
-          "wort": "Drittanbieter-Skript",
-          "text": "JavaScript, das eine Website von einem anderen Anbieter lädt, etwa für Statistik oder Übersetzung. Es läuft im Browser meist mit denselben Rechten wie der eigene Code der Seite."
+          "wort": "KI-Agent",
+          "text": "Ein KI-Programm, das nicht nur antwortet, sondern ein Ziel verfolgt: Es wählt Werkzeuge, führt Befehle aus und passt sein Vorgehen an die Ergebnisse an."
         },
         {
-          "wort": "Loader",
-          "text": "Ein kleines Startprogramm, das den eigentlichen Schadcode erst bei Bedarf nachlädt. So bleibt er bei Prüfungen leichter unentdeckt."
+          "wort": "Penetrationstest",
+          "text": "Ein beauftragter Angriff auf eigene Systeme, um Lücken zu finden. Ohne schriftliche Erlaubnis des Betreibers ist dasselbe Vorgehen strafbar."
         },
         {
-          "wort": "WebRTC",
-          "text": "Browser-Technik für Videoanrufe und direkte Datenübertragung. Sie nutzt eigene Verbindungen statt normaler HTTP-Anfragen."
+          "wort": "Dual Use",
+          "text": "Technik, die sich für Verteidigung und Angriff gleichermaßen eignet. Beispiele sind Nmap, Metasploit und nun auch KI-Frameworks."
         },
         {
-          "wort": "Content Security Policy (CSP)",
-          "text": "Regeln, mit denen eine Website dem Browser vorgibt, woher Inhalte geladen werden dürfen. Die Regel connect-src begrenzt, wohin Skripte Verbindungen aufbauen."
+          "wort": "Sitzungsschlüssel (Session Key)",
+          "text": "Ein geheimer Wert, der eine Sitzung absichert oder einen angemeldeten Zugriff ausweist. Wer ihn missbraucht, wirkt für das System oft wie ein berechtigter Nutzer."
         },
         {
-          "wort": "Subresource Integrity (SRI)",
-          "text": "Die Website hinterlegt den Hash eines externen Skripts. Weicht die geladene Datei davon ab, führt der Browser sie nicht aus."
+          "wort": "CRM-System",
+          "text": "Eine Datenbank zur Verwaltung von Kunden- oder Patientenkontakten. Sie enthält viele persönliche Daten und ist deshalb ein lohnendes Ziel."
         }
       ]
     },
@@ -67,161 +68,167 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Einstieg: Die Angreifer brechen meist nicht in den Shop selbst ein, sondern verändern ein Skript, das er von einem Dienstleister lädt. Bei Supré war es das Analysewerkzeug SkyGlue, bei DigiCert der Übersetzungsdienst OneLink.",
+          "t": "Zielvorgabe: Bei ARTEX legt ein Mensch das Ziel fest. Ein Hauptagent verteilt die Arbeit, Planungsagenten zerlegen sie in Aufgaben und wählen passende Werkzeuge.",
           "q": [
-            0,
+            5
+          ]
+        },
+        {
+          "t": "Aufklärung: Ausführende Agenten suchen automatisch nach erreichbaren Systemen, Schwachstellen und Fehlkonfigurationen. Mehrere Aufgaben laufen gleichzeitig.",
+          "q": [
+            1,
+            5
+          ]
+        },
+        {
+          "t": "Einstieg: Genutzt werden offenliegende Zugangsdaten, falsch konfigurierte Systeme sowie schlecht gesicherte Webanwendungen und Schnittstellen (APIs).",
+          "q": [
+            0
+          ]
+        },
+        {
+          "t": "Anpassung: Alle Funde landen in einem gemeinsamen Speicher. Die Agenten bewerten sie, ändern den Plan und bauen auf den Ergebnissen der anderen auf.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Ausbreitung und Datenabfluss: Die Werkzeuge können auch die Bewegung im Netzwerk und das Abziehen von Daten automatisieren, und das bei mehreren Organisationen zugleich.",
+          "q": [
+            0
+          ]
+        },
+        {
+          "t": "Fall NHG Health: Zwischen August und September griffen Unbekannte dreimal über eine Umfrage-Anwendung im Internet auf das CRM-System zu. Dabei wurde ein Sitzungsschlüssel missbraucht, sodass die Zugriffe kaum von berechtigten zu unterscheiden waren. Entdeckt wurden sie erst am 22. Dezember.",
+          "q": [
             2,
-            3,
-            4
+            3
           ]
-        },
-        {
-          "t": "Tarnung: Der Rest der Datei bleibt unverändert, und oft wird nur die Datei eines einzigen Kunden manipuliert. Der Loader wird nur auf den Bezahlseiten des Ziels aktiv.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Nachladen: Der Loader baut eine WebRTC-Verbindung zum Server der Angreifer auf und erhält darüber den Skimmer. Dieser taucht nie als eigene Datei auf.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Abgreifen: Bei Supré lagen gefälschte Eingabefelder über den echten. Erfasst wurden Kartennummer, Ablaufdatum und Prüfnummer sowie Name, E-Mail, Telefon und Anschrift.",
-          "q": [
-            4
-          ]
-        },
-        {
-          "t": "Abfluss: QuickFetch verschlüsselt die Daten mit einem RSA-Schlüssel und schickt sie über WebRTC zurück. In gewöhnlichen Web-Protokollen erscheinen sie deshalb nicht.",
-          "q": [
-            0,
-            2
-          ]
-        },
-        {
-          "t": "Verschleierung: Danach sieht der Kunde das echte Bezahlfenster und schließt den Kauf normal ab. Er hat kaum eine Chance, den Diebstahl zu bemerken.",
-          "q": [
-            4
-          ],
-          "e": true
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Betroffen sind Bezahlseiten, die Skripte aus fremden Quellen laden, unabhängig vom Shopsystem. Sansec fand den Schlüssel von QuickFetch zunächst auf 72 kleineren Shops, viele davon in Italien und Frankreich. Seit Oktober greift die Gruppe über Zulieferer an. Am 21. Dezember wurden zwei Skripte des Datenschutzdienstleisters Clarip manipuliert, die auch Barnes & Noble nutzt; sie wurden am selben Tag bereinigt. Bei Supré gibt es keine Hinweise, dass Zahlungen mit Apple Pay, Google Pay oder PayPal betroffen waren.",
+      "text": "Bei NHG Health waren Namen, Kontaktdaten, Ausweisnummern, Alter und Verwaltungscodes zu chronischen Krankheiten zugänglich. Krankenakten und Finanzdaten liegen in getrennten Systemen und waren nicht betroffen. Laut Gesundheitsminister gab es bis zum 24. Dezember keinen Beleg dafür, dass Daten verändert oder heruntergeladen wurden, und keine Lösegeldforderung. Im vergangenen Monat meldeten auch MoneyMax, Koufu und Aspial Lifestyle Datenlecks. ARTEX ist zudem nicht nur in Singapur ein Thema: CrowdStrike zählt allein bei der Gruppe VAPOR PANDA rund 290 angegriffene Organisationen in fast 60 Ländern und Gebieten (Stand 10. Dezember).",
       "q": [
+        1,
         2,
         3,
-        4
+        5
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Kunden: Kontoauszüge und Umsatzmeldungen genau prüfen. Wer im betroffenen Zeitraum bei Supré bezahlt hat, kann bei der Bank eine neue Karte anfordern.",
+          "t": "Zugänge absichern: Mehrfaktor-Authentifizierung erzwingen und Anmeldeseiten mit CAPTCHA oder einer Begrenzung der Versuche (Rate Limiting) schützen.",
           "q": [
-            4
+            0
           ]
         },
         {
-          "t": "Kunden: Für Online-Käufe möglichst virtuelle Einmalkarten verwenden oder ein Ausgabenlimit setzen.",
+          "t": "Angriffsfläche verkleinern: Systeme vom Internet trennen, die dort nicht erreichbar sein müssen.",
           "q": [
-            3
+            0,
+            1
           ]
         },
         {
-          "t": "Betreiber: Alle Skripte der Bezahlseite erfassen, begründen und freigeben und Änderungen automatisch melden lassen. Das verlangt der Kartenstandard PCI DSS in den Anforderungen 6.4.3 und 11.6.1.",
-          "q": [
-            6
-          ]
-        },
-        {
-          "t": "Betreiber: Externe Skripte auf eine geprüfte Version festlegen und mit SRI absichern.",
-          "q": [
-            1,
-            6
-          ]
-        },
-        {
-          "t": "Betreiber: Auf WebRTC-Verbindungen achten. Eine Bezahlseite braucht sie normalerweise nicht, ein Fund ist als Sicherheitsvorfall zu behandeln.",
+          "t": "Schnell patchen: Kritische Lücken sofort schließen. Geht das nicht, den Zugriff einschränken, unwichtige Dienste abschalten oder das System vom Netz nehmen.",
           "q": [
             1
           ]
         },
         {
-          "t": "Betreiber: connect-src auf Bezahlseiten durchsetzen, sich aber nicht darauf verlassen. Die Regel kann das Nachladen über HTTP stoppen, WebRTC selbst erfasst sie nicht.",
+          "t": "Geheimnisse austauschen: Offengelegte Passwörter, API-Schlüssel und Zugriffstoken widerrufen und ersetzen.",
           "q": [
-            2,
+            0
+          ]
+        },
+        {
+          "t": "Selbst suchen: Eigene Systeme regelmäßig auf Schwachstellen prüfen, bevor Angreifer sie finden.",
+          "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Verhalten überwachen: Auf massenhafte Scans, gleichförmige Wiederholungen, Password Spraying und sehr schnelle Abläufe achten. Bekannte Dateinamen und Hashes reichen bei KI-erzeugten Werkzeugen nicht aus.",
+          "q": [
             5
           ]
         },
         {
-          "t": "Betreiber: Nicht unbedingt nötige Skripte wie Statistik oder Werbung ganz von der Bezahlseite entfernen.",
+          "t": "Protokolle auswerten: Logs lange genug aufbewahren und regelmäßig prüfen. Bei NHG Health wurden die Zugriffe erst durch die nachträgliche Auswertung älterer Logs sichtbar.",
           "q": [
-            6
+            2
           ],
           "e": true
+        },
+        {
+          "t": "Sicherungen: Kritische Daten offline und getrennt vom Netzwerk sichern.",
+          "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Betroffene: Anrufern nicht vertrauen, nur weil sie persönliche Daten kennen. Kontakte über die offizielle Website prüfen.",
+          "q": [
+            0,
+            3
+          ]
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 14 (Hacking Web Applications): Web-Skimming, Magecart, schädliches JavaScript und Angriffe auf der Client-Seite. Modul 20 (Cryptography): Hashwerte zur Integritätsprüfung (SRI) und RSA. Dazu passt der Begriff Lieferkettenangriff. Merkhilfe: HTTPS schützt die Daten nur auf dem Transportweg, nicht vor Schadcode, der bereits im Browser auf der Seite läuft. Typische Prüfungsfrage: „Ein Angreifer verändert ein extern eingebundenes JavaScript, sodass Kartendaten beim Bezahlen mitgelesen werden. Wie heißt dieser Angriff?“ Antwort: Web-Skimming (Magecart-Angriff).",
+      "text": "CEH v13 Modul 1 (Introduction to Ethical Hacking): Phasen eines Angriffs, KI-gestütztes Hacking und der Unterschied zwischen erlaubtem Test und Straftat. Modul 3 (Scanning Networks) und Modul 5 (Vulnerability Analysis): automatisierte Suche nach Diensten und Lücken. Modul 11 (Session Hijacking): Missbrauch von Sitzungsschlüsseln. Modul 14 (Hacking Web Applications): Angriffe auf Webanwendungen und APIs. Merkhilfe: KI erfindet hier keine neuen Phasen, sie durchläuft die bekannten nur schneller und parallel. Typische Prüfungsfrage: „Ein Angreifer verwendet einen gültigen Sitzungsschlüssel eines anderen Nutzers, um ohne Passwort auf eine Webanwendung zuzugreifen. Wie heißt dieser Angriff?“ Antwort: Session Hijacking.",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "The Hacker News",
-      "titel": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers' Credit Card Data",
-      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-      "zeit": "2026-12-26"
+      "name": "The Straits Times (via Stomp)",
+      "titel": "Recent data breaches involved use of AI tools such as Artex by suspects overseas: Police, CSA",
+      "url": "https://www.stomp.sg/trending-now/recent-data-breaches-involved-use-ai-tools-such-artex-suspects-overseas-police-csa",
+      "zeit": "2026-12-28T03:52:00+01:00"
     },
     {
-      "name": "The Hacker News",
-      "titel": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "zeit": "2026-12-24"
-    },
-    {
-      "name": "Sansec",
-      "titel": "QuickFetch supply chain attacks hit DigiCert and Barnes & Noble",
-      "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
-      "zeit": "2026-12-22"
+      "name": "Malay Mail",
+      "titel": "AI tools used in recent Singapore data breaches; police identify linked suspects",
+      "url": "https://www.malaymail.com/news/singapore/2026/12/27/ai-tools-used-in-recent-singapore-data-breaches-police-identify-linked-suspects/248657",
+      "zeit": "2026-12-27T09:50:00+01:00"
     },
     {
       "name": "BleepingComputer",
-      "titel": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-      "zeit": "2026-12-23"
+      "titel": "Singapore healthcare data breach impacts 1.1 million people",
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "zeit": "2026-12-24"
     },
     {
-      "name": "ABC News (Australien)",
-      "titel": "Supré customers' card details stolen by hackers in six-week mass skimming attack",
-      "url": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746",
-      "zeit": "2026-12-24T09:12:00+01:00"
+      "name": "The Star / The Straits Times",
+      "titel": "Personal information of 1.1 million people accessed in NHG Health cyberbreach",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/25/personal-information-of-11-million-people-accessed-in-nhg-health-cyberbreach",
+      "zeit": "2026-12-25T08:30:00+01:00"
     },
     {
-      "name": "Report URI",
-      "titel": "WebRTC Skimmers: Magecart Exfiltration With No Request to Find",
-      "url": "https://ams.report-uri.com/threat-intel/webrtc-magecart-skimmers",
-      "zeit": "2026-12-18"
+      "name": "Mothership",
+      "titel": "S'pore's cyber threat alert level raised to heightened state after recent breaches",
+      "url": "https://mothership.sg/2026/12/cybersecurity-raise-level-heightened/",
+      "zeit": "2026-12-23T07:00:00+01:00"
     },
     {
-      "name": "Report URI",
-      "titel": "PCI DSS 4.0.1 and Requirements 6.4.3 and 11.6.1: What Changed for Payment Page Scripts",
-      "url": "https://blog.report-uri.com/pci-dss-4-0-1-and-requirements-6-4-3-and-11-6-1-what-changed-for-payment-page-scripts/",
-      "zeit": "2026-08-18"
+      "name": "CrowdStrike",
+      "titel": "What Is ARTEX?",
+      "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/",
+      "zeit": "2026-12-16"
     },
     {
-      "name": "ABC News (Australien)",
-      "titel": "Electrolux customers exposed in latest credit card skimming attack",
-      "url": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006",
-      "zeit": "2026-12-25T07:14:00+01:00"
+      "name": "Cyber Security Agency of Singapore",
+      "titel": "Joint Advisory by SPF and CSA on the Use of Agentic Offensive Frameworks Such as ARTEX",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/",
+      "zeit": "2026-12-27"
     }
   ]
 }
