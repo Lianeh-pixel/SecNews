@@ -1,0 +1,233 @@
+{
+  "datum": "2026-12-29",
+  "erstellt": "2026-12-29T06:45:40+01:00",
+  "art": "Schwachstelle",
+  "thema": "Halo2Shell (CVE-2026-160777): Kritische Lücke in HaloPSA wird auf selbst betriebenen Servern angegriffen",
+  "kurz": "Angreifer nutzen eine kritische Lücke in HaloPSA aus, einer Verwaltungssoftware vieler IT-Dienstleister. Ohne Anmeldung können sie Administratorrechte erlangen und im schlimmsten Fall den ganzen Windows-Server übernehmen. Die Cloud-Version ist bereits abgesichert, wer HaloPSA selbst betreibt, muss sofort aktualisieren und nach Einbruchsspuren suchen.",
+  "fakten": [
+    {
+      "k": "CVE",
+      "v": "CVE-2026-160777"
+    },
+    {
+      "k": "CVSS",
+      "v": "9,8 (v3.1), kritisch"
+    },
+    {
+      "k": "Betrifft",
+      "v": "HaloPSA vor 2.250.115, Beta vor 2.264.9"
+    },
+    {
+      "k": "Patch",
+      "v": "2.250.115 (stabil), 2.264.9 (Beta)"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Am 27. Dezember gegen 21:35 Uhr deutscher Zeit veröffentlichte der Sicherheitsforscher Sean Bales eine funktionierende Angriffskette für HaloPSA, bevor es ein Update gab. Der Hersteller Halo nahm rund zwei Stunden später alle von ihm gehosteten Instanzen vom Netz. Am Morgen des 28. Dezember waren sie abgesichert und wieder erreichbar, zugleich erschienen Updates für selbst betriebene Server. Gut zwei Stunden danach beobachtete die Sicherheitsfirma Huntress erste Angriffe: 223 Anfragen von drei IP-Adressen gegen eine Organisation, die das Update noch nicht installiert hatte. Der Angriff wurde eingedämmt, Hinweise auf gestartete Programme fand Huntress nicht. Halo bestätigt eine begrenzte Ausnutzung bei selbst betriebenen Servern und sieht keine Anzeichen für einen Einbruch in die Cloud-Version.",
+      "q": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "PSA-Software",
+          "text": "Professional Services Automation: Damit verwalten IT-Dienstleister Tickets, Kunden und Abrechnung. Oft sind dort auch Zugänge zu Kundensystemen hinterlegt."
+        },
+        {
+          "wort": "Managed Service Provider (MSP)",
+          "text": "Ein Dienstleister, der die IT vieler Firmen aus der Ferne betreut. Wird er gehackt, sind möglicherweise auch seine Kunden gefährdet."
+        },
+        {
+          "wort": "Zero-Day",
+          "text": "Eine Schwachstelle, die bekannt oder ausgenutzt wird, bevor der Hersteller ein Update bereitstellt. Verteidiger haben also null Tage Vorlauf."
+        },
+        {
+          "wort": "Authentication Bypass",
+          "text": "Ein Fehler, durch den sich die Anmeldung umgehen lässt. Der Angreifer braucht dann weder Benutzernamen noch Passwort."
+        },
+        {
+          "wort": "SQL-Injection",
+          "text": "Eigene Datenbankbefehle werden in eine Anwendung eingeschleust. So lassen sich Daten lesen, ändern oder neue Einträge anlegen."
+        },
+        {
+          "wort": "SeImpersonatePrivilege",
+          "text": "Ein Windows-Recht, mit dem ein Dienst im Namen eines anderen Benutzers handeln darf. Angreifer missbrauchen es, um von einem Dienstkonto zu SYSTEM aufzusteigen, dem mächtigsten lokalen Konto."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Anmeldung umgehen: Der Angreifer schickt ohne Konto eine Anfrage an die Ticket-Schnittstelle /api/Tickets und gibt sie als Import aus Slack aus. HaloPSA behandelt sie deshalb als vertrauenswürdig.",
+          "q": [
+            1,
+            4
+          ]
+        },
+        {
+          "t": "SQL einschleusen: In der Anfrage steckt ein eigener Datenbankbefehl. Er läuft mit den Rechten, die HaloPSA in der Datenbank hat.",
+          "q": [
+            1,
+            4
+          ]
+        },
+        {
+          "t": "Administrator werden: Über die Datenbank entsteht ein API-Schlüssel mit Administratorrechten. Auf Wunsch wird auch das Passwort eines Administrators zurückgesetzt.",
+          "q": [
+            1,
+            4
+          ]
+        },
+        {
+          "t": "Dateien ablegen: Skripte und Hilfsprogramme gelangen über die E-Mail-Ablage auf den Server.",
+          "q": [
+            1,
+            5
+          ]
+        },
+        {
+          "t": "Code ausführen: Die Vorschau einer manipulierten E-Mail-Vorlage startet das mitgelieferte Programm wkhtmltoimage. Ein Speicherfehler in dessen veralteter Browser-Engine führt zur Codeausführung.",
+          "q": [
+            1,
+            5
+          ]
+        },
+        {
+          "t": "Rechte ausweiten: Durch Missbrauch von SeImpersonatePrivilege erreicht der Angreifer SYSTEM-Rechte und öffnet eine Reverse Shell, also eine Verbindung vom Server zu ihm. Dieser Schritt hängt von der Konfiguration des Servers ab.",
+          "q": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "t": "Spuren verwischen: Zum Schluss löscht das Werkzeug die abgelegten Dateien.",
+          "q": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Betroffen sind alle selbst betriebenen HaloPSA-Server vor Version 2.250.115 (stabil) beziehungsweise 2.264.9 (Beta). Die von Halo gehosteten Instanzen wurden vom Hersteller aktualisiert. Besonders heikel ist die Lücke für IT-Dienstleister: Tickets und Schnittstellen können Zugangsdaten für Microsoft 365 oder Fernwartungssysteme enthalten, sodass ein Einbruch auch deren Kunden treffen kann.",
+      "q": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Vom Netz nehmen: Ungepatchte Server offline schalten, auch Testsysteme, bis das Update installiert ist.",
+          "q": [
+            1,
+            5
+          ]
+        },
+        {
+          "t": "Beweise sichern: Vor dem Update IIS-Protokolle und SentItems-Ordner kopieren und die Datenbank sichern, weil das Update Spuren überschreiben kann.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Aktualisieren: Version 2.250.115 (stabil) oder 2.264.9 (Beta) installieren.",
+          "q": [
+            0,
+            2
+          ]
+        },
+        {
+          "t": "Nur als Notlösung: POST-Anfragen an /api/tickets und /api/kbarticle/vote per Web Application Firewall blockieren. Das ersetzt kein Update.",
+          "q": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "t": "Nach Spuren suchen: Auf den User-Agent „Halo2Shell“, unbekannte API-Anwendungen mit „HALOPSA-OP-“ im Namen und ausgehende Verbindungen zu TCP-Port 4444 achten. Auch bereits aktualisierte Server prüfen, denn ein Update entfernt keinen Angreifer, der schon im System ist.",
+          "q": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Bei Verdacht: Server isolieren und alle in HaloPSA gespeicherten Passwörter, API-Schlüssel und Geheimnisse austauschen.",
+          "q": [
+            1
+          ]
+        },
+        {
+          "t": "Anonyme Zugriffe abschalten: Für Kundenportal, Wissensdatenbank und Freigaben eine Anmeldung verlangen.",
+          "q": [
+            1,
+            5
+          ]
+        },
+        {
+          "t": "Kunden von IT-Dienstleistern: Nachfragen, ob der Anbieter HaloPSA selbst betreibt, und ungewöhnliche Bitten telefonisch bestätigen lassen.",
+          "q": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "CEH v13 Modul 15 (SQL Injection): Datenbankbefehle über eine Eingabe einschleusen. Modul 14 (Hacking Web Applications): unsichere Schnittstellen und umgangene Anmeldung. Modul 13 (Hacking Web Servers): Angriffe auf IIS und Schutz durch Patch-Management. Modul 6 (System Hacking): Rechteausweitung, Reverse Shell und Spurenbeseitigung. Merkhilfe: Mehrere Schwächen hintereinander heißen Exploit-Kette; schon das Schließen des ersten Glieds stoppt diesen Weg. Typische Prüfungsfrage: „Ein Angreifer hat Zugriff auf ein Windows-Dienstkonto und verschafft sich damit SYSTEM-Rechte. Wie heißt diese Technik?“ Antwort: vertikale Rechteausweitung (Vertical Privilege Escalation).",
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "The Hacker News",
+      "titel": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "zeit": "2026-12-29"
+    },
+    {
+      "name": "Huntress",
+      "titel": "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+      "zeit": "2026-12-27"
+    },
+    {
+      "name": "Halo",
+      "titel": "Checking for a Halo2Shell exploit",
+      "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+      "zeit": "2026-12-28"
+    },
+    {
+      "name": "The Hacker News",
+      "titel": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "zeit": "2026-12-28"
+    },
+    {
+      "name": "NotCVE (CVE-Datenbank)",
+      "titel": "CVE-2026-160777 - HaloPSA < 2.250.115 and Beta < 2.264.9 Unauthenticated Authentication Bypass via Slack Import in /api/Tickets",
+      "url": "https://notcve.org/cve/CVE-2026-160777",
+      "zeit": "2026-12-28"
+    },
+    {
+      "name": "Bitdefender",
+      "titel": "Halo2Shell: A New Threat to the Managed Service Supply Chain",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/halo2shell-managed-service-supply-chain-threat",
+      "zeit": "2026-12-28"
+    }
+  ]
+}

@@ -1,66 +1,63 @@
 {
-  "datum": "2026-12-28",
-  "erstellt": "2026-12-28T06:46:27+01:00",
-  "art": "Vorfall",
-  "thema": "Singapur: Behörden führen Serie von Datenlecks auf KI-Angriffswerkzeuge wie ARTEX zurück",
-  "kurz": "Polizei und Cybersicherheitsbehörde in Singapur haben bestätigt, dass bei der jüngsten Serie von Datenlecks KI-gestützte Angriffswerkzeuge wie ARTEX eingesetzt wurden. Allein beim Gesundheitsverbund NHG Health waren persönliche Daten von rund 1,1 Millionen Menschen zugänglich, auch dort wird ein KI-gestützter Angriff vermutet. Solche Werkzeuge automatisieren viele Angriffsschritte, deshalb müssen Organisationen Lücken und offenliegende Zugangsdaten deutlich schneller beseitigen.",
+  "datum": "2026-12-29",
+  "erstellt": "2026-12-29T06:45:40+01:00",
+  "art": "Schwachstelle",
+  "thema": "Halo2Shell (CVE-2026-160777): Kritische Lücke in HaloPSA wird auf selbst betriebenen Servern angegriffen",
+  "kurz": "Angreifer nutzen eine kritische Lücke in HaloPSA aus, einer Verwaltungssoftware vieler IT-Dienstleister. Ohne Anmeldung können sie Administratorrechte erlangen und im schlimmsten Fall den ganzen Windows-Server übernehmen. Die Cloud-Version ist bereits abgesichert, wer HaloPSA selbst betreibt, muss sofort aktualisieren und nach Einbruchsspuren suchen.",
   "fakten": [
     {
-      "k": "Betroffen",
-      "v": "NHG Health, MoneyMax, Koufu, Aspial Lifestyle u. a."
+      "k": "CVE",
+      "v": "CVE-2026-160777"
     },
     {
-      "k": "Umfang",
-      "v": "NHG Health: rund 1,1 Mio. Personen"
+      "k": "CVSS",
+      "v": "9,8 (v3.1), kritisch"
     },
     {
-      "k": "Werkzeuge",
-      "v": "ARTEX, CyberStrikeAI, Cairn"
+      "k": "Betrifft",
+      "v": "HaloPSA vor 2.250.115, Beta vor 2.264.9"
     },
     {
-      "k": "Status",
-      "v": "Verdächtige identifiziert, Ermittlungen laufen"
+      "k": "Patch",
+      "v": "2.250.115 (stabil), 2.264.9 (Beta)"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Am 27. Dezember erklärten die Polizei und die Cyber Security Agency (CSA) von Singapur gemeinsam, dass Täter aus dem Ausland bei den jüngsten Datenlecks KI-Werkzeuge verwendet haben. In bestimmten Fällen wurden Schwachstellen mit ARTEX ausgenutzt. Einige Personen mit möglicher Verbindung zu einzelnen Angriffen sind identifiziert, ausländische Behörden wurden um Hilfe gebeten. Bereits am 23. Dezember hatte die CSA die nationale Warnstufe angehoben. Der größte zuletzt gemeldete Fall betrifft NHG Health. Ob dort ARTEX im Spiel war, haben die Behörden nicht gesagt; der Gesundheitsminister vermutet einen opportunistischen Angriff mit KI-Werkzeugen.",
+      "text": "Am 27. Dezember gegen 21:35 Uhr deutscher Zeit veröffentlichte der Sicherheitsforscher Sean Bales eine funktionierende Angriffskette für HaloPSA, bevor es ein Update gab. Der Hersteller Halo nahm rund zwei Stunden später alle von ihm gehosteten Instanzen vom Netz. Am Morgen des 28. Dezember waren sie abgesichert und wieder erreichbar, zugleich erschienen Updates für selbst betriebene Server. Gut zwei Stunden danach beobachtete die Sicherheitsfirma Huntress erste Angriffe: 223 Anfragen von drei IP-Adressen gegen eine Organisation, die das Update noch nicht installiert hatte. Der Angriff wurde eingedämmt, Hinweise auf gestartete Programme fand Huntress nicht. Halo bestätigt eine begrenzte Ausnutzung bei selbst betriebenen Servern und sieht keine Anzeichen für einen Einbruch in die Cloud-Version.",
       "q": [
         0,
         1,
-        2,
-        3,
-        4,
-        6
+        3
       ]
     },
     {
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "Agentic Offensive Framework (AOF)",
-          "text": "Software, die KI-Modelle mit Sicherheitswerkzeugen verbindet und Angriffsschritte weitgehend selbstständig plant und ausführt. Die meisten wurden für erlaubte Sicherheitstests entwickelt."
+          "wort": "PSA-Software",
+          "text": "Professional Services Automation: Damit verwalten IT-Dienstleister Tickets, Kunden und Abrechnung. Oft sind dort auch Zugänge zu Kundensystemen hinterlegt."
         },
         {
-          "wort": "KI-Agent",
-          "text": "Ein KI-Programm, das nicht nur antwortet, sondern ein Ziel verfolgt: Es wählt Werkzeuge, führt Befehle aus und passt sein Vorgehen an die Ergebnisse an."
+          "wort": "Managed Service Provider (MSP)",
+          "text": "Ein Dienstleister, der die IT vieler Firmen aus der Ferne betreut. Wird er gehackt, sind möglicherweise auch seine Kunden gefährdet."
         },
         {
-          "wort": "Penetrationstest",
-          "text": "Ein beauftragter Angriff auf eigene Systeme, um Lücken zu finden. Ohne schriftliche Erlaubnis des Betreibers ist dasselbe Vorgehen strafbar."
+          "wort": "Zero-Day",
+          "text": "Eine Schwachstelle, die bekannt oder ausgenutzt wird, bevor der Hersteller ein Update bereitstellt. Verteidiger haben also null Tage Vorlauf."
         },
         {
-          "wort": "Dual Use",
-          "text": "Technik, die sich für Verteidigung und Angriff gleichermaßen eignet. Beispiele sind Nmap, Metasploit und nun auch KI-Frameworks."
+          "wort": "Authentication Bypass",
+          "text": "Ein Fehler, durch den sich die Anmeldung umgehen lässt. Der Angreifer braucht dann weder Benutzernamen noch Passwort."
         },
         {
-          "wort": "Sitzungsschlüssel (Session Key)",
-          "text": "Ein geheimer Wert, der eine Sitzung absichert oder einen angemeldeten Zugriff ausweist. Wer ihn missbraucht, wirkt für das System oft wie ein berechtigter Nutzer."
+          "wort": "SQL-Injection",
+          "text": "Eigene Datenbankbefehle werden in eine Anwendung eingeschleust. So lassen sich Daten lesen, ändern oder neue Einträge anlegen."
         },
         {
-          "wort": "CRM-System",
-          "text": "Eine Datenbank zur Verwaltung von Kunden- oder Patientenkontakten. Sie enthält viele persönliche Daten und ist deshalb ein lohnendes Ziel."
+          "wort": "SeImpersonatePrivilege",
+          "text": "Ein Windows-Recht, mit dem ein Dienst im Namen eines anderen Benutzers handeln darf. Angreifer missbrauchen es, um von einem Dienstkonto zu SYSTEM aufzusteigen, dem mächtigsten lokalen Konto."
         }
       ]
     },
@@ -68,49 +65,61 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Zielvorgabe: Bei ARTEX legt ein Mensch das Ziel fest. Ein Hauptagent verteilt die Arbeit, Planungsagenten zerlegen sie in Aufgaben und wählen passende Werkzeuge.",
+          "t": "Anmeldung umgehen: Der Angreifer schickt ohne Konto eine Anfrage an die Ticket-Schnittstelle /api/Tickets und gibt sie als Import aus Slack aus. HaloPSA behandelt sie deshalb als vertrauenswürdig.",
           "q": [
-            5
+            1,
+            4
           ]
         },
         {
-          "t": "Aufklärung: Ausführende Agenten suchen automatisch nach erreichbaren Systemen, Schwachstellen und Fehlkonfigurationen. Mehrere Aufgaben laufen gleichzeitig.",
+          "t": "SQL einschleusen: In der Anfrage steckt ein eigener Datenbankbefehl. Er läuft mit den Rechten, die HaloPSA in der Datenbank hat.",
+          "q": [
+            1,
+            4
+          ]
+        },
+        {
+          "t": "Administrator werden: Über die Datenbank entsteht ein API-Schlüssel mit Administratorrechten. Auf Wunsch wird auch das Passwort eines Administrators zurückgesetzt.",
+          "q": [
+            1,
+            4
+          ]
+        },
+        {
+          "t": "Dateien ablegen: Skripte und Hilfsprogramme gelangen über die E-Mail-Ablage auf den Server.",
           "q": [
             1,
             5
           ]
         },
         {
-          "t": "Einstieg: Genutzt werden offenliegende Zugangsdaten, falsch konfigurierte Systeme sowie schlecht gesicherte Webanwendungen und Schnittstellen (APIs).",
+          "t": "Code ausführen: Die Vorschau einer manipulierten E-Mail-Vorlage startet das mitgelieferte Programm wkhtmltoimage. Ein Speicherfehler in dessen veralteter Browser-Engine führt zur Codeausführung.",
           "q": [
-            0
-          ]
-        },
-        {
-          "t": "Anpassung: Alle Funde landen in einem gemeinsamen Speicher. Die Agenten bewerten sie, ändern den Plan und bauen auf den Ergebnissen der anderen auf.",
-          "q": [
+            1,
             5
           ]
         },
         {
-          "t": "Ausbreitung und Datenabfluss: Die Werkzeuge können auch die Bewegung im Netzwerk und das Abziehen von Daten automatisieren, und das bei mehreren Organisationen zugleich.",
+          "t": "Rechte ausweiten: Durch Missbrauch von SeImpersonatePrivilege erreicht der Angreifer SYSTEM-Rechte und öffnet eine Reverse Shell, also eine Verbindung vom Server zu ihm. Dieser Schritt hängt von der Konfiguration des Servers ab.",
           "q": [
-            0
+            1,
+            3,
+            5
           ]
         },
         {
-          "t": "Fall NHG Health: Zwischen August und September griffen Unbekannte dreimal über eine Umfrage-Anwendung im Internet auf das CRM-System zu. Dabei wurde ein Sitzungsschlüssel missbraucht, sodass die Zugriffe kaum von berechtigten zu unterscheiden waren. Entdeckt wurden sie erst am 22. Dezember.",
+          "t": "Spuren verwischen: Zum Schluss löscht das Werkzeug die abgelegten Dateien.",
           "q": [
-            2,
-            3
+            1
           ]
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Bei NHG Health waren Namen, Kontaktdaten, Ausweisnummern, Alter und Verwaltungscodes zu chronischen Krankheiten zugänglich. Krankenakten und Finanzdaten liegen in getrennten Systemen und waren nicht betroffen. Laut Gesundheitsminister gab es bis zum 24. Dezember keinen Beleg dafür, dass Daten verändert oder heruntergeladen wurden, und keine Lösegeldforderung. Im vergangenen Monat meldeten auch MoneyMax, Koufu und Aspial Lifestyle Datenlecks. ARTEX ist zudem nicht nur in Singapur ein Thema: CrowdStrike zählt allein bei der Gruppe VAPOR PANDA rund 290 angegriffene Organisationen in fast 60 Ländern und Gebieten (Stand 10. Dezember).",
+      "text": "Betroffen sind alle selbst betriebenen HaloPSA-Server vor Version 2.250.115 (stabil) beziehungsweise 2.264.9 (Beta). Die von Halo gehosteten Instanzen wurden vom Hersteller aktualisiert. Besonders heikel ist die Lücke für IT-Dienstleister: Tickets und Schnittstellen können Zugangsdaten für Microsoft 365 oder Fernwartungssysteme enthalten, sodass ein Einbruch auch deren Kunden treffen kann.",
       "q": [
+        0,
         1,
         2,
         3,
@@ -121,114 +130,104 @@
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Zugänge absichern: Mehrfaktor-Authentifizierung erzwingen und Anmeldeseiten mit CAPTCHA oder einer Begrenzung der Versuche (Rate Limiting) schützen.",
+          "t": "Vom Netz nehmen: Ungepatchte Server offline schalten, auch Testsysteme, bis das Update installiert ist.",
           "q": [
-            0
-          ]
-        },
-        {
-          "t": "Angriffsfläche verkleinern: Systeme vom Internet trennen, die dort nicht erreichbar sein müssen.",
-          "q": [
-            0,
-            1
-          ]
-        },
-        {
-          "t": "Schnell patchen: Kritische Lücken sofort schließen. Geht das nicht, den Zugriff einschränken, unwichtige Dienste abschalten oder das System vom Netz nehmen.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Geheimnisse austauschen: Offengelegte Passwörter, API-Schlüssel und Zugriffstoken widerrufen und ersetzen.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Selbst suchen: Eigene Systeme regelmäßig auf Schwachstellen prüfen, bevor Angreifer sie finden.",
-          "q": [
-            0,
-            1
-          ]
-        },
-        {
-          "t": "Verhalten überwachen: Auf massenhafte Scans, gleichförmige Wiederholungen, Password Spraying und sehr schnelle Abläufe achten. Bekannte Dateinamen und Hashes reichen bei KI-erzeugten Werkzeugen nicht aus.",
-          "q": [
+            1,
             5
           ]
         },
         {
-          "t": "Protokolle auswerten: Logs lange genug aufbewahren und regelmäßig prüfen. Bei NHG Health wurden die Zugriffe erst durch die nachträgliche Auswertung älterer Logs sichtbar.",
+          "t": "Beweise sichern: Vor dem Update IIS-Protokolle und SentItems-Ordner kopieren und die Datenbank sichern, weil das Update Spuren überschreiben kann.",
           "q": [
             2
-          ],
-          "e": true
+          ]
         },
         {
-          "t": "Sicherungen: Kritische Daten offline und getrennt vom Netzwerk sichern.",
+          "t": "Aktualisieren: Version 2.250.115 (stabil) oder 2.264.9 (Beta) installieren.",
           "q": [
             0,
+            2
+          ]
+        },
+        {
+          "t": "Nur als Notlösung: POST-Anfragen an /api/tickets und /api/kbarticle/vote per Web Application Firewall blockieren. Das ersetzt kein Update.",
+          "q": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "t": "Nach Spuren suchen: Auf den User-Agent „Halo2Shell“, unbekannte API-Anwendungen mit „HALOPSA-OP-“ im Namen und ausgehende Verbindungen zu TCP-Port 4444 achten. Auch bereits aktualisierte Server prüfen, denn ein Update entfernt keinen Angreifer, der schon im System ist.",
+          "q": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Bei Verdacht: Server isolieren und alle in HaloPSA gespeicherten Passwörter, API-Schlüssel und Geheimnisse austauschen.",
+          "q": [
             1
           ]
         },
         {
-          "t": "Betroffene: Anrufern nicht vertrauen, nur weil sie persönliche Daten kennen. Kontakte über die offizielle Website prüfen.",
+          "t": "Anonyme Zugriffe abschalten: Für Kundenportal, Wissensdatenbank und Freigaben eine Anmeldung verlangen.",
           "q": [
-            0,
-            3
+            1,
+            5
+          ]
+        },
+        {
+          "t": "Kunden von IT-Dienstleistern: Nachfragen, ob der Anbieter HaloPSA selbst betreibt, und ungewöhnliche Bitten telefonisch bestätigen lassen.",
+          "q": [
+            1
           ]
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 1 (Introduction to Ethical Hacking): Phasen eines Angriffs, KI-gestütztes Hacking und der Unterschied zwischen erlaubtem Test und Straftat. Modul 3 (Scanning Networks) und Modul 5 (Vulnerability Analysis): automatisierte Suche nach Diensten und Lücken. Modul 11 (Session Hijacking): Missbrauch von Sitzungsschlüsseln. Modul 14 (Hacking Web Applications): Angriffe auf Webanwendungen und APIs. Merkhilfe: KI erfindet hier keine neuen Phasen, sie durchläuft die bekannten nur schneller und parallel. Typische Prüfungsfrage: „Ein Angreifer verwendet einen gültigen Sitzungsschlüssel eines anderen Nutzers, um ohne Passwort auf eine Webanwendung zuzugreifen. Wie heißt dieser Angriff?“ Antwort: Session Hijacking.",
+      "text": "CEH v13 Modul 15 (SQL Injection): Datenbankbefehle über eine Eingabe einschleusen. Modul 14 (Hacking Web Applications): unsichere Schnittstellen und umgangene Anmeldung. Modul 13 (Hacking Web Servers): Angriffe auf IIS und Schutz durch Patch-Management. Modul 6 (System Hacking): Rechteausweitung, Reverse Shell und Spurenbeseitigung. Merkhilfe: Mehrere Schwächen hintereinander heißen Exploit-Kette; schon das Schließen des ersten Glieds stoppt diesen Weg. Typische Prüfungsfrage: „Ein Angreifer hat Zugriff auf ein Windows-Dienstkonto und verschafft sich damit SYSTEM-Rechte. Wie heißt diese Technik?“ Antwort: vertikale Rechteausweitung (Vertical Privilege Escalation).",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "The Straits Times (via Stomp)",
-      "titel": "Recent data breaches involved use of AI tools such as Artex by suspects overseas: Police, CSA",
-      "url": "https://www.stomp.sg/trending-now/recent-data-breaches-involved-use-ai-tools-such-artex-suspects-overseas-police-csa",
-      "zeit": "2026-12-28T03:52:00+01:00"
+      "name": "The Hacker News",
+      "titel": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "zeit": "2026-12-29"
     },
     {
-      "name": "Malay Mail",
-      "titel": "AI tools used in recent Singapore data breaches; police identify linked suspects",
-      "url": "https://www.malaymail.com/news/singapore/2026/12/27/ai-tools-used-in-recent-singapore-data-breaches-police-identify-linked-suspects/248657",
-      "zeit": "2026-12-27T09:50:00+01:00"
-    },
-    {
-      "name": "BleepingComputer",
-      "titel": "Singapore healthcare data breach impacts 1.1 million people",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "zeit": "2026-12-24"
-    },
-    {
-      "name": "The Star / The Straits Times",
-      "titel": "Personal information of 1.1 million people accessed in NHG Health cyberbreach",
-      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/25/personal-information-of-11-million-people-accessed-in-nhg-health-cyberbreach",
-      "zeit": "2026-12-25T08:30:00+01:00"
-    },
-    {
-      "name": "Mothership",
-      "titel": "S'pore's cyber threat alert level raised to heightened state after recent breaches",
-      "url": "https://mothership.sg/2026/12/cybersecurity-raise-level-heightened/",
-      "zeit": "2026-12-23T07:00:00+01:00"
-    },
-    {
-      "name": "CrowdStrike",
-      "titel": "What Is ARTEX?",
-      "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/",
-      "zeit": "2026-12-16"
-    },
-    {
-      "name": "Cyber Security Agency of Singapore",
-      "titel": "Joint Advisory by SPF and CSA on the Use of Agentic Offensive Frameworks Such as ARTEX",
-      "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/",
+      "name": "Huntress",
+      "titel": "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
       "zeit": "2026-12-27"
+    },
+    {
+      "name": "Halo",
+      "titel": "Checking for a Halo2Shell exploit",
+      "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+      "zeit": "2026-12-28"
+    },
+    {
+      "name": "The Hacker News",
+      "titel": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "zeit": "2026-12-28"
+    },
+    {
+      "name": "NotCVE (CVE-Datenbank)",
+      "titel": "CVE-2026-160777 - HaloPSA < 2.250.115 and Beta < 2.264.9 Unauthenticated Authentication Bypass via Slack Import in /api/Tickets",
+      "url": "https://notcve.org/cve/CVE-2026-160777",
+      "zeit": "2026-12-28"
+    },
+    {
+      "name": "Bitdefender",
+      "titel": "Halo2Shell: A New Threat to the Managed Service Supply Chain",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/halo2shell-managed-service-supply-chain-threat",
+      "zeit": "2026-12-28"
     }
   ]
 }
