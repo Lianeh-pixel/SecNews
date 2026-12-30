@@ -1,34 +1,35 @@
 {
-  "datum": "2026-12-29",
-  "erstellt": "2026-12-29T06:45:40+01:00",
-  "art": "Schwachstelle",
-  "thema": "Halo2Shell (CVE-2026-160777): Kritische Lücke in HaloPSA wird auf selbst betriebenen Servern angegriffen",
-  "kurz": "Angreifer nutzen eine kritische Lücke in HaloPSA aus, einer Verwaltungssoftware vieler IT-Dienstleister. Ohne Anmeldung können sie Administratorrechte erlangen und im schlimmsten Fall den ganzen Windows-Server übernehmen. Die Cloud-Version ist bereits abgesichert, wer HaloPSA selbst betreibt, muss sofort aktualisieren und nach Einbruchsspuren suchen.",
+  "datum": "2026-12-30",
+  "erstellt": "2026-12-30T06:46:00+01:00",
+  "art": "Vorfall",
+  "thema": "Google: Angreifer kopiert Code von zwei Gemini-4-Modellen aus einer Cloud-Testumgebung",
+  "kurz": "Ein Angreifer ist an Heiligabend und am ersten Weihnachtstag in eine Testumgebung von Google eingedrungen und hat Code der KI-Modelle Gemini 4 Hydrogen und Gemini 4 Carbon kopiert. Der Weg führte über eine Schwachstelle im Zusammenhang mit den Zugangsdaten eines Mitarbeiterkontos. Hinweise auf einen Zugriff auf Kunden- oder Nutzerdaten gibt es laut Google nicht, offen ist aber, ob auch die Modellgewichte gestohlen wurden.",
   "fakten": [
     {
-      "k": "CVE",
-      "v": "CVE-2026-160777"
+      "k": "Ziel",
+      "v": "Cloud-Testumgebung von Google"
     },
     {
-      "k": "CVSS",
-      "v": "9,8 (v3.1), kritisch"
+      "k": "Zeitraum",
+      "v": "24. und 25. Dezember 2026"
     },
     {
-      "k": "Betrifft",
-      "v": "HaloPSA vor 2.250.115, Beta vor 2.264.9"
+      "k": "Gestohlen",
+      "v": "Code von Gemini 4 Hydrogen und Carbon"
     },
     {
-      "k": "Patch",
-      "v": "2.250.115 (stabil), 2.264.9 (Beta)"
+      "k": "Täter",
+      "v": "Unbekannt, Ermittlungen laufen"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Am 27. Dezember gegen 21:35 Uhr deutscher Zeit veröffentlichte der Sicherheitsforscher Sean Bales eine funktionierende Angriffskette für HaloPSA, bevor es ein Update gab. Der Hersteller Halo nahm rund zwei Stunden später alle von ihm gehosteten Instanzen vom Netz. Am Morgen des 28. Dezember waren sie abgesichert und wieder erreichbar, zugleich erschienen Updates für selbst betriebene Server. Gut zwei Stunden danach beobachtete die Sicherheitsfirma Huntress erste Angriffe: 223 Anfragen von drei IP-Adressen gegen eine Organisation, die das Update noch nicht installiert hatte. Der Angriff wurde eingedämmt, Hinweise auf gestartete Programme fand Huntress nicht. Halo bestätigt eine begrenzte Ausnutzung bei selbst betriebenen Servern und sieht keine Anzeichen für einen Einbruch in die Cloud-Version.",
+      "text": "Google hat den Vorfall am 29. Dezember in einem Blogbeitrag öffentlich gemacht. Der Mutterkonzern Alphabet meldete ihn am selben Tag der US-Börsenaufsicht SEC als wesentlichen Cybersicherheitsvorfall. Nach Angaben des Unternehmens haben die Sicherheitsteams den Zugang des Angreifers gesperrt, die Produkte laufen normal weiter. Google arbeitet mit Strafverfolgungsbehörden zusammen, um den Täter zu finden. Wie viel Code kopiert wurde, wie die Schwachstelle genau aussah und ob Modellgewichte dabei waren, hat Google nicht mitgeteilt. Ein von Reuters befragter Fachmann hält den Fall für den ersten öffentlich bekannten Codediebstahl bei einem führenden KI-Unternehmen.",
       "q": [
         0,
         1,
+        2,
         3
       ]
     },
@@ -36,28 +37,28 @@
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "PSA-Software",
-          "text": "Professional Services Automation: Damit verwalten IT-Dienstleister Tickets, Kunden und Abrechnung. Oft sind dort auch Zugänge zu Kundensystemen hinterlegt."
+          "wort": "Exfiltration",
+          "text": "Das unbemerkte Kopieren und Abtransportieren von Daten aus einem fremden System. Die Originale bleiben dabei meist unverändert, deshalb fällt der Diebstahl oft spät auf."
         },
         {
-          "wort": "Managed Service Provider (MSP)",
-          "text": "Ein Dienstleister, der die IT vieler Firmen aus der Ferne betreut. Wird er gehackt, sind möglicherweise auch seine Kunden gefährdet."
+          "wort": "Modellgewichte",
+          "text": "Die Zahlenwerte, die ein KI-Modell beim Training gelernt hat. Wer sie besitzt und genug Rechenleistung hat, kann das Modell selbst betreiben und Schutzfunktionen leichter entfernen."
         },
         {
-          "wort": "Zero-Day",
-          "text": "Eine Schwachstelle, die bekannt oder ausgenutzt wird, bevor der Hersteller ein Update bereitstellt. Verteidiger haben also null Tage Vorlauf."
+          "wort": "Modellcode",
+          "text": "Die Programme rund um das Modell, zum Beispiel für Aufbau, Training oder Betrieb. Code allein ergibt noch kein fertiges, trainiertes Modell."
         },
         {
-          "wort": "Authentication Bypass",
-          "text": "Ein Fehler, durch den sich die Anmeldung umgehen lässt. Der Angreifer braucht dann weder Benutzernamen noch Passwort."
+          "wort": "Inferenz",
+          "text": "Der laufende Betrieb eines fertig trainierten Modells: Es bekommt eine Eingabe und berechnet eine Antwort."
         },
         {
-          "wort": "SQL-Injection",
-          "text": "Eigene Datenbankbefehle werden in eine Anwendung eingeschleust. So lassen sich Daten lesen, ändern oder neue Einträge anlegen."
+          "wort": "Testumgebung",
+          "text": "Ein vom Produktivbetrieb getrenntes System zum Ausprobieren. Testumgebungen sind oft schwächer geschützt, enthalten aber manchmal ebenso wertvolle Daten."
         },
         {
-          "wort": "SeImpersonatePrivilege",
-          "text": "Ein Windows-Recht, mit dem ein Dienst im Namen eines anderen Benutzers handeln darf. Angreifer missbrauchen es, um von einem Dienstkonto zu SYSTEM aufzusteigen, dem mächtigsten lokalen Konto."
+          "wort": "Form 8-K, Punkt 1.05",
+          "text": "Pflichtmeldung börsennotierter Unternehmen in den USA. Stuft ein Unternehmen einen Cybervorfall als wesentlich ein, muss es ihn in der Regel innerhalb von vier Geschäftstagen melden."
         }
       ]
     },
@@ -65,169 +66,160 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Anmeldung umgehen: Der Angreifer schickt ohne Konto eine Anfrage an die Ticket-Schnittstelle /api/Tickets und gibt sie als Import aus Slack aus. HaloPSA behandelt sie deshalb als vertrauenswürdig.",
+          "t": "Zugang: Der Angreifer nutzt eine Schwachstelle aus, die mit den Zugangsdaten eines Mitarbeiters zusammenhängt. Mehr zur Technik verrät Google nicht.",
           "q": [
+            0,
             1,
-            4
+            3
           ]
         },
         {
-          "t": "SQL einschleusen: In der Anfrage steckt ein eigener Datenbankbefehl. Er läuft mit den Rechten, die HaloPSA in der Datenbank hat.",
+          "t": "Eindringen: Damit gelangt er in eine eigenständige Cloud-Testumgebung, in der Gemini-Modelle liegen.",
           "q": [
-            1,
-            4
-          ]
-        },
-        {
-          "t": "Administrator werden: Über die Datenbank entsteht ein API-Schlüssel mit Administratorrechten. Auf Wunsch wird auch das Passwort eines Administrators zurückgesetzt.",
-          "q": [
-            1,
-            4
-          ]
-        },
-        {
-          "t": "Dateien ablegen: Skripte und Hilfsprogramme gelangen über die E-Mail-Ablage auf den Server.",
-          "q": [
-            1,
-            5
-          ]
-        },
-        {
-          "t": "Code ausführen: Die Vorschau einer manipulierten E-Mail-Vorlage startet das mitgelieferte Programm wkhtmltoimage. Ein Speicherfehler in dessen veralteter Browser-Engine führt zur Codeausführung.",
-          "q": [
-            1,
-            5
-          ]
-        },
-        {
-          "t": "Rechte ausweiten: Durch Missbrauch von SeImpersonatePrivilege erreicht der Angreifer SYSTEM-Rechte und öffnet eine Reverse Shell, also eine Verbindung vom Server zu ihm. Dieser Schritt hängt von der Konfiguration des Servers ab.",
-          "q": [
-            1,
-            3,
-            5
-          ]
-        },
-        {
-          "t": "Spuren verwischen: Zum Schluss löscht das Werkzeug die abgelegten Dateien.",
-          "q": [
+            0,
             1
           ]
+        },
+        {
+          "t": "Exfiltration: Am 24. und 25. Dezember kopiert er Code von Gemini 4 Hydrogen und Gemini 4 Carbon.",
+          "q": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Eindämmung: Googles Sicherheitsteams sperren den Zugang zur Testumgebung.",
+          "q": [
+            0,
+            1
+          ]
+        },
+        {
+          "t": "Aufklärung des Falls: Google findet nach eigenen Angaben keine Hinweise auf veränderte Modelle, Beteiligung von Mitarbeitern oder Zugriff auf weitere Modelle. Behörden sind eingeschaltet.",
+          "q": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "t": "Zeitpunkt: Der Angriff fiel auf die Feiertage. Dann sind Sicherheitsteams häufig dünner besetzt, was Angreifer gern ausnutzen. Ob das hier eine Rolle spielte, ist nicht bekannt.",
+          "q": [
+            0
+          ],
+          "e": true
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "Betroffen sind alle selbst betriebenen HaloPSA-Server vor Version 2.250.115 (stabil) beziehungsweise 2.264.9 (Beta). Die von Halo gehosteten Instanzen wurden vom Hersteller aktualisiert. Besonders heikel ist die Lücke für IT-Dienstleister: Tickets und Schnittstellen können Zugangsdaten für Microsoft 365 oder Fernwartungssysteme enthalten, sodass ein Einbruch auch deren Kunden treffen kann.",
+      "text": "Betroffen ist nach heutigem Stand nur die Testumgebung mit den beiden genannten Modellen. Google sieht keine Anzeichen für einen Zugriff auf Kunden-, Nutzer- oder Trainingsdaten und auch nicht auf noch unveröffentlichte Modelle. Wie schwer der Diebstahl wiegt, hängt vom Inhalt ab: Ein Forscher von SentinelOne hält gestohlene Software für den Betrieb der Modelle für weniger bedenklich, gestohlene Gewichte dagegen für deutlich ernster.",
       "q": [
         0,
         1,
-        2,
-        3,
-        5
+        2
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Vom Netz nehmen: Ungepatchte Server offline schalten, auch Testsysteme, bis das Update installiert ist.",
-          "q": [
-            1,
-            5
-          ]
-        },
-        {
-          "t": "Beweise sichern: Vor dem Update IIS-Protokolle und SentItems-Ordner kopieren und die Datenbank sichern, weil das Update Spuren überschreiben kann.",
-          "q": [
-            2
-          ]
-        },
-        {
-          "t": "Aktualisieren: Version 2.250.115 (stabil) oder 2.264.9 (Beta) installieren.",
+          "t": "Nutzer von Gemini: Aus den bisherigen Angaben ergibt sich kein Handlungsbedarf, weil keine Nutzerdaten betroffen sein sollen.",
           "q": [
             0,
-            2
+            1
+          ],
+          "e": true
+        },
+        {
+          "t": "Anmeldung härten: Phishing-resistente Mehrfaktor-Authentifizierung einsetzen und für Administratorzugänge verpflichtend machen.",
+          "q": [
+            4
           ]
         },
         {
-          "t": "Nur als Notlösung: POST-Anfragen an /api/tickets und /api/kbarticle/vote per Web Application Firewall blockieren. Das ersetzt kein Update.",
+          "t": "Zugangsdaten verwalten: Nutzung zentral begrenzen und überwachen, auf verdächtige Anmeldeversuche reagieren.",
           "q": [
-            1,
-            3,
+            4
+          ]
+        },
+        {
+          "t": "Wertvolles bündeln: Kopien von Modellgewichten nur an wenigen zugriffsgeschützten und überwachten Orten halten.",
+          "q": [
             5
           ]
         },
         {
-          "t": "Nach Spuren suchen: Auf den User-Agent „Halo2Shell“, unbekannte API-Anwendungen mit „HALOPSA-OP-“ im Namen und ausgehende Verbindungen zu TCP-Port 4444 achten. Auch bereits aktualisierte Server prüfen, denn ein Update entfernt keinen Angreifer, der schon im System ist.",
+          "t": "Rechte begrenzen: Den Kreis der Berechtigten klein halten und für Modellgewichte das Vier-Augen-Prinzip anwenden.",
           "q": [
-            0,
-            1,
-            2
-          ]
-        },
-        {
-          "t": "Bei Verdacht: Server isolieren und alle in HaloPSA gespeicherten Passwörter, API-Schlüssel und Geheimnisse austauschen.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Anonyme Zugriffe abschalten: Für Kundenportal, Wissensdatenbank und Freigaben eine Anmeldung verlangen.",
-          "q": [
-            1,
+            4,
             5
           ]
         },
         {
-          "t": "Kunden von IT-Dienstleistern: Nachfragen, ob der Anbieter HaloPSA selbst betreibt, und ungewöhnliche Bitten telefonisch bestätigen lassen.",
+          "t": "Getrennt und verschlüsselt speichern: Gewichte in einer stark abgeschotteten Zone ablegen und Schlüssel in einem Hardware-Sicherheitsmodul (HSM) aufbewahren.",
           "q": [
-            1
+            4
           ]
+        },
+        {
+          "t": "Protokollieren und alarmieren: Zugriffe automatisch auswerten und Versuche melden, Daten aus dem Modell abzuziehen.",
+          "q": [
+            4
+          ]
+        },
+        {
+          "t": "Testsysteme mitdenken: Liegt dort echter Code, brauchen sie denselben Schutz wie der Produktivbetrieb, auch an Feiertagen.",
+          "q": [
+            0
+          ],
+          "e": true
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 15 (SQL Injection): Datenbankbefehle über eine Eingabe einschleusen. Modul 14 (Hacking Web Applications): unsichere Schnittstellen und umgangene Anmeldung. Modul 13 (Hacking Web Servers): Angriffe auf IIS und Schutz durch Patch-Management. Modul 6 (System Hacking): Rechteausweitung, Reverse Shell und Spurenbeseitigung. Merkhilfe: Mehrere Schwächen hintereinander heißen Exploit-Kette; schon das Schließen des ersten Glieds stoppt diesen Weg. Typische Prüfungsfrage: „Ein Angreifer hat Zugriff auf ein Windows-Dienstkonto und verschafft sich damit SYSTEM-Rechte. Wie heißt diese Technik?“ Antwort: vertikale Rechteausweitung (Vertical Privilege Escalation).",
+      "text": "CEH v13 Modul 19 (Cloud Computing): Angriffe auf Cloud-Umgebungen und Schutz von Identitäten. Modul 6 (System Hacking): Zugang verschaffen, etwa über Zugangsdaten. Modul 1 (Introduction to Ethical Hacking): Schutzziele und Cyber Kill Chain. Merkhilfe: Werden Daten nur kopiert, ist die Vertraulichkeit verletzt; werden sie verändert, die Integrität; sind sie nicht mehr erreichbar, die Verfügbarkeit. Typische Prüfungsfrage: „Ein Angreifer kopiert Quellcode aus einer Cloud-Umgebung, ohne ihn zu verändern. Welches Schutzziel ist verletzt?“ Antwort: die Vertraulichkeit (Confidentiality).",
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "The Hacker News",
-      "titel": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "name": "Google",
+      "titel": "Unauthorized exfiltration from a testing environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "zeit": "2026-12-29T15:00:00+01:00"
+    },
+    {
+      "name": "Alphabet / SEC",
+      "titel": "Form 8-K, Item 1.05 Material Cybersecurity Incidents",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
       "zeit": "2026-12-29"
     },
     {
-      "name": "Huntress",
-      "titel": "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
-      "url": "https://www.huntress.com/blog/halo2shell-halopsa",
-      "zeit": "2026-12-27"
+      "name": "Reuters (via The Lufkin Daily News)",
+      "titel": "Google says hacker stole code of two Gemini AI models in data breach",
+      "url": "https://lufkindailynews.com/news_reuters/business/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach/article_37104ce0-5d51-569b-811f-927a7a14f900.html",
+      "zeit": "2026-12-29T19:51:54+01:00"
     },
     {
-      "name": "Halo",
-      "titel": "Checking for a Halo2Shell exploit",
-      "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
-      "zeit": "2026-12-28"
+      "name": "SecurityWeek",
+      "titel": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+      "url": "https://securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code",
+      "zeit": "2026-12-29T18:58:00+01:00"
     },
     {
-      "name": "The Hacker News",
-      "titel": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
-      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-      "zeit": "2026-12-28"
+      "name": "NSA, CISA, FBI und Partner",
+      "titel": "Deploying AI Systems Securely",
+      "url": "https://www.ic3.gov/CSA/2024/240415.pdf",
+      "zeit": "2024-04-15"
     },
     {
-      "name": "NotCVE (CVE-Datenbank)",
-      "titel": "CVE-2026-160777 - HaloPSA < 2.250.115 and Beta < 2.264.9 Unauthenticated Authentication Bypass via Slack Import in /api/Tickets",
-      "url": "https://notcve.org/cve/CVE-2026-160777",
-      "zeit": "2026-12-28"
-    },
-    {
-      "name": "Bitdefender",
-      "titel": "Halo2Shell: A New Threat to the Managed Service Supply Chain",
-      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/halo2shell-managed-service-supply-chain-threat",
-      "zeit": "2026-12-28"
+      "name": "RAND",
+      "titel": "A Playbook for Securing AI Model Weights",
+      "url": "https://www.rand.org/pubs/research_briefs/RBA2849-1.html",
+      "zeit": "2024-11-21"
     }
   ]
 }
