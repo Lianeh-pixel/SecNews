@@ -3,7 +3,7 @@
   "erstellt": "2026-12-31T06:45:55+01:00",
   "art": "Recht & Politik",
   "thema": "US-Behörden stufen DSA, alte Diffie-Hellman-Gruppen und P-256 als gefährdet ein: NIST zieht Fristen vor",
-  "kurz": "Fünf US-Behörden, darunter NSA, CISA und NIST, haben am 30. Dezember erstmals benannt, welche Verschlüsselungs- und Signaturverfahren durch neue Erkenntnisse von KI-Laboren besonders gefährdet sind. DSA, veraltete Diffie-Hellman-Gruppen und paarungsbasierte Kryptografie sollen sofort abgesichert werden, kleinere elliptische Kurven wie P-256 und Ed25519 sind nach den NIST-Vorgaben nur noch bis Ende 2027 für neue Signaturen und Schlüssel zugelassen. Ein Angriff auf ein eingesetztes System ist nicht bekannt.",
+  "kurz": "Fünf US-Behörden, darunter NSA, CISA und NIST, haben am 30. Dezember erstmals benannt, welche Verschlüsselungs- und Signaturverfahren durch neue Erkenntnisse von KI-Laboren besonders gefährdet sind. DSA, veraltete Diffie-Hellman-Gruppen und paarungsbasierte Kryptografie sollen sofort abgesichert werden, kleinere elliptische Kurven wie P-256 und Ed25519 sind nach den NIST-Vorgaben nur noch bis Ende 2027 für neue Signaturen und Schlüssel zugelassen. Einen Angriff auf ein eingesetztes System nennen die Behörden nicht.",
   "fakten": [
     {
       "k": "Sofort handeln",
