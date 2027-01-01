@@ -1,31 +1,31 @@
 {
-  "datum": "2026-12-31",
-  "erstellt": "2026-12-31T06:45:55+01:00",
-  "art": "Recht & Politik",
-  "thema": "US-Behörden stufen DSA, alte Diffie-Hellman-Gruppen und P-256 als gefährdet ein: NIST zieht Fristen vor",
-  "kurz": "Fünf US-Behörden, darunter NSA, CISA und NIST, haben am 30. Dezember erstmals benannt, welche Verschlüsselungs- und Signaturverfahren durch neue Erkenntnisse von KI-Laboren besonders gefährdet sind. DSA, veraltete Diffie-Hellman-Gruppen und paarungsbasierte Kryptografie sollen sofort abgesichert werden, kleinere elliptische Kurven wie P-256 und Ed25519 sind nach den NIST-Vorgaben nur noch bis Ende 2027 für neue Signaturen und Schlüssel zugelassen. Einen Angriff auf ein eingesetztes System nennen die Behörden nicht.",
+  "datum": "2027-01-01",
+  "erstellt": "2027-01-01T06:46:03+01:00",
+  "art": "Schwachstelle",
+  "thema": "VMware vCenter (CVE-2026-149566): Dritte ausgenutzte Lücke in zwei Monaten erlaubt Systembefehle auf dem Verwaltungsserver",
+  "kurz": "Angreifer nutzen eine weitere Lücke in VMware vCenter aus, der zentralen Verwaltung für virtuelle Server in vielen Unternehmen. Wer bereits Administratorrechte in vCenter hat, kann darüber beliebige Befehle auf dem Server ausführen. Die Updates vom November schützen nicht davor, Betreiber brauchen die neueren Versionen vom Dezember und sollten ihre Administratorkonten prüfen.",
   "fakten": [
     {
-      "k": "Sofort handeln",
-      "v": "DSA, IKE-Gruppen 22–24, Pairing-Kryptografie"
+      "k": "CVE",
+      "v": "CVE-2026-149566"
     },
     {
-      "k": "Zügig ablösen",
-      "v": "P-256, Ed25519 und andere kleine Kurven"
+      "k": "CVSS",
+      "v": "7,2 (hoch)"
     },
     {
-      "k": "NIST-Frist",
-      "v": "31. Dezember 2027"
+      "k": "Betrifft",
+      "v": "vCenter 8.0, 9.0 und 9.1"
     },
     {
-      "k": "Ersatz",
-      "v": "ML-KEM, ML-DSA, SLH-DSA"
+      "k": "Patch",
+      "v": "8.0 U3n, 9.0.2.0400, 9.1.2.0100"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "NSA, CISA, NIST, das Büro der US-Geheimdienstkoordination (ODNI) und das Büro des National Cyber Director haben eine gemeinsame Erklärung veröffentlicht. Sie knüpft an eine Warnung vom 2. Dezember an, die noch keine Verfahren nannte. Anlass sind mathematische Entdeckungen führender US-KI-Labore, die laut Erklärung ein Risiko für einen Teil der klassischen Public-Key-Kryptografie darstellen. Welche Labore und welche Entdeckungen gemeint sind, bleibt offen. Nach Angaben der Behörden hat sich die Lage seit Anfang Dezember nicht verschärft, der Umstieg soll aber dringlicher behandelt werden. Am selben Tag hat NIST seinen Zeitplan für das Auslaufen alter Verfahren deutlich vorgezogen.",
+      "text": "Die US-Behörde CISA hat CVE-2026-149566 am 30. Dezember in ihren Katalog bekannter ausgenutzter Schwachstellen (KEV) aufgenommen. US-Bundesbehörden müssen die Lücke bis zum 2. Januar schließen und ihre Systeme auf Einbruchsspuren untersuchen. Broadcom hatte das Update schon am 17. Dezember veröffentlicht, damals ohne Hinweis auf Angriffe. Gemeldet wurde die Lücke von Fachleuten der Google-Tochter Mandiant. Wer sie ausnutzt und wie die Angreifer an die nötigen Administratorrechte kommen, ist nicht bekannt. Es ist die dritte ausgenutzte vCenter-Lücke innerhalb von zwei Monaten.",
       "q": [
         0,
         1,
@@ -37,132 +37,129 @@
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "DSA",
-          "text": "Digital Signature Algorithm: ein älteres Verfahren nur für digitale Signaturen, nicht zum Verschlüsseln. Es beruht auf dem Problem des diskreten Logarithmus."
+          "wort": "vCenter",
+          "text": "Zentrale Verwaltung für VMware-Umgebungen. Von hier aus werden viele ESXi-Hosts und deren virtuelle Maschinen gesteuert, daher ist der Server ein besonders lohnendes Ziel."
         },
         {
-          "wort": "Diffie-Hellman-Gruppe",
-          "text": "Festgelegte Zahlenwerte, mit denen zwei Seiten über eine offene Leitung einen gemeinsamen Schlüssel aushandeln. Die Gruppennummer steht zum Beispiel in den IKE-Einstellungen eines IPsec-VPN."
+          "wort": "Hypervisor (ESXi)",
+          "text": "Software, die direkt auf der Hardware läuft und mehrere virtuelle Maschinen voneinander getrennt betreibt. Wer den Hypervisor kontrolliert, kontrolliert meist auch die Maschinen darauf."
         },
         {
-          "wort": "Elliptische Kurven (ECC)",
-          "text": "Public-Key-Verfahren mit kurzen Schlüsseln. P-256 und P-384 sind Kurven mit 256 und 384 Bit; ECDH dient dem Schlüsselaustausch, ECDSA und Ed25519 dienen Signaturen."
+          "wort": "Command Injection",
+          "text": "Eine Anwendung übernimmt Eingaben ungeprüft in einen Betriebssystembefehl (CWE-78). Angreifer hängen so eigene Befehle an, die der Server ausführt."
         },
         {
-          "wort": "Paarungsbasierte Kryptografie",
-          "text": "Eine Sonderform mit elliptischen Kurven, die zwei Kurvenpunkte rechnerisch verknüpft. Sie ermöglicht etwa zusammengefasste Signaturen und kommt in manchen Blockchains vor."
+          "wort": "Authentifizierte Lücke",
+          "text": "Der Angreifer muss bereits angemeldet sein, hier sogar mit Administratorrechten. Das senkt den CVSS-Wert, schützt aber nicht, wenn Zugangsdaten gestohlen oder Konten angelegt wurden."
         },
         {
-          "wort": "Deprecated und Disallowed",
-          "text": "Statusangaben von NIST: „Deprecated“ heißt noch erlaubt, aber mit einem Risiko, das man selbst bewerten muss. „Disallowed“ heißt für den genannten Zweck nicht mehr zugelassen."
+          "wort": "Authentication Bypass",
+          "text": "Eine Schwachstelle, mit der sich die Anmeldung umgehen lässt. Angreifer erhalten Zugriff, ohne gültige Zugangsdaten zu besitzen."
         },
         {
-          "wort": "Kompensierende Maßnahme",
-          "text": "Ein Ersatzschutz, wenn sich die eigentliche Schwachstelle nicht sofort beheben lässt, zum Beispiel ein System vom Internet zu trennen."
+          "wort": "Golden SAML",
+          "text": "Mit einem gestohlenen Signaturschlüssel stellen Angreifer selbst gültig wirkende Anmeldebestätigungen (SAML-Token) aus und können sich als beliebiger Benutzer ausgeben."
         }
       ]
     },
     {
-      "titel": "Was sich ändert",
+      "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Sofort absichern: DSA, veraltete Diffie-Hellman-Gruppen (etwa die IKE-Gruppen 22, 23 und 24) und paarungsbasierte Kryptografie gelten als am stärksten gefährdet.",
+          "t": "Zugang: Der Angreifer erreicht vCenter über das Netzwerk und verfügt über Administratorrechte. Wie er sie bei den aktuellen Angriffen erlangt, ist nicht veröffentlicht.",
           "q": [
             0,
-            2
-          ]
-        },
-        {
-          "t": "Zügig ablösen: Elliptische Kurven über Primkörpern außer P-384 und P-521, zum Beispiel ECDH und ECDSA mit P-256 sowie Ed25519.",
-          "q": [
-            0
-          ]
-        },
-        {
-          "t": "Ab jetzt: NIST stuft elliptische Kurven unter 384 Bit als „deprecated“ ein und empfiehlt, sie schon jetzt abzulösen.",
-          "q": [
-            1
-          ]
-        },
-        {
-          "t": "Nach dem 31. Dezember 2027: Diese Kurven sind für neue Signaturen und neue Schlüssel nicht mehr zugelassen. Vorhandene Signaturen dürfen weiter geprüft werden. Bisher war das Ende erst nach 2035 geplant.",
-          "q": [
-            1,
             3
           ]
         },
         {
-          "t": "Nach dem 31. Dezember 2028: Auch RSA sowie P-384 und größere Kurven gelten als „deprecated“.",
+          "t": "Denkbarer Weg zu Adminrechten: Zwei frühere Lücken, CVE-2026-123890 und CVE-2026-123903, umgehen die Anmeldung. Eine Verkettung mit der neuen Lücke ist öffentlich nicht belegt.",
           "q": [
-            1
+            0,
+            3
+          ],
+          "e": true
+        },
+        {
+          "t": "Beispiel vom 29. November: Über CVE-2026-123903 legte ein Angreifer auf einem ungepatchten vCenter in Japan das Administratorkonto „svcmon“ mit dem Namen „Service Monitor“ an. Solche Konten bleiben auch nach dem Update bestehen.",
+          "q": [
+            4
           ]
         },
         {
-          "t": "Nach dem 31. Dezember 2032: Durch Quantencomputer angreifbare Public-Key-Verfahren sollen allgemein nicht mehr zugelassen sein.",
+          "t": "Einschleusen: Über den sendmail-Ablauf, also den Mailversand von vCenter, gibt der Angreifer eigene Befehle mit.",
           "q": [
-            1
+            2
+          ],
+          "e": true
+        },
+        {
+          "t": "Ausführung: vCenter führt diese Befehle aus. Der Angreifer kommt so von der Verwaltungsoberfläche auf das Betriebssystem des Servers.",
+          "q": [
+            2
+          ],
+          "e": true
+        },
+        {
+          "t": "Mögliche Folgen: Bei Angriffen über CVE-2026-123890 stahl die Gruppe Armory Castle den SAML-Signaturschlüssel, griff auf ESXi-Hosts zu und kopierte Anmeldedaten aus virtuellen Maschinen.",
+          "q": [
+            5
           ]
         }
       ]
     },
     {
       "titel": "Betroffene Systeme",
-      "text": "P-256 schützt einen großen Teil des HTTPS-Verkehrs, Ed25519 ist seit 2023 der Standard für neue Schlüssel in OpenSSH. Die alten Diffie-Hellman-Gruppen kommen in IPsec-VPNs vor, paarungsbasierte Kryptografie unter anderem bei Ethereum. DSA steckt vor allem noch in älteren Systemen. Die NIST-Termine sind keine allgemeine gesetzliche Frist: Ob sie verbindlich sind, hängt von Gesetzen, Verträgen und Prüfvorgaben ab.",
+      "text": "Betroffen sind vCenter 8.0, 9.0 und 9.1 sowie Cloud Foundation, vSphere Foundation, Telco Cloud Platform und Telco Cloud Infrastructure mit einer verwundbaren vCenter-Version. Auch Systeme, die im November auf 8.0 U3m oder 9.1.2 gebracht wurden, sind noch angreifbar. Für vCenter 7.0 ist keine Korrektur aufgeführt.",
       "q": [
-        3,
-        4
-      ]
-    },
-    {
-      "titel": "Einschätzung des BSI",
-      "text": "Das BSI hatte sich schon am 15. Dezember geäußert und die Meldung am 18. Dezember aktualisiert. Es sieht derzeit keine akute Gefährdung und weist darauf hin, dass die Ergebnisse noch nicht wissenschaftlich bestätigt sind. Bestätigen sie sich und werden sie weiter verbessert, könnten 256-Bit- und sogar 384-Bit-Kurven unter das angestrebte Sicherheitsniveau von 120 Bit fallen. Größere Kurven sind deshalb nur eine Zwischenlösung und ersetzen den Umstieg auf quantensichere Verfahren nicht. Privatpersonen müssen vorerst nichts tun.",
-      "q": [
-        5
+        0,
+        2,
+        3
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Bestandsaufnahme: Erfassen, wo welche kryptografischen Verfahren eingesetzt werden, dann Risiko bewerten und priorisieren.",
+          "t": "Aktualisieren: vCenter auf 8.0 U3n, 9.0.2.0400 oder 9.1.2.0100 bringen. Für Cloud Foundation 5.x gibt es einen gesonderten Patch.",
           "q": [
-            5
+            0,
+            2
           ]
         },
         {
-          "t": "VPN prüfen: In IPsec-Konfigurationen nach den IKE-Gruppen 22, 23 und 24 suchen und sie ersetzen.",
+          "t": "Nicht auf Ersatzlösungen warten: Broadcom nennt keinen Workaround, nur das Update hilft.",
           "q": [
-            0
-          ],
-          "e": true
-        },
-        {
-          "t": "Sofortgruppe zuerst: Auf zugelassene Verfahren wechseln oder bis dahin zusätzliche Schutzschichten einziehen, die Angreifern den Zugriff nehmen.",
-          "q": [
-            0
+            0,
+            2
           ]
         },
         {
-          "t": "Reihenfolge festlegen: Besonders wertvolle und aus dem Internet erreichbare Systeme, lange vertrauliche Daten und Schlüssel für Vertrauen und Anmeldung vorziehen.",
+          "t": "Konten prüfen: Nach neuen Administratoren, geänderten Rollen und ungewöhnlichen Anmeldungen suchen und zweifelhafte Zugangsdaten ersetzen.",
           "q": [
-            0
-          ]
-        },
-        {
-          "t": "Passend ersetzen: ML-KEM für den Schlüsselaustausch, ML-DSA oder SLH-DSA für Signaturen.",
-          "q": [
-            1,
             3
           ]
         },
         {
-          "t": "Übergangsweise verlängern: Wo quantensichere Verfahren noch nicht möglich sind, 256-Bit-Kurven durch mindestens 384 Bit ersetzen.",
+          "t": "Spuren sichern: Protokolle aufbewahren, bevor etwas am System geändert wird.",
           "q": [
-            5
+            3
           ]
         },
         {
-          "t": "Zertifikatskette prüfen: Chrome will ab dem 15. März 2027 Schlüsseln von Zertifizierungsstellen mit ECDSA P-256 nicht mehr vertrauen.",
+          "t": "Zugriff begrenzen: Die Verwaltungsoberfläche nur aus einem vertrauenswürdigen Administrationsnetz erreichbar machen.",
+          "q": [
+            3
+          ]
+        },
+        {
+          "t": "Bei Einbruchsverdacht: Alle Zugangsdaten und Geheimnisse zurücksetzen, denn ein Update entfernt angelegte Konten nicht.",
+          "q": [
+            4
+          ]
+        },
+        {
+          "t": "vCenter 7.0 ablösen: Umstieg auf eine unterstützte Version planen oder die Möglichkeiten mit Broadcom klären.",
           "q": [
             3
           ]
@@ -171,49 +168,49 @@
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 20 (Cryptography): asymmetrische Verfahren, digitale Signaturen, Schlüsselaustausch, PKI und Kryptoanalyse. Merkhilfe: DSA signiert nur, Diffie-Hellman tauscht nur Schlüssel aus, RSA kann verschlüsseln und signieren. Symmetrische Verfahren wie AES und Hashfunktionen wie SHA-256 sind in der Erklärung nicht als gefährdet genannt. Typische Prüfungsfrage: „Welches Verfahren dient dazu, über einen unsicheren Kanal einen gemeinsamen geheimen Schlüssel zu vereinbaren?“ Antwort: Diffie-Hellman.",
+      "text": "CEH v13 Modul 6 (System Hacking: Rechteausweitung, Zugriff erhalten), Modul 5 (Vulnerability Analysis: CVSS, KEV) und Modul 19 (Cloud Computing: Virtualisierung). Merkhilfe: Der CVSS-Wert beschreibt die technische Schwere, der KEV-Eintrag die tatsächliche Ausnutzung. Deshalb kann eine Lücke mit 7,2 dringender sein als eine nicht ausgenutzte mit 9,8. Im CVSS-Vektor steht PR:H für „Privileges Required: High“. Typische Prüfungsfrage: „Eine Webanwendung übergibt Benutzereingaben ungefiltert an die Systemshell. Welche Angriffsart ist möglich?“ Antwort: Command Injection.",
       "q": [
-        0
+        2
       ],
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "NSA",
-      "titel": "USG Follow-Up Joint Statement on Post-Quantum Cryptography",
-      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
-      "zeit": "2026-12-30"
+      "name": "SecurityWeek",
+      "titel": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+      "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+      "zeit": "2026-12-31T11:30:44+01:00"
     },
     {
-      "name": "NIST",
-      "titel": "Accelerating Cryptographic Algorithm Transition Timelines",
-      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
-      "zeit": "2026-12-30"
+      "name": "CISA",
+      "titel": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
+      "zeit": "2026-12-30T20:30:00+01:00"
     },
     {
-      "name": "CyberScoop",
-      "titel": "Some encryption algorithms need to be mitigated ‘immediately,’ federal agencies warn",
-      "url": "https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/",
-      "zeit": "2026-12-30T23:00:00+01:00"
+      "name": "Broadcom",
+      "titel": "VMSA-2026-0012.1",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+      "zeit": "2026-12-17"
     },
     {
-      "name": "The Hacker News",
-      "titel": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
-      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
-      "zeit": "2026-12-31"
+      "name": "SOCRadar",
+      "titel": "Trellix HX and VMware vCenter Flaws Are Under Active Exploitation",
+      "url": "https://socradar.io/blog/trellix-hx-vmware-vcenter-exploited-flaws-cisa-kev/",
+      "zeit": "2026-12-31T13:46:00+01:00"
     },
     {
-      "name": "SiliconANGLE",
-      "titel": "US agencies name the cryptographic algorithms most at risk from AI lab discoveries",
-      "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/",
-      "zeit": "2026-12-31T00:30:00+01:00"
+      "name": "SecurityWeek",
+      "titel": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
+      "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+      "zeit": "2026-12-16T09:18:44+01:00"
     },
     {
-      "name": "BSI",
-      "titel": "Update: Auswirkungen fortschrittlicher KI-Modelle auf Kryptografie",
-      "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html",
-      "zeit": "2026-12-15"
+      "name": "Google Threat Intelligence",
+      "titel": "ARMORY CASTLE Exploits vSphere",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere",
+      "zeit": "2026-11-19"
     }
   ]
 }
