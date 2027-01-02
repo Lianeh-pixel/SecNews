@@ -66,7 +66,7 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Kataster, Nacht zum 24. Dezember: Angreifer stehlen Daten von Benutzerkonten sowie Angaben zu Grundstücken, Gebäuden und Eigentümern. Die Behörde trennt den Dienst am Nachmittag vom Netz.",
+          "t": "Kataster, 24. Dezember: In der Nacht stehlen Angreifer Daten von Benutzerkonten sowie Angaben zu Grundstücken, Gebäuden und Eigentümern. Die Behörde trennt den Dienst am Nachmittag vom Netz.",
           "q": [
             4
           ]
@@ -78,7 +78,7 @@
           ]
         },
         {
-          "t": "Nationalversammlung, Nacht zum 30. Dezember: Die Website zeigt nur noch „Defaced by 0xRuby“. Daten von Besuchern könnten betroffen sein, sensible Daten der Abgeordneten laut Parlament nicht.",
+          "t": "Nationalversammlung, 30. 12.: Nach einem nächtlichen Angriff zeigt die Website nur noch „Defaced by 0xRuby“. Daten von Besuchern könnten betroffen sein, sensible Daten der Abgeordneten laut Parlament nicht.",
           "q": [
             1,
             3
