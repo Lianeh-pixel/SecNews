@@ -1,31 +1,31 @@
 {
-  "datum": "2027-01-01",
-  "erstellt": "2027-01-01T06:46:03+01:00",
-  "art": "Schwachstelle",
-  "thema": "VMware vCenter (CVE-2026-149566): Dritte ausgenutzte Lücke in zwei Monaten erlaubt Systembefehle auf dem Verwaltungsserver",
-  "kurz": "Angreifer nutzen eine weitere Lücke in VMware vCenter aus, der zentralen Verwaltung für virtuelle Server in vielen Unternehmen. Wer bereits Administratorrechte in vCenter hat, kann darüber beliebige Befehle auf dem Server ausführen. Die Updates vom November schützen nicht davor, Betreiber brauchen die neueren Versionen vom Dezember und sollten ihre Administratorkonten prüfen.",
+  "datum": "2027-01-02",
+  "erstellt": "2027-01-02T06:46:50+01:00",
+  "art": "Vorfall",
+  "thema": "Frankreich: Angriffsserie auf Behörden, Staat nimmt Steuerportal und Ausweisdienste vom Netz",
+  "kurz": "Nach einer Serie von Cyberangriffen hat Frankreich das Steuerportal, die Ausweis- und Führerscheinstelle und die Websites des Innenministeriums abgeschaltet. Beim Kataster wurden Daten gestohlen, bei der Ausweisstelle räumt das Ministerium eine Datenkompromittierung ein. Die Ermittler vermuten hinter mehreren Angriffen denselben Täter, wie er eindrang, ist nicht bekannt.",
   "fakten": [
     {
-      "k": "CVE",
-      "v": "CVE-2026-149566"
+      "k": "Ziel",
+      "v": "Französische Behörden"
     },
     {
-      "k": "CVSS",
-      "v": "7,2 (hoch)"
+      "k": "Verdacht",
+      "v": "Ein Täter, Alias „0xRuby“"
     },
     {
-      "k": "Betrifft",
-      "v": "vCenter 8.0, 9.0 und 9.1"
+      "k": "Steuerportal",
+      "v": "Vorsorglich offline bis 4. Januar"
     },
     {
-      "k": "Patch",
-      "v": "8.0 U3n, 9.0.2.0400, 9.1.2.0100"
+      "k": "Einfallstor",
+      "v": "Nicht veröffentlicht"
     }
   ],
   "abschnitte": [
     {
       "titel": "Lagebild",
-      "text": "Die US-Behörde CISA hat CVE-2026-149566 am 30. Dezember in ihren Katalog bekannter ausgenutzter Schwachstellen (KEV) aufgenommen. US-Bundesbehörden müssen die Lücke bis zum 2. Januar schließen und ihre Systeme auf Einbruchsspuren untersuchen. Broadcom hatte das Update schon am 17. Dezember veröffentlicht, damals ohne Hinweis auf Angriffe. Gemeldet wurde die Lücke von Fachleuten der Google-Tochter Mandiant. Wer sie ausnutzt und wie die Angreifer an die nötigen Administratorrechte kommen, ist nicht bekannt. Es ist die dritte ausgenutzte vCenter-Lücke innerhalb von zwei Monaten.",
+      "text": "Premierminister Sébastien Lecornu spricht von einer Angriffswelle von beispiellosem Ausmaß und leitet am Montag einen Krisenstab. Das Steuerportal impots.gouv.fr ist bis zum 4. Januar abgeschaltet, und zwar vorsorglich: Ein Einbruch in das Portal selbst wurde nicht gemeldet. Anders bei France Titres, der Stelle für Ausweise, Pässe und Führerscheine: Dort gab es einen Einbruch. Der Innenminister schloss einen Datenabfluss zunächst aus, später räumte das Ministerium eine Datenkompromittierung ein. Die Pariser Staatsanwaltschaft untersucht mehrere Angriffe gemeinsam und vermutet denselben Täter.",
       "q": [
         0,
         1,
@@ -37,28 +37,28 @@
       "titel": "Grundlagen",
       "begriffe": [
         {
-          "wort": "vCenter",
-          "text": "Zentrale Verwaltung für VMware-Umgebungen. Von hier aus werden viele ESXi-Hosts und deren virtuelle Maschinen gesteuert, daher ist der Server ein besonders lohnendes Ziel."
+          "wort": "Defacement",
+          "text": "Angreifer ersetzen die Inhalte einer Website durch eigene. Das ist gut sichtbar und rufschädigend, sagt aber allein noch nichts darüber, ob auch interne Systeme betroffen sind."
         },
         {
-          "wort": "Hypervisor (ESXi)",
-          "text": "Software, die direkt auf der Hardware läuft und mehrere virtuelle Maschinen voneinander getrennt betreibt. Wer den Hypervisor kontrolliert, kontrolliert meist auch die Maschinen darauf."
+          "wort": "Datenexfiltration",
+          "text": "Das unbefugte Kopieren von Daten aus einem System nach außen. Sie fällt oft erst bei der Auswertung von Protokollen auf, deshalb ändern sich erste Angaben nach einem Vorfall häufig."
         },
         {
-          "wort": "Command Injection",
-          "text": "Eine Anwendung übernimmt Eingaben ungeprüft in einen Betriebssystembefehl (CWE-78). Angreifer hängen so eigene Befehle an, die der Server ausführt."
+          "wort": "Containment (Eindämmung)",
+          "text": "Phase der Vorfallbehandlung, in der betroffene oder gefährdete Systeme isoliert werden, damit sich der Schaden nicht ausweitet. Der Preis ist meist ein Ausfall des Dienstes."
         },
         {
-          "wort": "Authentifizierte Lücke",
-          "text": "Der Angreifer muss bereits angemeldet sein, hier sogar mit Administratorrechten. Das senkt den CVSS-Wert, schützt aber nicht, wenn Zugangsdaten gestohlen oder Konten angelegt wurden."
+          "wort": "CIA-Triade",
+          "text": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit (Confidentiality, Integrity, Availability)."
         },
         {
-          "wort": "Authentication Bypass",
-          "text": "Eine Schwachstelle, mit der sich die Anmeldung umgehen lässt. Angreifer erhalten Zugriff, ohne gültige Zugangsdaten zu besitzen."
+          "wort": "Agentisches Angriffswerkzeug",
+          "text": "Software, in der ein KI-Modell selbstständig Angriffsschritte plant und Werkzeuge dafür aufruft. Ursprünglich für erlaubte Penetrationstests gedacht, aber auch missbräuchlich nutzbar."
         },
         {
-          "wort": "Golden SAML",
-          "text": "Mit einem gestohlenen Signaturschlüssel stellen Angreifer selbst gültig wirkende Anmeldebestätigungen (SAML-Token) aus und können sich als beliebiger Benutzer ausgeben."
+          "wort": "Attribution",
+          "text": "Die Zuordnung eines Angriffs zu einem Täter. Ein Bekenntnis im Netz ist ein Hinweis, aber kein Beweis."
         }
       ]
     },
@@ -66,151 +66,178 @@
       "titel": "Angriffsablauf",
       "schritte": [
         {
-          "t": "Zugang: Der Angreifer erreicht vCenter über das Netzwerk und verfügt über Administratorrechte. Wie er sie bei den aktuellen Angriffen erlangt, ist nicht veröffentlicht.",
-          "q": [
-            0,
-            3
-          ]
-        },
-        {
-          "t": "Denkbarer Weg zu Adminrechten: Zwei frühere Lücken, CVE-2026-123890 und CVE-2026-123903, umgehen die Anmeldung. Eine Verkettung mit der neuen Lücke ist öffentlich nicht belegt.",
-          "q": [
-            0,
-            3
-          ],
-          "e": true
-        },
-        {
-          "t": "Beispiel vom 29. November: Über CVE-2026-123903 legte ein Angreifer auf einem ungepatchten vCenter in Japan das Administratorkonto „svcmon“ mit dem Namen „Service Monitor“ an. Solche Konten bleiben auch nach dem Update bestehen.",
+          "t": "Kataster, Nacht zum 24. Dezember: Angreifer stehlen Daten von Benutzerkonten sowie Angaben zu Grundstücken, Gebäuden und Eigentümern. Die Behörde trennt den Dienst am Nachmittag vom Netz.",
           "q": [
             4
           ]
         },
         {
-          "t": "Einschleusen: Über den sendmail-Ablauf, also den Mailversand von vCenter, gibt der Angreifer eigene Befehle mit.",
+          "t": "Innenministerium, 24. Dezember: Die Cybersicherheitsbehörde ANSSI bemerkt verdächtige Verbindungen, über die E-Mail-Postfächer erreichbar waren. Das System für Diensthandys wird abgeschaltet.",
           "q": [
-            2
-          ],
-          "e": true
+            0
+          ]
         },
         {
-          "t": "Ausführung: vCenter führt diese Befehle aus. Der Angreifer kommt so von der Verwaltungsoberfläche auf das Betriebssystem des Servers.",
+          "t": "Nationalversammlung, Nacht zum 30. Dezember: Die Website zeigt nur noch „Defaced by 0xRuby“. Daten von Besuchern könnten betroffen sein, sensible Daten der Abgeordneten laut Parlament nicht.",
           "q": [
-            2
-          ],
-          "e": true
+            1,
+            3
+          ]
         },
         {
-          "t": "Mögliche Folgen: Bei Angriffen über CVE-2026-123890 stahl die Gruppe Armory Castle den SAML-Signaturschlüssel, griff auf ESXi-Hosts zu und kopierte Anmeldedaten aus virtuellen Maschinen.",
+          "t": "France Titres, 30. Dezember: Nach einem Einbruch werden zuerst die Führerscheinanträge gestoppt, später auch Fahrzeugpapiere, Ausweise und Pässe.",
           "q": [
-            5
+            2
+          ]
+        },
+        {
+          "t": "Parcoursup, 31. Dezember: Die Informationsseite zur Studienplatzvergabe wird angegriffen. Bewerberdaten liegen auf einem getrennten System und sind laut Ministerium nicht betroffen.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Abschaltung, 31. Dezember: Das Innenministerium nimmt am Abend alle öffentlichen Websites für drei Tage vom Netz. Auch die Online-Zahlung von Bußgeldern ist wieder gesperrt.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Verkaufsangebot: „0xRuby“ will 120,4 Millionen Datenzeilen und rund 70.000 Scans von Ausweisen und Pässen erbeutet haben. Das ist nicht bestätigt, die veröffentlichte Probe umfasst nur einige tausend Zeilen.",
+          "q": [
+            1,
+            2
           ]
         }
       ]
     },
     {
-      "titel": "Betroffene Systeme",
-      "text": "Betroffen sind vCenter 8.0, 9.0 und 9.1 sowie Cloud Foundation, vSphere Foundation, Telco Cloud Platform und Telco Cloud Infrastructure mit einer verwundbaren vCenter-Version. Auch Systeme, die im November auf 8.0 U3m oder 9.1.2 gebracht wurden, sind noch angreifbar. Für vCenter 7.0 ist keine Korrektur aufgeführt.",
+      "titel": "Rolle der KI",
+      "text": "Lecornu sagt, KI ermögliche Angriffe im industriellen Maßstab. Die Krisenstelle C4 hatte am 21. Dezember vor Werkzeugen wie Artex, PentAGI und Cyberstrike gewarnt, mit denen auch Laien schnell in Netze eindringen können. Als Beispiel für das Tempo nennt sie die IIS-Lücke NemesIIS (CVE-2026-142748): Der Patch erschien am 8. Dezember um 19 Uhr, erste Angriffsversuche gab es am nächsten Morgen um 8:30 Uhr.",
       "q": [
         0,
-        2,
-        3
+        5
+      ]
+    },
+    {
+      "titel": "Einordnung des KI-Verdachts",
+      "text": "Die ausgewerteten Berichte nennen keinen Beleg dafür, dass bei den aktuellen Einbrüchen tatsächlich KI eingesetzt wurde. Die Warnung beschreibt die allgemeine Bedrohungslage, nicht diese Fälle.",
+      "q": [
+        0,
+        1,
+        5
+      ],
+      "e": true
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Angegriffen wurden unter anderem Kataster, France Titres, Nationalversammlung und die Informationsseite von Parcoursup. Vorsorglich offline sind das Steuerportal und die öffentlichen Seiten des Innenministeriums. Die Portale der Krankenversicherung (ameli.fr) und der Familienkasse (caf.fr) liefen am Freitagmorgen normal. France Titres war schon im April Ziel eines Angriffs, damals waren nach Schätzung des Innenministeriums möglicherweise 11,7 Millionen Konten betroffen.",
+      "q": [
+        0,
+        1,
+        2
       ]
     },
     {
       "titel": "Maßnahmen",
       "punkte": [
         {
-          "t": "Aktualisieren: vCenter auf 8.0 U3n, 9.0.2.0400 oder 9.1.2.0100 bringen. Für Cloud Foundation 5.x gibt es einen gesonderten Patch.",
+          "t": "Abschaltung üben: Systeme müssen sich ohne Verzögerung vom Internet trennen lassen, mit einem Notfallplan für den Weiterbetrieb.",
           "q": [
-            0,
-            2
+            5
           ]
         },
         {
-          "t": "Nicht auf Ersatzlösungen warten: Broadcom nennt keinen Workaround, nur das Update hilft.",
+          "t": "Angriffsfläche verkleinern: Verwaltungsoberflächen, Fernzugänge und Datenbanken nicht offen ins Internet stellen, sondern per VPN oder Filter schützen.",
           "q": [
-            0,
-            2
+            5
           ]
         },
         {
-          "t": "Konten prüfen: Nach neuen Administratoren, geänderten Rollen und ungewöhnlichen Anmeldungen suchen und zweifelhafte Zugangsdaten ersetzen.",
+          "t": "Kritische Lücken sofort schließen: Zwischen Patch und Angriff liegen teils nur Stunden.",
           "q": [
-            3
+            5
           ]
         },
         {
-          "t": "Spuren sichern: Protokolle aufbewahren, bevor etwas am System geändert wird.",
+          "t": "Abfragen begrenzen: Rate Limiting und möglichst wenige Konten erschweren es, große Datenmengen abzuziehen.",
           "q": [
-            3
+            5
           ]
         },
         {
-          "t": "Zugriff begrenzen: Die Verwaltungsoberfläche nur aus einem vertrauenswürdigen Administrationsnetz erreichbar machen.",
+          "t": "Mehrfaktor-Authentifizierung einschalten.",
           "q": [
-            3
+            5
           ]
         },
         {
-          "t": "Bei Einbruchsverdacht: Alle Zugangsdaten und Geheimnisse zurücksetzen, denn ein Update entfernt angelegte Konten nicht.",
+          "t": "Auffälligkeiten erkennen: Auf Password Spraying, Aktivitätsschübe mit Pausen und extrem schnell aufeinanderfolgende Aktionen achten und möglichst automatisch reagieren.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Betroffene Nutzer: Passwort des Katasterkontos ändern, auch überall dort, wo es wiederverwendet wurde.",
           "q": [
             4
           ]
         },
         {
-          "t": "vCenter 7.0 ablösen: Umstieg auf eine unterstützte Version planen oder die Möglichkeiten mit Broadcom klären.",
+          "t": "Vorsicht vor Folgebetrug: Auch Nachrichten mit korrekten Angaben zur eigenen Immobilie können gefälscht sein. Keine Links anklicken, sondern die Behörde über die offizielle Website kontaktieren.",
           "q": [
-            3
+            4
           ]
         }
       ]
     },
     {
       "titel": "Prüfungsrelevanz (CEH)",
-      "text": "CEH v13 Modul 6 (System Hacking: Rechteausweitung, Zugriff erhalten), Modul 5 (Vulnerability Analysis: CVSS, KEV) und Modul 19 (Cloud Computing: Virtualisierung). Merkhilfe: Der CVSS-Wert beschreibt die technische Schwere, der KEV-Eintrag die tatsächliche Ausnutzung. Deshalb kann eine Lücke mit 7,2 dringender sein als eine nicht ausgenutzte mit 9,8. Im CVSS-Vektor steht PR:H für „Privileges Required: High“. Typische Prüfungsfrage: „Eine Webanwendung übergibt Benutzereingaben ungefiltert an die Systemshell. Welche Angriffsart ist möglich?“ Antwort: Command Injection.",
+      "text": "CEH v13 Modul 1 (Introduction to Ethical Hacking: CIA-Triade, Incident Handling), Modul 13 (Hacking Web Servers: Defacement) und Modul 9 (Social Engineering: Phishing mit gestohlenen Daten). Merkhilfe: Datendiebstahl verletzt die Vertraulichkeit, Defacement die Integrität, eine Abschaltung kostet Verfügbarkeit. Typische Prüfungsfrage: „Ein Unternehmen trennt nach einem Einbruch den betroffenen Server vom Netz, um eine Ausbreitung zu verhindern. Welche Phase der Vorfallbehandlung ist das?“ Antwort: Containment (Eindämmung), danach folgen Eradication (Beseitigung) und Recovery (Wiederherstellung).",
       "q": [
-        2
+        1
       ],
       "e": true
     }
   ],
   "quellen": [
     {
-      "name": "SecurityWeek",
-      "titel": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
-      "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
-      "zeit": "2026-12-31T11:30:44+01:00"
+      "name": "The Record",
+      "titel": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "zeit": "2026-12-31T15:15:00+01:00"
     },
     {
-      "name": "CISA",
-      "titel": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
-      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4380ca4",
-      "zeit": "2026-12-30T20:30:00+01:00"
+      "name": "Sud Radio / AFP",
+      "titel": "Cyberattaques : le gouvernement suspend impots.gouv et des sites publics",
+      "url": "https://www.sudradio.fr/societe/sites-suspendus-donnees-volees-les-services-publics-sous-une-vague-de-cyberattaques",
+      "zeit": "2026-12-31T23:10:00+01:00"
     },
     {
-      "name": "Broadcom",
-      "titel": "VMSA-2026-0012.1",
-      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
-      "zeit": "2026-12-17"
+      "name": "L’Éclaireur Fnac",
+      "titel": "Permis, carte grise, passeport, impôts : quels sites sont fermés et comment faire quand même",
+      "url": "https://leclaireur.fnac.com/article/706363-permis-carte-grise-passeport-impots-quels-sites-sont-fermes-et-comment-faire-quand-meme/",
+      "zeit": "2027-01-01T16:32:00+01:00"
     },
     {
-      "name": "SOCRadar",
-      "titel": "Trellix HX and VMware vCenter Flaws Are Under Active Exploitation",
-      "url": "https://socradar.io/blog/trellix-hx-vmware-vcenter-exploited-flaws-cisa-kev/",
-      "zeit": "2026-12-31T13:46:00+01:00"
+      "name": "Clubic",
+      "titel": "Impots.gouv.fr, le cadastre et les demandes de permis de conduire sont inaccessibles après une vague de cyberattaques contre l'État",
+      "url": "https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html",
+      "zeit": "2026-12-31T13:15:00+01:00"
     },
     {
-      "name": "SecurityWeek",
-      "titel": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
-      "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
-      "zeit": "2026-12-16T09:18:44+01:00"
+      "name": "Clubic",
+      "titel": "Le site du cadastre est fermé depuis le 24 décembre après un vol de données sur les parcelles et leurs propriétaires",
+      "url": "https://www.clubic.com/actualite-vol-donnees-cadastre-gouv-fr-comptes-proprietaires.html",
+      "zeit": "2026-12-29T07:15:00+01:00"
     },
     {
-      "name": "Google Threat Intelligence",
-      "titel": "ARMORY CASTLE Exploits vSphere",
-      "url": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere",
-      "zeit": "2026-11-19"
+      "name": "CERT-FR",
+      "titel": "Menace associée aux environnements agentiques offensifs et recommandations",
+      "url": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
+      "zeit": "2026-12-21"
     }
   ]
 }

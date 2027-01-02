@@ -1,0 +1,243 @@
+{
+  "datum": "2027-01-02",
+  "erstellt": "2027-01-02T06:46:50+01:00",
+  "art": "Vorfall",
+  "thema": "Frankreich: Angriffsserie auf Behörden, Staat nimmt Steuerportal und Ausweisdienste vom Netz",
+  "kurz": "Nach einer Serie von Cyberangriffen hat Frankreich das Steuerportal, die Ausweis- und Führerscheinstelle und die Websites des Innenministeriums abgeschaltet. Beim Kataster wurden Daten gestohlen, bei der Ausweisstelle räumt das Ministerium eine Datenkompromittierung ein. Die Ermittler vermuten hinter mehreren Angriffen denselben Täter, wie er eindrang, ist nicht bekannt.",
+  "fakten": [
+    {
+      "k": "Ziel",
+      "v": "Französische Behörden"
+    },
+    {
+      "k": "Verdacht",
+      "v": "Ein Täter, Alias „0xRuby“"
+    },
+    {
+      "k": "Steuerportal",
+      "v": "Vorsorglich offline bis 4. Januar"
+    },
+    {
+      "k": "Einfallstor",
+      "v": "Nicht veröffentlicht"
+    }
+  ],
+  "abschnitte": [
+    {
+      "titel": "Lagebild",
+      "text": "Premierminister Sébastien Lecornu spricht von einer Angriffswelle von beispiellosem Ausmaß und leitet am Montag einen Krisenstab. Das Steuerportal impots.gouv.fr ist bis zum 4. Januar abgeschaltet, und zwar vorsorglich: Ein Einbruch in das Portal selbst wurde nicht gemeldet. Anders bei France Titres, der Stelle für Ausweise, Pässe und Führerscheine: Dort gab es einen Einbruch. Der Innenminister schloss einen Datenabfluss zunächst aus, später räumte das Ministerium eine Datenkompromittierung ein. Die Pariser Staatsanwaltschaft untersucht mehrere Angriffe gemeinsam und vermutet denselben Täter.",
+      "q": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "titel": "Grundlagen",
+      "begriffe": [
+        {
+          "wort": "Defacement",
+          "text": "Angreifer ersetzen die Inhalte einer Website durch eigene. Das ist gut sichtbar und rufschädigend, sagt aber allein noch nichts darüber, ob auch interne Systeme betroffen sind."
+        },
+        {
+          "wort": "Datenexfiltration",
+          "text": "Das unbefugte Kopieren von Daten aus einem System nach außen. Sie fällt oft erst bei der Auswertung von Protokollen auf, deshalb ändern sich erste Angaben nach einem Vorfall häufig."
+        },
+        {
+          "wort": "Containment (Eindämmung)",
+          "text": "Phase der Vorfallbehandlung, in der betroffene oder gefährdete Systeme isoliert werden, damit sich der Schaden nicht ausweitet. Der Preis ist meist ein Ausfall des Dienstes."
+        },
+        {
+          "wort": "CIA-Triade",
+          "text": "Die drei Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit (Confidentiality, Integrity, Availability)."
+        },
+        {
+          "wort": "Agentisches Angriffswerkzeug",
+          "text": "Software, in der ein KI-Modell selbstständig Angriffsschritte plant und Werkzeuge dafür aufruft. Ursprünglich für erlaubte Penetrationstests gedacht, aber auch missbräuchlich nutzbar."
+        },
+        {
+          "wort": "Attribution",
+          "text": "Die Zuordnung eines Angriffs zu einem Täter. Ein Bekenntnis im Netz ist ein Hinweis, aber kein Beweis."
+        }
+      ]
+    },
+    {
+      "titel": "Angriffsablauf",
+      "schritte": [
+        {
+          "t": "Kataster, Nacht zum 24. Dezember: Angreifer stehlen Daten von Benutzerkonten sowie Angaben zu Grundstücken, Gebäuden und Eigentümern. Die Behörde trennt den Dienst am Nachmittag vom Netz.",
+          "q": [
+            4
+          ]
+        },
+        {
+          "t": "Innenministerium, 24. Dezember: Die Cybersicherheitsbehörde ANSSI bemerkt verdächtige Verbindungen, über die E-Mail-Postfächer erreichbar waren. Das System für Diensthandys wird abgeschaltet.",
+          "q": [
+            0
+          ]
+        },
+        {
+          "t": "Nationalversammlung, Nacht zum 30. Dezember: Die Website zeigt nur noch „Defaced by 0xRuby“. Daten von Besuchern könnten betroffen sein, sensible Daten der Abgeordneten laut Parlament nicht.",
+          "q": [
+            1,
+            3
+          ]
+        },
+        {
+          "t": "France Titres, 30. Dezember: Nach einem Einbruch werden zuerst die Führerscheinanträge gestoppt, später auch Fahrzeugpapiere, Ausweise und Pässe.",
+          "q": [
+            2
+          ]
+        },
+        {
+          "t": "Parcoursup, 31. Dezember: Die Informationsseite zur Studienplatzvergabe wird angegriffen. Bewerberdaten liegen auf einem getrennten System und sind laut Ministerium nicht betroffen.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Abschaltung, 31. Dezember: Das Innenministerium nimmt am Abend alle öffentlichen Websites für drei Tage vom Netz. Auch die Online-Zahlung von Bußgeldern ist wieder gesperrt.",
+          "q": [
+            1,
+            2
+          ]
+        },
+        {
+          "t": "Verkaufsangebot: „0xRuby“ will 120,4 Millionen Datenzeilen und rund 70.000 Scans von Ausweisen und Pässen erbeutet haben. Das ist nicht bestätigt, die veröffentlichte Probe umfasst nur einige tausend Zeilen.",
+          "q": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Rolle der KI",
+      "text": "Lecornu sagt, KI ermögliche Angriffe im industriellen Maßstab. Die Krisenstelle C4 hatte am 21. Dezember vor Werkzeugen wie Artex, PentAGI und Cyberstrike gewarnt, mit denen auch Laien schnell in Netze eindringen können. Als Beispiel für das Tempo nennt sie die IIS-Lücke NemesIIS (CVE-2026-142748): Der Patch erschien am 8. Dezember um 19 Uhr, erste Angriffsversuche gab es am nächsten Morgen um 8:30 Uhr.",
+      "q": [
+        0,
+        5
+      ]
+    },
+    {
+      "titel": "Einordnung des KI-Verdachts",
+      "text": "Die ausgewerteten Berichte nennen keinen Beleg dafür, dass bei den aktuellen Einbrüchen tatsächlich KI eingesetzt wurde. Die Warnung beschreibt die allgemeine Bedrohungslage, nicht diese Fälle.",
+      "q": [
+        0,
+        1,
+        5
+      ],
+      "e": true
+    },
+    {
+      "titel": "Betroffene Systeme",
+      "text": "Angegriffen wurden unter anderem Kataster, France Titres, Nationalversammlung und die Informationsseite von Parcoursup. Vorsorglich offline sind das Steuerportal und die öffentlichen Seiten des Innenministeriums. Die Portale der Krankenversicherung (ameli.fr) und der Familienkasse (caf.fr) liefen am Freitagmorgen normal. France Titres war schon im April Ziel eines Angriffs, damals waren nach Schätzung des Innenministeriums möglicherweise 11,7 Millionen Konten betroffen.",
+      "q": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "titel": "Maßnahmen",
+      "punkte": [
+        {
+          "t": "Abschaltung üben: Systeme müssen sich ohne Verzögerung vom Internet trennen lassen, mit einem Notfallplan für den Weiterbetrieb.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Angriffsfläche verkleinern: Verwaltungsoberflächen, Fernzugänge und Datenbanken nicht offen ins Internet stellen, sondern per VPN oder Filter schützen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Kritische Lücken sofort schließen: Zwischen Patch und Angriff liegen teils nur Stunden.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Abfragen begrenzen: Rate Limiting und möglichst wenige Konten erschweren es, große Datenmengen abzuziehen.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Mehrfaktor-Authentifizierung einschalten.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Auffälligkeiten erkennen: Auf Password Spraying, Aktivitätsschübe mit Pausen und extrem schnell aufeinanderfolgende Aktionen achten und möglichst automatisch reagieren.",
+          "q": [
+            5
+          ]
+        },
+        {
+          "t": "Betroffene Nutzer: Passwort des Katasterkontos ändern, auch überall dort, wo es wiederverwendet wurde.",
+          "q": [
+            4
+          ]
+        },
+        {
+          "t": "Vorsicht vor Folgebetrug: Auch Nachrichten mit korrekten Angaben zur eigenen Immobilie können gefälscht sein. Keine Links anklicken, sondern die Behörde über die offizielle Website kontaktieren.",
+          "q": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "titel": "Prüfungsrelevanz (CEH)",
+      "text": "CEH v13 Modul 1 (Introduction to Ethical Hacking: CIA-Triade, Incident Handling), Modul 13 (Hacking Web Servers: Defacement) und Modul 9 (Social Engineering: Phishing mit gestohlenen Daten). Merkhilfe: Datendiebstahl verletzt die Vertraulichkeit, Defacement die Integrität, eine Abschaltung kostet Verfügbarkeit. Typische Prüfungsfrage: „Ein Unternehmen trennt nach einem Einbruch den betroffenen Server vom Netz, um eine Ausbreitung zu verhindern. Welche Phase der Vorfallbehandlung ist das?“ Antwort: Containment (Eindämmung), danach folgen Eradication (Beseitigung) und Recovery (Wiederherstellung).",
+      "q": [
+        1
+      ],
+      "e": true
+    }
+  ],
+  "quellen": [
+    {
+      "name": "The Record",
+      "titel": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "zeit": "2026-12-31T15:15:00+01:00"
+    },
+    {
+      "name": "Sud Radio / AFP",
+      "titel": "Cyberattaques : le gouvernement suspend impots.gouv et des sites publics",
+      "url": "https://www.sudradio.fr/societe/sites-suspendus-donnees-volees-les-services-publics-sous-une-vague-de-cyberattaques",
+      "zeit": "2026-12-31T23:10:00+01:00"
+    },
+    {
+      "name": "L’Éclaireur Fnac",
+      "titel": "Permis, carte grise, passeport, impôts : quels sites sont fermés et comment faire quand même",
+      "url": "https://leclaireur.fnac.com/article/706363-permis-carte-grise-passeport-impots-quels-sites-sont-fermes-et-comment-faire-quand-meme/",
+      "zeit": "2027-01-01T16:32:00+01:00"
+    },
+    {
+      "name": "Clubic",
+      "titel": "Impots.gouv.fr, le cadastre et les demandes de permis de conduire sont inaccessibles après une vague de cyberattaques contre l'État",
+      "url": "https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html",
+      "zeit": "2026-12-31T13:15:00+01:00"
+    },
+    {
+      "name": "Clubic",
+      "titel": "Le site du cadastre est fermé depuis le 24 décembre après un vol de données sur les parcelles et leurs propriétaires",
+      "url": "https://www.clubic.com/actualite-vol-donnees-cadastre-gouv-fr-comptes-proprietaires.html",
+      "zeit": "2026-12-29T07:15:00+01:00"
+    },
+    {
+      "name": "CERT-FR",
+      "titel": "Menace associée aux environnements agentiques offensifs et recommandations",
+      "url": "https://www.cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
+      "zeit": "2026-12-21"
+    }
+  ]
+}
